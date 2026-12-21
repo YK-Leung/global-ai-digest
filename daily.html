@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e4461d'/%3E%3Cpath d='M1 16H31M16 1V31' stroke='white'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='15' fill='none' stroke='white'/%3E%3C/svg%3E">
+<title>全球 AI 热榜 · 每日精选 · 2026.12.21</title>
+<link rel="alternate" type="application/rss+xml" title="全球 AI 热榜" href="feed.xml">
+<style>
+:root { --ink:#1b1c18; --accent:#c63712; --muted:#65655c; --rule:#d4d4cb; --paper:#f8f7f1;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
+* { box-sizing:border-box }
+html { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:auto; width:min(90%,1050px); overflow-wrap:anywhere }
+a { color:inherit; text-decoration:none }
+a:hover { color:var(--accent) }
+a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+header,nav,footer,.stats,.brand,nav a,.byline { display:flex; align-items:center }
+header,footer { justify-content:space-between; border-bottom:1.5px solid; padding:19px 0 }
+.brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em; gap:9px }
+.brand svg { width:31px; fill:#e4461d }
+nav { gap:24px; font-weight:600; font-size:14px }
+nav a { gap:6px; min-height:32px }
+nav svg,.arrow { fill:none; stroke:currentColor; stroke-width:1.75; width:17px; height:17px }
+.masthead { position:relative; padding:34px 0 32px; isolation:isolate }
+.dateline,.rank,time,small,.stats b,footer { font-family:var(--mono) }
+.dateline,.stats,footer,.issue { font-size:14px; color:var(--muted) }
+.dateline strong { color:var(--accent); letter-spacing:.08em; padding-right:1em; white-space:nowrap }
+.dateline strong::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.5em; background:currentColor; border-radius:50% }
+h1 { margin:14px 0 17px; font-size:clamp(44px,7vw,84px); font-weight:850; line-height:1.14; letter-spacing:-.055em }
+.masthead p { font-size:18px; line-height:1.72; margin:0 0 16px; max-width:64%; text-wrap:pretty }
+.stats { flex-wrap:wrap; gap:6px 20px }
+.stats b { color:var(--ink); font-size:16px }
+.globe { position:absolute; width:33%; max-height:100%; top:50%; right:0; transform:translateY(-50%); z-index:-1 }
+.issue { color:var(--accent); margin:0 0 16px }
+aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
+aside strong { font-size:14px; color:var(--accent); margin-right:12px }
+aside time { color:var(--muted); font-size:13px }
+.filters { border-top:2px solid; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:0 clamp(14px,2.5vw,36px) }
+button { font:inherit; font-size:15px; font-weight:600; color:var(--muted); padding:14px 0 11px; background:none; cursor:pointer; border:0; border-bottom:3px solid transparent }
+button[aria-pressed=true],button:hover { color:var(--accent); border-color:currentColor }
+small { font-size:12px }
+article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
+[hidden] { display:none }
+.rank { font-size:28px; line-height:1.12; letter-spacing:-.05em; color:var(--muted) }
+article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--accent) }
+.byline { gap:4px 16px; font-size:13px; color:var(--muted); flex-wrap:wrap }
+.byline span,.byline b { color:var(--ink); font-weight:600 }
+.byline b { margin-left:auto }
+h2 { margin:7px 0 0; font-size:clamp(20px,2.25vw,26px); letter-spacing:-.022em; line-height:1.38; text-wrap:pretty }
+.arrow { color:var(--muted); margin-left:.4em; width:.75em; height:.75em }
+article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:56em }
+.empty { margin:52px auto; text-align:center; color:var(--muted) }
+footer { border:none; font-size:13px; padding:28px 0 45px }
+@media(max-width:760px) {
+  header { padding:12px 0 }
+  nav { gap:15px; font-size:13px }
+  .brand { font-size:17px; gap:6px }
+  .brand svg { width:24px }
+  .masthead { padding:23px 0 21px }
+  h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
+  .globe { top:33px; transform:none; width:25%; right:-2% }
+  .dateline,.stats,footer,.issue { font-size:12px }
+  .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
+  .stats { gap:4px 14px }
+  .stats b { font-size:14px }
+  .byline { font-size:12px; gap:3px 10px }
+  article { grid-template-columns:39px minmax(0,1fr); padding:19px 0 }
+  article p,aside p { font-size:15px }
+  .rank { font-size:21px }
+  .filters { justify-content:flex-start; gap:0 16px }
+  button { font-size:14px; padding:10px 0 7px }
+  small { font-size:11px }
+  aside { padding:15px 16px; margin-bottom:18px }
+}
+@media(max-width:520px) {
+  .filters:not(:empty) { display:grid; grid-template-columns:repeat(4,1fr); gap:0 }
+  .globe { top:39px; width:28% }
+  .masthead p { margin-top:20px }
+  .stats { gap:4px 10px }
+  nav svg { display:none }
+}
+@media(max-width:360px) {
+  nav { gap:9px }
+  .globe { width:23%; top:49px }
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</div>
+  <nav aria-label="阅读与订阅">
+    <a href="index.html">滚动热榜</a>
+    <a href="daily.png"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="1.5" width="14" height="17" rx="1"/><circle cx="8" cy="7" r="1.3"/><path d="m3 15 4-3 2 2 5-5 3 3"/></svg>海报</a>
+    <a href="feed.xml"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="4" cy="16" r="1.4" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 3a15 15 0 0 1 15 15"/></svg>RSS</a>
+  </nav>
+</header>
+<main>
+  <section class="masthead">
+    <div class="dateline"><strong>每日精选</strong>2026.12.21　周一　22:42 北京时间</div>
+    <h1>全球 AI 热榜</h1>
+    <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
+      <g stroke="#898b7f" stroke-width=".8">
+        <path d="M16 100h308m-154 96V4" stroke-dasharray="2 5"/>
+        <path d="M18 20h10m-5-5v10m289 155h10m-5-5v10M18 180h10m-5-5v10m289-165h10m-5-5v10"/>
+      </g>
+      <g transform="translate(170 100) rotate(-21)" fill="none">
+        <ellipse rx="164" ry="30" stroke="#20201c" stroke-width="1.5"/>
+        <ellipse rx="141" ry="50" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle r="85" fill="#e7471d"/>
+        <g stroke="#fff3df" stroke-width="1.1">
+          <ellipse rx="82" ry="85"/><ellipse rx="74" ry="85"/><ellipse rx="61" ry="85"/>
+          <ellipse rx="44" ry="85"/><ellipse rx="23" ry="85"/><path d="M0-85V85"/>
+          <path d="M-85 0H85m-167-22H82m-164 44H82m-156-64H74m-148 84H74m-134-102H60m-120 120H60m-102-134H42m-84 148H42m-64-156H22m-44 164H22"/>
+        </g>
+        <path d="M-164 0a164 30 0 0 0 328 0" stroke="#20201c" stroke-width="1.5"/>
+        <path d="M-141 0a141 50 0 0 0 282 0" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle cx="124" cy="19.6" r="6" fill="#20201c"/><circle cx="-116" cy="-28.4" r="4" fill="#e7471d"/>
+      </g>
+    </svg>
+    <p>今天最值得对照看的两条消息都与电路板有关。OpenAI 展示了新模型在芯片设计上的用法，PrimePCB 的作者则追问，图纸通过检查后，电路板真的能装进机壳、正常工作吗？</p>
+    <div class="stats"><span>近 <b>24</b> 小时</span><span>收录 <b>493</b> 条</span><span>展示 <b id="count" aria-live="polite">8</b> 条</span><span>采集成功 <b>24/24</b></span><span>有近期内容 <b>12</b> 源</span></div>
+  </section>
+  
+  
+  <div class="filters" role="group" aria-label="按分类筛选"><button aria-pressed="true" data-group="">全部 <small>8</small></button><button aria-pressed="false" data-group="新闻">新闻 <small>2</small></button><button aria-pressed="false" data-group="论文">论文 <small>2</small></button><button aria-pressed="false" data-group="开源">开源 <small>1</small></button><button aria-pressed="false" data-group="视频">视频 <small>1</small></button><button aria-pressed="false" data-group="人物">人物 <small>1</small></button><button aria-pressed="false" data-group="博客">博客 <small>1</small></button></div>
+  
+    <article data-group="新闻">
+      <span class="rank">01</span>
+      <div>
+        <div class="byline">
+          <strong>新闻</strong><span>OpenAI</span>
+          <time datetime="2026-12-21T22:00:00+08:00">12-21 22:00 发布</time>
+          
+        </div>
+        <h2 dir="auto"><a href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">OpenAI 推出 Voyager，面向企业和研究人员开放 GPT-Ada<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>官方展示了芯片设计和游戏开发案例。案例来自合作方，能否在其他团队复现，还要看独立测试。</p>
+      </div>
+    </article>
+    <article data-group="论文">
+      <span class="rank">02</span>
+      <div>
+        <div class="byline">
+          <strong>论文</strong><span>HF Papers</span>
+          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
+          <time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>30 票</b>
+        </div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31262" target="_blank" rel="noopener noreferrer">PrimePCB 让智能体从零排布电路板，16 个系统的总通过率为 17.2%<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>论文把制造、电气性能、机壳空间和布局质量一起纳入验收。部分通过二维规则检查的方案，仍会出现电路或装配问题。</p>
+      </div>
+    </article>
+    <article data-group="开源">
+      <span class="rank">03</span>
+      <div>
+        <div class="byline">
+          <strong>开源</strong><span>GitHub</span>
+          <time datetime="2026-12-21T22:27:01+08:00">12-21 22:27 推送代码</time>
+          <time datetime="2026-12-07T17:34:39+08:00">2026-12-07 创建</time><b>★ 1,053 · Apache-2.0</b>
+        </div>
+        <h2 dir="auto"><a href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener noreferrer">Mirabase 让团队和多个智能体共用一套带版本的资料库<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>项目把文件、知识和引用放在一起。值得试的是，同一份文档更新后，多个助手能否指出各自用的是哪个版本。</p>
+      </div>
+    </article>
+    <article data-group="视频">
+      <span class="rank">04</span>
+      <div>
+        <div class="byline">
+          <strong>视频</strong><span>Lex Fridman</span>
+          <time datetime="2026-12-21T05:24:17+08:00">12-21 05:24 发布</time>
+          
+        </div>
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA" target="_blank" rel="noopener noreferrer">Claude Code 团队做客 Lex Fridman，谈如何分工写代码<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>时间有限可以从第 54 分 52 秒开始，听 Boris Cherny 和 Katelyn Lesse 谈多个智能体如何协作。</p>
+      </div>
+    </article>
+    <article data-group="人物">
+      <span class="rank">05</span>
+      <div>
+        <div class="byline">
+          <strong>人物</strong><span>Ethan Mollick</span>
+          <time datetime="2026-12-21T01:51:02+08:00">12-21 01:51 发帖</time>
+          <b>101 赞</b>
+        </div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/emollick.bsky.social/post/3n54llb4hck2q" target="_blank" rel="noopener noreferrer">Ethan Mollick 认为，行业规则会影响 AI 落地的速度<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他预计，医疗、法律和教育领域可能要求部分工作继续由人完成。这是他对行业趋势的判断。</p>
+      </div>
+    </article>
+    <article data-group="论文">
+      <span class="rank">06</span>
+      <div>
+        <div class="byline">
+          <strong>论文</strong><span>HF Papers</span>
+          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
+          <time datetime="2026-12-12T03:00:00+08:00">2026-12-12 原发</time><b>50 票</b>
+        </div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener noreferrer">视频模型学会了单条规则，能把两条规则合起来用吗？<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>VideoGym 的作者用七个难度层次检验泛化。在这组实验中，模型对熟悉题型有进步，遇到新任务和组合规则时表现仍接近零。</p>
+      </div>
+    </article>
+    <article data-group="新闻">
+      <span class="rank">07</span>
+      <div>
+        <div class="byline">
+          <strong>新闻</strong><span>IT之家</span>
+          <time datetime="2026-12-21T22:28:38+08:00">12-21 22:28 发布</time>
+          
+        </div>
+        <h2 dir="auto"><a href="https://www.ithome.com/1/045/397.htm" target="_blank" rel="noopener noreferrer">亚马逊向 Instinct 开放购物推荐，结账仍在亚马逊完成<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>据 IT 之家报道，美国用户可以在消息中向这款个人助手询价和选品，再跳转到亚马逊登录购买。</p>
+      </div>
+    </article>
+    <article data-group="博客">
+      <span class="rank">08</span>
+      <div>
+        <div class="byline">
+          <strong>博客</strong><span>MarkTechPost</span>
+          <time datetime="2026-12-20T23:20:41+08:00">12-20 23:20 发布</time>
+          
+        </div>
+        <h2 dir="auto"><a href="https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/" target="_blank" rel="noopener noreferrer">技术选型读物，一次看懂四种智能体框架的分工<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>MarkTechPost 对比 LangGraph、OpenAI Agents SDK、Pydantic AI 和 Mastra。选型时可以先看长任务中断后能否恢复，再看多智能体如何交接。</p>
+      </div>
+    </article>
+</main>
+<footer><span>AI DAILY　/　2026.12.21</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const buttons = document.querySelectorAll('.filters button');
+const stories = document.querySelectorAll('article');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const category = button.dataset.group;
+    document.getElementById('count').textContent = button.querySelector('small').textContent;
+    for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+    for (const item of stories) item.hidden = category !== '' && item.dataset.group !== category;
+  });
+}
+</script>
+</body>
+</html>
