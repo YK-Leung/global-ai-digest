@@ -46,7 +46,17 @@ dt small { color:var(--accent) }
 aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
 aside > strong { display:block; margin-bottom:6px; font-size:14px; color:var(--accent); margin-right:12px }
 aside time { color:var(--muted); font-size:13px }
-.filters { display:flex; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
+.track,.finder,.resources { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px }
+.track,.finder { margin:0 0 14px; padding:12px 0; border-block:1px solid var(--rule); font-size:14px }
+.track b,.resources a { color:var(--accent) }
+.track span { color:var(--muted) }
+.track:hover b,.resources a:hover { text-decoration:underline }
+.resources { margin-top:10px; font-size:14px }
+.finder { font-weight:600 }
+.finder input { flex:1; min-width:150px; background:transparent; color:var(--ink); font:inherit; border:0; font-weight:400; padding:6px }
+.byline span.tag { font-size:12px; padding:1px 6px; background:#ecece4; font-weight:500 }
+.releases .masthead p { font-size:15px; max-width:60% }
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
 .filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
 .filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
 .guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
@@ -70,6 +80,7 @@ article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:5
 footer { border:none; font-size:13px; padding:28px 0 45px }
 @media(max-width:940px) {
   .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .releases .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .filters a { font-size:14px; padding:11px 0 8px }
 }
 @media(max-width:760px) {
@@ -81,6 +92,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
   .globe { top:40px; transform:none; width:min(25%,135px); right:-2% }
   .dateline,.stats,footer,.issue { font-size:12px }
+  .releases .masthead p { max-width:none; font-size:14px }
   .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
   .stats { gap:4px 14px; max-width:none }
   .stats b { font-size:14px }
@@ -100,6 +112,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
   .filters a { grid-column:span 3 }
   .filters a:nth-child(-n+6) { grid-column:span 4 }
+  .releases .filters a { grid-column:span 1 }
+  .releases .filters a small { display:block }
   .globe { top:39px; width:min(28%,110px) }
   .masthead p { margin-top:20px }
   .stats { gap:4px 10px }
@@ -112,7 +126,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 }
 </style>
 </head>
-<body>
+<body class="daily">
 <header id="top">
   <div class="brand"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</div>
   <nav aria-label="阅读与订阅">
@@ -150,10 +164,13 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   
   
   
+  
   <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部 <small>8</small></a><a href="#people" data-group="people" aria-current="false">人物动态 <small>1</small></a><a href="#models" data-group="models" aria-current="false">模型动态 <small>0</small></a><a href="#rising" data-group="rising" aria-current="false">开源飙升 <small>0</small></a><a href="#papers" data-group="papers" aria-current="false">必读论文 <small>2</small></a><a href="#videos" data-group="videos" aria-current="false">视频精华 <small>1</small></a><a href="#news" data-group="news" aria-current="false">新闻 <small>2</small></a><a href="#open" data-group="open" aria-current="false">开源 <small>1</small></a><a href="#blogs" data-group="blogs" aria-current="false">博客 <small>1</small></a><a href="#community" data-group="community" aria-current="false">社区 <small>0</small></a></div>
   <p class="guide" data-section="people" hidden>人物动态包括本人原帖、个人博客和媒体报道。X 动态经 <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> 每日转引。点击标题可查原文，“媒体提及”仅代表报道内容。</p>
   <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
   <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
+  <p class="guide" data-section="terms" hidden>收录涉及价格或上下文的条目，也包括价格不变的说明。具体适用范围以厂商原文为准。</p>
+  <p class="guide" data-section="weights" hidden>权重库按创建时间记录，可能早于正式公告。下载和使用前请核对模型许可。</p>
   <section id="stories" aria-label="热榜内容">
     <article data-group="新闻" data-views="all news" data-gain="0">
       <span class="rank">01</span>
@@ -226,15 +243,18 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 const tabs = [...document.querySelectorAll('.filters a')];
 const list = document.getElementById('stories');
 const stories = [...list.children];
+const query = document.getElementById("query");
 const empty = document.querySelector('.empty');
 function filterStories() {
   const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
   const key = selected.dataset.group;
   for (const tab of tabs) tab.setAttribute('aria-current', tab === selected ? 'page' : 'false');
-  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key;
+  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key || (query && key === "models");
   const alert = document.querySelector('aside');
   if (alert) alert.hidden = key !== 'all';
-  const visible = stories.filter(story => story.dataset.views.split(' ').includes(key));
+  const term = query ? query.value.trim().toLowerCase() : "";
+  const visible = stories.filter(story => story.dataset.views.split(' ').includes(key)
+      && (!term || story.textContent.toLowerCase().includes(term)));
   if (key === 'rising') visible.sort((a, b) => Number(b.dataset.gain) - Number(a.dataset.gain));
   visible.forEach((story, index) => {
     story.querySelector('.rank').textContent = String(index + 1).padStart(2, '0');
@@ -243,6 +263,10 @@ function filterStories() {
   document.getElementById('count').textContent = visible.length;
   empty.hidden = visible.length !== 0;
 }
+if (query) query.addEventListener('input', () => {
+  if (query.value && (!location.hash || location.hash === '#all')) location.hash = 'timeline';
+  filterStories();
+});
 window.addEventListener('hashchange', filterStories);
 filterStories();
 document.querySelector('footer a').addEventListener('click', event => {
