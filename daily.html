@@ -15,7 +15,7 @@ html { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,B
 body { margin:auto; width:min(90%,1050px); overflow-wrap:anywhere }
 a { color:inherit; text-decoration:none }
 a:hover { color:var(--accent) }
-a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 header,nav,footer,.stats,.brand,nav a,.byline { display:flex; align-items:center }
 header,footer { justify-content:space-between; border-bottom:1.5px solid; padding:19px 0 }
 .brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em; gap:9px }
@@ -23,23 +23,34 @@ header,footer { justify-content:space-between; border-bottom:1.5px solid; paddin
 nav { gap:24px; font-weight:600; font-size:14px }
 nav a { gap:6px; min-height:32px }
 nav svg,.arrow { fill:none; stroke:currentColor; stroke-width:1.75; width:17px; height:17px }
-.masthead { position:relative; padding:34px 0 32px; isolation:isolate }
+.masthead { position:relative; padding:34px 0 23px; isolation:isolate }
 .dateline,.rank,time,small,.stats b,footer { font-family:var(--mono) }
 .dateline,.stats,footer,.issue { font-size:14px; color:var(--muted) }
 .dateline strong { color:var(--accent); letter-spacing:.08em; padding-right:1em; white-space:nowrap }
 .dateline strong::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.5em; background:currentColor; border-radius:50% }
 h1 { margin:14px 0 17px; font-size:clamp(44px,7vw,84px); font-weight:850; line-height:1.14; letter-spacing:-.055em }
 .masthead p { font-size:18px; line-height:1.72; margin:0 0 16px; max-width:64%; text-wrap:pretty }
-.stats { flex-wrap:wrap; gap:6px 20px }
+.stats { flex-wrap:wrap; gap:6px 20px; max-width:70% }
 .stats b { color:var(--ink); font-size:16px }
 .globe { position:absolute; width:33%; max-height:100%; top:50%; right:0; transform:translateY(-50%); z-index:-1 }
-.issue { color:var(--accent); margin:0 0 16px }
+summary { cursor:pointer; width:fit-content; max-width:100% }
+summary:hover,summary::marker { color:var(--accent) }
+details[open] summary { margin-bottom:6px }
+.catalog,.issue { font-size:14px; color:var(--muted); margin:0 0 16px }
+.catalog b { color:var(--ink) }
+dl { display:grid; grid-template-columns:minmax(100px,1fr) 5fr; margin:14px 0 24px; line-height:1.8 }
+dt,dd { border-top:1px solid var(--rule); padding:12px 0; margin:0 }
+dt { color:var(--ink); font-weight:650 }
+dt small { color:var(--accent) }
+.issue summary { color:var(--accent) }
 aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
-aside strong { font-size:14px; color:var(--accent); margin-right:12px }
+aside > strong { display:block; margin-bottom:6px; font-size:14px; color:var(--accent); margin-right:12px }
 aside time { color:var(--muted); font-size:13px }
-.filters { border-top:2px solid; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:0 clamp(14px,2.5vw,36px) }
-button { font:inherit; font-size:15px; font-weight:600; color:var(--muted); padding:14px 0 11px; background:none; cursor:pointer; border:0; border-bottom:3px solid transparent }
-button[aria-pressed=true],button:hover { color:var(--accent); border-color:currentColor }
+.filters { display:flex; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
+.filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
+.filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
+.guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
+.guide a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
 small { font-size:12px }
 article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
 [hidden] { display:none }
@@ -48,11 +59,19 @@ article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--
 .byline { gap:4px 16px; font-size:13px; color:var(--muted); flex-wrap:wrap }
 .byline span,.byline b { color:var(--ink); font-weight:600 }
 .byline b { margin-left:auto }
+.byline em { font-style:normal; border-left:1px solid var(--rule); padding-left:10px }
+.impact b { color:var(--accent); font-size:.9em; margin-right:.75em }
+.original { margin-top:10px; font-size:14px; color:var(--muted) }
+.original p { margin-top:0; color:inherit }
 h2 { margin:7px 0 0; font-size:clamp(20px,2.25vw,26px); letter-spacing:-.022em; line-height:1.38; text-wrap:pretty }
 .arrow { color:var(--muted); margin-left:.4em; width:.75em; height:.75em }
 article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:56em }
 .empty { margin:52px auto; text-align:center; color:var(--muted) }
 footer { border:none; font-size:13px; padding:28px 0 45px }
+@media(max-width:940px) {
+  .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .filters a { font-size:14px; padding:11px 0 8px }
+}
 @media(max-width:760px) {
   header { padding:12px 0 }
   nav { gap:15px; font-size:13px }
@@ -60,29 +79,35 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   .brand svg { width:24px }
   .masthead { padding:23px 0 21px }
   h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
-  .globe { top:33px; transform:none; width:25%; right:-2% }
+  .globe { top:40px; transform:none; width:min(25%,135px); right:-2% }
   .dateline,.stats,footer,.issue { font-size:12px }
   .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
-  .stats { gap:4px 14px }
+  .stats { gap:4px 14px; max-width:none }
   .stats b { font-size:14px }
   .byline { font-size:12px; gap:3px 10px }
   article { grid-template-columns:39px minmax(0,1fr); padding:19px 0 }
   article p,aside p { font-size:15px }
   .rank { font-size:21px }
-  .filters { justify-content:flex-start; gap:0 16px }
-  button { font-size:14px; padding:10px 0 7px }
+  .catalog,.guide,.original { font-size:13px }
+  dl { display:block }
+  dt { padding:8px 0 2px }
+  dd { border-top:none; padding:0 0 9px }
+  summary { padding:4px 0 }
   small { font-size:11px }
   aside { padding:15px 16px; margin-bottom:18px }
 }
 @media(max-width:520px) {
-  .filters:not(:empty) { display:grid; grid-template-columns:repeat(4,1fr); gap:0 }
-  .globe { top:39px; width:28% }
+  .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .filters a { grid-column:span 3 }
+  .filters a:nth-child(-n+6) { grid-column:span 4 }
+  .globe { top:39px; width:min(28%,110px) }
   .masthead p { margin-top:20px }
   .stats { gap:4px 10px }
   nav svg { display:none }
 }
 @media(max-width:360px) {
   nav { gap:9px }
+  .filters a { font-size:13px }
   .globe { width:23%; top:49px }
 }
 </style>
@@ -124,117 +149,106 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   </section>
   
   
-  <div class="filters" role="group" aria-label="按分类筛选"><button aria-pressed="true" data-group="">全部 <small>8</small></button><button aria-pressed="false" data-group="新闻">新闻 <small>2</small></button><button aria-pressed="false" data-group="论文">论文 <small>2</small></button><button aria-pressed="false" data-group="开源">开源 <small>1</small></button><button aria-pressed="false" data-group="视频">视频 <small>1</small></button><button aria-pressed="false" data-group="人物">人物 <small>1</small></button><button aria-pressed="false" data-group="博客">博客 <small>1</small></button></div>
   
-    <article data-group="新闻">
+  <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部 <small>8</small></a><a href="#people" data-group="people" aria-current="false">人物动态 <small>1</small></a><a href="#models" data-group="models" aria-current="false">模型动态 <small>0</small></a><a href="#rising" data-group="rising" aria-current="false">开源飙升 <small>0</small></a><a href="#papers" data-group="papers" aria-current="false">必读论文 <small>2</small></a><a href="#videos" data-group="videos" aria-current="false">视频精华 <small>1</small></a><a href="#news" data-group="news" aria-current="false">新闻 <small>2</small></a><a href="#open" data-group="open" aria-current="false">开源 <small>1</small></a><a href="#blogs" data-group="blogs" aria-current="false">博客 <small>1</small></a><a href="#community" data-group="community" aria-current="false">社区 <small>0</small></a></div>
+  <p class="guide" data-section="people" hidden>人物动态包括本人原帖、个人博客和媒体报道。X 动态经 <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> 每日转引。点击标题可查原文，“媒体提及”仅代表报道内容。</p>
+  <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
+  <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
+  <section id="stories" aria-label="热榜内容">
+    <article data-group="新闻" data-views="all news" data-gain="0">
       <span class="rank">01</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>OpenAI</span>
-          <time datetime="2026-12-21T22:00:00+08:00">12-21 22:00 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>OpenAI</span><time datetime="2026-12-21T22:00:00+08:00">12-21 22:00 发布</time></div>
         <h2 dir="auto"><a href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">OpenAI 推出 Voyager，面向企业和研究人员开放 GPT-Ada<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>官方展示了芯片设计和游戏开发案例。案例来自合作方，能否在其他团队复现，还要看独立测试。</p>
       </div>
     </article>
-    <article data-group="论文">
+    <article data-group="论文" data-views="all papers" data-gain="0">
       <span class="rank">02</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>30 票</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>30 票</b></div>
         <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31262" target="_blank" rel="noopener noreferrer">PrimePCB 让智能体从零排布电路板，16 个系统的总通过率为 17.2%<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>论文把制造、电气性能、机壳空间和布局质量一起纳入验收。部分通过二维规则检查的方案，仍会出现电路或装配问题。</p>
       </div>
     </article>
-    <article data-group="开源">
+    <article data-group="开源" data-views="all open" data-gain="0">
       <span class="rank">03</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T22:27:01+08:00">12-21 22:27 推送代码</time>
-          <time datetime="2026-12-07T17:34:39+08:00">2026-12-07 创建</time><b>★ 1,053 · Apache-2.0</b>
-        </div>
+        <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-21T22:27:01+08:00">12-21 22:27 推送代码</time><time datetime="2026-12-07T17:34:39+08:00">2026-12-07 创建</time><b>★ 1,053 · Apache-2.0</b></div>
         <h2 dir="auto"><a href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener noreferrer">Mirabase 让团队和多个智能体共用一套带版本的资料库<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>项目把文件、知识和引用放在一起。值得试的是，同一份文档更新后，多个助手能否指出各自用的是哪个版本。</p>
       </div>
     </article>
-    <article data-group="视频">
+    <article data-group="视频" data-views="all videos" data-gain="0">
       <span class="rank">04</span>
       <div>
-        <div class="byline">
-          <strong>视频</strong><span>Lex Fridman</span>
-          <time datetime="2026-12-21T05:24:17+08:00">12-21 05:24 发布</time>
-          
-        </div>
+        <div class="byline"><strong>视频</strong><span>Lex Fridman</span><time datetime="2026-12-21T05:24:17+08:00">12-21 05:24 发布</time></div>
         <h2 dir="auto"><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA" target="_blank" rel="noopener noreferrer">Claude Code 团队做客 Lex Fridman，谈如何分工写代码<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>时间有限可以从第 54 分 52 秒开始，听 Boris Cherny 和 Katelyn Lesse 谈多个智能体如何协作。</p>
       </div>
     </article>
-    <article data-group="人物">
+    <article data-group="人物" data-views="all people" data-gain="0">
       <span class="rank">05</span>
       <div>
-        <div class="byline">
-          <strong>人物</strong><span>Ethan Mollick</span>
-          <time datetime="2026-12-21T01:51:02+08:00">12-21 01:51 发帖</time>
-          <b>101 赞</b>
-        </div>
+        <div class="byline"><strong>人物</strong><span>Ethan Mollick</span><time datetime="2026-12-21T01:51:02+08:00">12-21 01:51 发帖</time><b>101 赞</b></div>
         <h2 dir="auto"><a href="https://bsky.app/profile/emollick.bsky.social/post/3n54llb4hck2q" target="_blank" rel="noopener noreferrer">Ethan Mollick 认为，行业规则会影响 AI 落地的速度<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>他预计，医疗、法律和教育领域可能要求部分工作继续由人完成。这是他对行业趋势的判断。</p>
       </div>
     </article>
-    <article data-group="论文">
+    <article data-group="论文" data-views="all papers" data-gain="0">
       <span class="rank">06</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-12T03:00:00+08:00">2026-12-12 原发</time><b>50 票</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-12T03:00:00+08:00">2026-12-12 原发</time><b>50 票</b></div>
         <h2 dir="auto"><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener noreferrer">视频模型学会了单条规则，能把两条规则合起来用吗？<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>VideoGym 的作者用七个难度层次检验泛化。在这组实验中，模型对熟悉题型有进步，遇到新任务和组合规则时表现仍接近零。</p>
       </div>
     </article>
-    <article data-group="新闻">
+    <article data-group="新闻" data-views="all news" data-gain="0">
       <span class="rank">07</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:28:38+08:00">12-21 22:28 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>IT之家</span><time datetime="2026-12-21T22:28:38+08:00">12-21 22:28 发布</time></div>
         <h2 dir="auto"><a href="https://www.ithome.com/1/045/397.htm" target="_blank" rel="noopener noreferrer">亚马逊向 Instinct 开放购物推荐，结账仍在亚马逊完成<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>据 IT 之家报道，美国用户可以在消息中向这款个人助手询价和选品，再跳转到亚马逊登录购买。</p>
       </div>
     </article>
-    <article data-group="博客">
+    <article data-group="博客" data-views="all blogs" data-gain="0">
       <span class="rank">08</span>
       <div>
-        <div class="byline">
-          <strong>博客</strong><span>MarkTechPost</span>
-          <time datetime="2026-12-20T23:20:41+08:00">12-20 23:20 发布</time>
-          
-        </div>
+        <div class="byline"><strong>博客</strong><span>MarkTechPost</span><time datetime="2026-12-20T23:20:41+08:00">12-20 23:20 发布</time></div>
         <h2 dir="auto"><a href="https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/" target="_blank" rel="noopener noreferrer">技术选型读物，一次看懂四种智能体框架的分工<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         <p>MarkTechPost 对比 LangGraph、OpenAI Agents SDK、Pydantic AI 和 Mastra。选型时可以先看长任务中断后能否恢复，再看多智能体如何交接。</p>
       </div>
-    </article>
+    </article></section>
+  <p class="empty" role="status" hidden>本期暂无符合条件的内容。</p>
 </main>
 <footer><span>AI DAILY　/　2026.12.21</span><a href="#top">回到顶部 ↑</a></footer>
 <script>
-const buttons = document.querySelectorAll('.filters button');
-const stories = document.querySelectorAll('article');
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const category = button.dataset.group;
-    document.getElementById('count').textContent = button.querySelector('small').textContent;
-    for (const other of buttons) other.setAttribute('aria-pressed', other === button);
-    for (const item of stories) item.hidden = category !== '' && item.dataset.group !== category;
+const tabs = [...document.querySelectorAll('.filters a')];
+const list = document.getElementById('stories');
+const stories = [...list.children];
+const empty = document.querySelector('.empty');
+function filterStories() {
+  const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+  const key = selected.dataset.group;
+  for (const tab of tabs) tab.setAttribute('aria-current', tab === selected ? 'page' : 'false');
+  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key;
+  const alert = document.querySelector('aside');
+  if (alert) alert.hidden = key !== 'all';
+  const visible = stories.filter(story => story.dataset.views.split(' ').includes(key));
+  if (key === 'rising') visible.sort((a, b) => Number(b.dataset.gain) - Number(a.dataset.gain));
+  visible.forEach((story, index) => {
+    story.querySelector('.rank').textContent = String(index + 1).padStart(2, '0');
   });
+  list.replaceChildren(...visible);
+  document.getElementById('count').textContent = visible.length;
+  empty.hidden = visible.length !== 0;
 }
+window.addEventListener('hashchange', filterStories);
+filterStories();
+document.querySelector('footer a').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('top').scrollIntoView();
+});
 </script>
 </body>
 </html>

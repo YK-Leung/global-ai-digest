@@ -15,7 +15,7 @@ html { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,B
 body { margin:auto; width:min(90%,1050px); overflow-wrap:anywhere }
 a { color:inherit; text-decoration:none }
 a:hover { color:var(--accent) }
-a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 header,nav,footer,.stats,.brand,nav a,.byline { display:flex; align-items:center }
 header,footer { justify-content:space-between; border-bottom:1.5px solid; padding:19px 0 }
 .brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em; gap:9px }
@@ -23,23 +23,34 @@ header,footer { justify-content:space-between; border-bottom:1.5px solid; paddin
 nav { gap:24px; font-weight:600; font-size:14px }
 nav a { gap:6px; min-height:32px }
 nav svg,.arrow { fill:none; stroke:currentColor; stroke-width:1.75; width:17px; height:17px }
-.masthead { position:relative; padding:34px 0 32px; isolation:isolate }
+.masthead { position:relative; padding:34px 0 23px; isolation:isolate }
 .dateline,.rank,time,small,.stats b,footer { font-family:var(--mono) }
 .dateline,.stats,footer,.issue { font-size:14px; color:var(--muted) }
 .dateline strong { color:var(--accent); letter-spacing:.08em; padding-right:1em; white-space:nowrap }
 .dateline strong::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.5em; background:currentColor; border-radius:50% }
 h1 { margin:14px 0 17px; font-size:clamp(44px,7vw,84px); font-weight:850; line-height:1.14; letter-spacing:-.055em }
 .masthead p { font-size:18px; line-height:1.72; margin:0 0 16px; max-width:64%; text-wrap:pretty }
-.stats { flex-wrap:wrap; gap:6px 20px }
+.stats { flex-wrap:wrap; gap:6px 20px; max-width:70% }
 .stats b { color:var(--ink); font-size:16px }
 .globe { position:absolute; width:33%; max-height:100%; top:50%; right:0; transform:translateY(-50%); z-index:-1 }
-.issue { color:var(--accent); margin:0 0 16px }
+summary { cursor:pointer; width:fit-content; max-width:100% }
+summary:hover,summary::marker { color:var(--accent) }
+details[open] summary { margin-bottom:6px }
+.catalog,.issue { font-size:14px; color:var(--muted); margin:0 0 16px }
+.catalog b { color:var(--ink) }
+dl { display:grid; grid-template-columns:minmax(100px,1fr) 5fr; margin:14px 0 24px; line-height:1.8 }
+dt,dd { border-top:1px solid var(--rule); padding:12px 0; margin:0 }
+dt { color:var(--ink); font-weight:650 }
+dt small { color:var(--accent) }
+.issue summary { color:var(--accent) }
 aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
-aside strong { font-size:14px; color:var(--accent); margin-right:12px }
+aside > strong { display:block; margin-bottom:6px; font-size:14px; color:var(--accent); margin-right:12px }
 aside time { color:var(--muted); font-size:13px }
-.filters { border-top:2px solid; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:0 clamp(14px,2.5vw,36px) }
-button { font:inherit; font-size:15px; font-weight:600; color:var(--muted); padding:14px 0 11px; background:none; cursor:pointer; border:0; border-bottom:3px solid transparent }
-button[aria-pressed=true],button:hover { color:var(--accent); border-color:currentColor }
+.filters { display:flex; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
+.filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
+.filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
+.guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
+.guide a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
 small { font-size:12px }
 article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
 [hidden] { display:none }
@@ -48,11 +59,19 @@ article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--
 .byline { gap:4px 16px; font-size:13px; color:var(--muted); flex-wrap:wrap }
 .byline span,.byline b { color:var(--ink); font-weight:600 }
 .byline b { margin-left:auto }
+.byline em { font-style:normal; border-left:1px solid var(--rule); padding-left:10px }
+.impact b { color:var(--accent); font-size:.9em; margin-right:.75em }
+.original { margin-top:10px; font-size:14px; color:var(--muted) }
+.original p { margin-top:0; color:inherit }
 h2 { margin:7px 0 0; font-size:clamp(20px,2.25vw,26px); letter-spacing:-.022em; line-height:1.38; text-wrap:pretty }
 .arrow { color:var(--muted); margin-left:.4em; width:.75em; height:.75em }
 article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:56em }
 .empty { margin:52px auto; text-align:center; color:var(--muted) }
 footer { border:none; font-size:13px; padding:28px 0 45px }
+@media(max-width:940px) {
+  .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .filters a { font-size:14px; padding:11px 0 8px }
+}
 @media(max-width:760px) {
   header { padding:12px 0 }
   nav { gap:15px; font-size:13px }
@@ -60,29 +79,35 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   .brand svg { width:24px }
   .masthead { padding:23px 0 21px }
   h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
-  .globe { top:33px; transform:none; width:25%; right:-2% }
+  .globe { top:40px; transform:none; width:min(25%,135px); right:-2% }
   .dateline,.stats,footer,.issue { font-size:12px }
   .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
-  .stats { gap:4px 14px }
+  .stats { gap:4px 14px; max-width:none }
   .stats b { font-size:14px }
   .byline { font-size:12px; gap:3px 10px }
   article { grid-template-columns:39px minmax(0,1fr); padding:19px 0 }
   article p,aside p { font-size:15px }
   .rank { font-size:21px }
-  .filters { justify-content:flex-start; gap:0 16px }
-  button { font-size:14px; padding:10px 0 7px }
+  .catalog,.guide,.original { font-size:13px }
+  dl { display:block }
+  dt { padding:8px 0 2px }
+  dd { border-top:none; padding:0 0 9px }
+  summary { padding:4px 0 }
   small { font-size:11px }
   aside { padding:15px 16px; margin-bottom:18px }
 }
 @media(max-width:520px) {
-  .filters:not(:empty) { display:grid; grid-template-columns:repeat(4,1fr); gap:0 }
-  .globe { top:39px; width:28% }
+  .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .filters a { grid-column:span 3 }
+  .filters a:nth-child(-n+6) { grid-column:span 4 }
+  .globe { top:39px; width:min(28%,110px) }
   .masthead p { margin-top:20px }
   .stats { gap:4px 10px }
   nav svg { display:none }
 }
 @media(max-width:360px) {
   nav { gap:9px }
+  .filters a { font-size:13px }
   .globe { width:23%; top:49px }
 }
 </style>
@@ -98,7 +123,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 </header>
 <main>
   <section class="masthead">
-    <div class="dateline"><strong>滚动热榜</strong>2026.12.21　周一　22:49 北京时间</div>
+    <div class="dateline"><strong>滚动热榜</strong>2026.12.21　周一　23:21 北京时间</div>
     <h1>全球 AI 热榜</h1>
     <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
       <g stroke="#898b7f" stroke-width=".8">
@@ -120,493 +145,654 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       </g>
     </svg>
     
-    <div class="stats"><span>近 <b>24</b> 小时</span><span>收录 <b>495</b> 条</span><span>展示 <b id="count" aria-live="polite">39</b> 条</span><span>采集成功 <b>24/24</b></span><span>有近期内容 <b>12</b> 源</span></div>
+    <div class="stats"><span>近 <b>24</b> 小时</span><span>收录 <b>993</b> 条</span><span>展示 <b id="count" aria-live="polite">76</b> 条</span><span>采集成功 <b>130/130</b></span><span>有近期内容 <b>41</b> 源</span></div>
   </section>
+  <details class="catalog"><summary><b>信源名录</b>　追踪 74 人（含 X 转引，不计媒体提及）</summary><dl><dt>新闻 <small>22</small></dt><dd>OpenAI、Google DeepMind、Google AI、TechCrunch、量子位、IT之家、MLCommons、Mistral AI、Ars Technica AI、IEEE Spectrum AI、MIT News AI、MIT Technology Review、NVIDIA 新闻、Solidot、TechOrange、The Decoder、The Verge AI、Wired AI、开源中国、爱范儿、钛媒体、雷峰网</dd><dt>论文 <small>4</small></dt><dd>arXiv · cs.AI、arXiv · cs.CL、arXiv · cs.LG、HF Papers</dd><dt>博客 <small>48</small></dt><dd>Hugging Face、Simon Willison、Interconnects、LangChain、MarkTechPost、Latent Space、AWS AI、Apple ML、BAIR、ComfyUI 博客、MS Agent Framework、Microsoft Foundry、Ollama 博客、PyTorch、Together AI、Cloudflare、Databricks、GitHub 博客、Google Research、InfoQ 中文、Meta 工程、Microsoft Research、NVIDIA 技术博客、Sam Altman · 博客、Greg Brockman · 博客、Boris Cherny · 博客、Andrej Karpathy · Bear、Andrej Karpathy · 技术博客、One Useful Thing、swyx · 博客、Lil&#x27;Log、Ahead of AI、Dwarkesh Podcast、Benedict Evans、Language Models &amp; Co.、科学空间、阮一峰的网络日志、Eugene Yan、Hamel Husain、Import AI、Marcus on AI、Max Woolf、Vicki Boykis、Drew Breunig、虹线、Shreya Shankar、All Things Distributed、Philipp Schmid</dd><dt>视频 <small>14</small></dt><dd>OpenAI 视频、Google DeepMind 视频、Two Minute Papers、Lex Fridman、李宏毅 · 机器学习、Jeremy Howard · 视频、StatQuest、3Blue1Brown、Yannic Kilcher、AI Jason、Matthew Berman、Andrej Karpathy · 视频、Dwarkesh Patel · 视频、跟李沐学AI</dd><dt>开源 <small>13</small></dt><dd>ComfyUI、Dify、Gemini CLI、LangGraph、MLX、Ollama、Open WebUI、OpenAI Codex、SGLang、Transformers、vLLM、GitHub、GitHub Trending</dd><dt>模型 <small>1</small></dt><dd>HF Models</dd><dt>社区 <small>1</small></dt><dd>Hacker News</dd><dt>Bluesky 原帖 <small>22</small></dt><dd>Ethan Mollick、Emily M. Bender、Timnit Gebru、Simon Willison、Melanie Mitchell、Casey Newton、Gergely Orosz、Ed Zitron、Benj Edwards、Nathan Lambert、Janelle Shane、Jeremy Kun、Kelsey Hightower、Vikram Saraph、Ted Underwood、Brittany Trang、Brittany Ellich、Will Oremus、Armin Ronacher、Martin Fowler、Graham Cluley、Kashmir Hill</dd><dt>X · 经 Follow Builders <small>24</small></dt><dd>Andrej Karpathy、Shawn Wang、Josh Woodward、Boris Cherny、Thibault Sottiaux、Peter Yang、Nan Yu、Madhu Guru、Amanda Askell、Cat Wu、Thariq、Amjad Masad、Guillermo Rauch、Alex Albert、Aaron Levie、Ryo Lu、Garry Tan、Matt Turck、Zara Zhang、Nikunj Kothari、Peter Steinberger、Dan Shipper、Aditya Agarwal、Sam Altman</dd><dt>媒体提及 · 仅作检索 <small>24</small></dt><dd>梁文锋、杨植麟、唐杰、李开复、傅盛、Sam Altman、Dario Amodei、Demis Hassabis、Ilya Sutskever、Andrej Karpathy、Greg Brockman、Noam Brown、Boris Cherny、Yann LeCun、Fei-Fei Li、Jeff Dean、Oriol Vinyals、Amanda Askell、Guillaume Lample、Harrison Chase、Clément Delangue、Jensen Huang、Satya Nadella、Elon Musk</dd></dl></details>
   
   
-  <div class="filters" role="group" aria-label="按分类筛选"><button aria-pressed="true" data-group="">全部 <small>39</small></button><button aria-pressed="false" data-group="新闻">新闻 <small>9</small></button><button aria-pressed="false" data-group="开源">开源 <small>5</small></button><button aria-pressed="false" data-group="论文">论文 <small>9</small></button><button aria-pressed="false" data-group="社区">社区 <small>6</small></button><button aria-pressed="false" data-group="人物">人物 <small>4</small></button><button aria-pressed="false" data-group="视频">视频 <small>4</small></button><button aria-pressed="false" data-group="博客">博客 <small>2</small></button></div>
-  
-    <article data-group="新闻">
+  <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部 <small>76</small></a><a href="#people" data-group="people" aria-current="false">人物动态 <small>16</small></a><a href="#models" data-group="models" aria-current="false">模型动态 <small>9</small></a><a href="#rising" data-group="rising" aria-current="false">开源飙升 <small>12</small></a><a href="#papers" data-group="papers" aria-current="false">必读论文 <small>9</small></a><a href="#videos" data-group="videos" aria-current="false">视频精华 <small>6</small></a><a href="#news" data-group="news" aria-current="false">新闻 <small>12</small></a><a href="#open" data-group="open" aria-current="false">开源 <small>16</small></a><a href="#blogs" data-group="blogs" aria-current="false">博客 <small>9</small></a><a href="#community" data-group="community" aria-current="false">社区 <small>6</small></a></div>
+  <p class="guide" data-section="people" hidden>人物动态包括本人原帖、个人博客和媒体报道。X 动态经 <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> 每日转引。点击标题可查原文，“媒体提及”仅代表报道内容。</p>
+  <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
+  <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
+  <section id="stories" aria-label="热榜内容">
+    <article data-group="新闻" data-views="all news" data-gain="0">
       <span class="rank">01</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>OpenAI</span>
-          <time datetime="2026-12-21T22:00:00+08:00">12-21 22:00 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>OpenAI</span><time datetime="2026-12-21T22:00:00+08:00">12-21 22:00 发布</time></div>
         <h2 dir="auto"><a href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">OpenAI 推出 Voyager，面向企业和研究人员开放 GPT-Ada<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>官方展示了芯片设计和游戏开发案例。案例来自合作方，能否在其他团队复现，还要看独立测试。</p>
+        <p>官方展示了芯片设计和游戏开发案例。案例来自合作方，能否在其他团队复现，还要看独立测试。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing OpenAI Voyager</p></details>
       </div>
     </article>
-    <article data-group="开源">
+    <article data-group="开源" data-views="all open" data-gain="0">
       <span class="rank">02</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T22:27:01+08:00">12-21 22:27 推送代码</time>
-          <time datetime="2026-12-07T17:34:39+08:00">2026-12-07 创建</time><b>★ 1,053 · Apache-2.0</b>
-        </div>
+        <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-21T23:16:31+08:00">12-21 23:16 推送代码</time><time datetime="2026-12-07T17:34:39+08:00">2026-12-07 创建</time><b>★ 1,054 · Apache-2.0</b></div>
         <h2 dir="auto"><a href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener noreferrer">Mirabase 让团队和多个智能体共用一套带版本的资料库<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>项目把文件、知识和引用放在一起。值得试的是，同一份文档更新后，多个助手能否指出各自用的是哪个版本。</p>
+        <p>项目把文件、知识和引用放在一起。值得试的是，同一份文档更新后，多个助手能否指出各自用的是哪个版本。</p><details class="original"><summary>原文标题</summary><p dir="auto">mirabase/mirabase</p></details>
       </div>
     </article>
-    <article data-group="论文">
+    <article data-group="博客" data-views="all blogs" data-gain="0">
       <span class="rank">03</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>30 票</b>
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31262" target="_blank" rel="noopener noreferrer">PrimePCB 让智能体从零排布电路板，16 个系统的总通过率为 17.2%<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>论文把制造、电气性能、机壳空间和布局质量一起纳入验收。部分通过二维规则检查的方案，仍会出现电路或装配问题。</p>
+        <div class="byline"><strong>博客</strong><span>PyTorch</span><time datetime="2026-12-21T22:03:10+08:00">12-21 22:03 发布</time></div>
+        <h2 dir="auto"><a href="https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/" target="_blank" rel="noopener noreferrer">PyTorch 允许团队定制 Linux 安装包的依赖<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>下游团队可以通过自定义钩子控制运行时依赖如何打包。</p><p class="impact"><b>编者点评</b>这对自行管理运行环境的部署团队尤其有用。</p><details class="original"><summary>原文标题</summary><p dir="auto">Customizing PyTorch Linux Wheels for Managed Software Stacks</p></details>
       </div>
     </article>
-    <article data-group="社区">
+    <article data-group="论文" data-views="all papers" data-gain="0">
       <span class="rank">04</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T17:38:13+08:00">12-21 17:38 讨论</time>
-          <b>59 分</b>
-        </div>
-        <h2 dir="auto"><a href="https://legal.epicgames.com/epicgames/tos/preview" target="_blank" rel="noopener noreferrer">Epic Games Prohibits AI Models to Train on Their Content<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>30 票</b></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31262" target="_blank" rel="noopener noreferrer">PrimePCB 让智能体从零排布电路板，16 个系统的总通过率为 17.2%<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>论文把制造、电气性能、机壳空间和布局质量一起纳入验收。部分通过二维规则检查的方案，仍会出现电路或装配问题。</p><details class="original"><summary>原文标题</summary><p dir="auto">PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?</p></details>
       </div>
     </article>
-    <article data-group="人物">
+    <article data-group="社区" data-views="all community" data-gain="0">
       <span class="rank">05</span>
       <div>
-        <div class="byline">
-          <strong>人物</strong><span>Emily M. Bender</span>
-          <time datetime="2026-12-21T12:29:33+08:00">12-21 12:29 发帖</time>
-          <b>294 赞</b>
-        </div>
-        <h2 dir="auto"><a href="https://bsky.app/profile/emilymbender.bsky.social/post/3n55pazm2lk2u" target="_blank" rel="noopener noreferrer">Got a query from a journo at an extremely non-reputable outlet this evening to comment on the latest nons<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T17:38:13+08:00">12-21 17:38 讨论</time><b>60 分</b></div>
+        <h2 dir="auto"><a href="https://legal.epicgames.com/epicgames/tos/preview" target="_blank" rel="noopener noreferrer">社区讨论 Epic Games 对 AI 训练使用其内容的限制<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>Hacker News 上出现了相关讨论，具体限制范围需要查阅原始条款。</p><details class="original"><summary>原文标题</summary><p dir="auto">Epic Games Prohibits AI Models to Train on Their Content</p></details>
       </div>
     </article>
-    <article data-group="视频">
+    <article data-group="模型" data-views="all models" data-gain="0">
       <span class="rank">06</span>
       <div>
-        <div class="byline">
-          <strong>视频</strong><span>OpenAI 视频</span>
-          <time datetime="2026-12-21T22:12:43+08:00">12-21 22:12 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=Fe1KhJWR-UI" target="_blank" rel="noopener noreferrer">The future of game development<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T20:44:01+08:00">12-21 20:44 模型库新建</time><b>累计 7 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF" target="_blank" rel="noopener noreferrer">Muse-Glimmer 1.5 的 GGUF 量化版本出现在模型库<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>仓库将任务标为图文输入、文字输出，页面列出了量化前的基础模型。</p><p class="impact"><b>编者点评</b>这是新建仓库记录，性能和兼容性仍需测试。</p><details class="original"><summary>原文标题</summary><p dir="auto">nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF</p></details>
       </div>
     </article>
-    <article data-group="博客">
+    <article data-group="视频" data-views="all videos" data-gain="0">
       <span class="rank">07</span>
       <div>
-        <div class="byline">
-          <strong>博客</strong><span>MarkTechPost</span>
-          <time datetime="2026-12-21T12:24:45+08:00">12-21 12:24 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener noreferrer">Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>视频</strong><span>OpenAI 视频</span><time datetime="2026-12-21T22:12:43+08:00">12-21 22:12 发布</time></div>
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=Fe1KhJWR-UI" target="_blank" rel="noopener noreferrer">OpenAI 展示两周内制作两款游戏的过程<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>视频简介介绍了如何把电影素材转成可玩的三维世界，以及在虚幻引擎中从头制作另一款游戏。</p><p class="impact"><b>编者点评</b>评估提效幅度还需要知道团队人数和人工修改量。</p><details class="original"><summary>原文标题</summary><p dir="auto">The future of game development</p></details>
       </div>
     </article>
-    <article data-group="开源">
+    <article data-group="论文" data-views="all papers" data-gain="0">
       <span class="rank">08</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T20:50:34+08:00">12-21 20:50 推送代码</time>
-          <time datetime="2026-12-10T16:32:12+08:00">2026-12-10 创建</time><b>★ 752 · MIT</b>
-        </div>
-        <h2 dir="auto"><a href="https://github.com/hg552/magpie-armor" target="_blank" rel="noopener noreferrer">hg552/magpie-armor<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-17T03:00:00+08:00">2026-12-17 原发</time><b>27 票</b></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29491" target="_blank" rel="noopener noreferrer">Web2LongTraj 从网页记录中提取多步任务轨迹<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>作者在网页语料中寻找解决问题的真实步骤，再把动作和结果整理成智能体训练材料。</p><p class="impact"><b>编者点评</b>这提供了一种获取长任务样本的途径，仍要检查原始记录是否完整。</p><details class="original"><summary>原文标题</summary><p dir="auto">Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training</p></details>
       </div>
     </article>
-    <article data-group="开源">
+    <article data-group="开源" data-views="all open" data-gain="0">
       <span class="rank">09</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T15:15:31+08:00">12-21 15:15 推送代码</time>
-          <time datetime="2026-12-08T19:07:44+08:00">2026-12-08 创建</time><b>★ 2,413 · MIT</b>
-        </div>
-        <h2 dir="auto"><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener noreferrer">erkamyaman/sleepytoken<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-21T15:15:31+08:00">12-21 15:15 推送代码</time><time datetime="2026-12-08T19:07:44+08:00">2026-12-08 创建</time><b>★ 2,421 · MIT</b></div>
+        <h2 dir="auto"><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener noreferrer">Sleepytoken 把笔记中的想法交给智能体执行<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>项目希望利用空闲时段的模型额度，把笔记内容转成项目。</p><p class="impact"><b>编者点评</b>试用前宜先限定资源预算和可读写范围。</p><details class="original"><summary>原文标题</summary><p dir="auto">erkamyaman/sleepytoken</p></details>
       </div>
     </article>
-    <article data-group="开源">
+    <article data-group="人物" data-views="all people" data-gain="0">
       <span class="rank">10</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T11:58:22+08:00">12-21 11:58 推送代码</time>
-          <time datetime="2026-12-15T08:03:35+08:00">2026-12-15 创建</time><b>★ 37,848 · MIT</b>
-        </div>
-        <h2 dir="auto"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">walidboulanouar/freefall<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>人物</strong><span>Emily M. Bender</span><em>Bluesky 原帖</em><time datetime="2026-12-21T12:29:33+08:00">12-21 12:29 发帖</time><b>319 赞 · 66 转</b></div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/emilymbender.bsky.social/post/3n55pazm2lk2u" target="_blank" rel="noopener noreferrer">Bender 质疑把智能体行为描述成婚礼和家庭生活<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>她说自己收到媒体的采访请求，反对用人类的亲属关系解释智能体的输出。</p><p class="impact"><b>编者点评</b>判断这类报告时，可以先看系统实际执行了哪些操作。</p><details class="original"><summary>原帖片段</summary><p dir="auto">Got a query from a journo at an extremely non-reputable outlet this evening to comment on the latest nons</p></details>
       </div>
     </article>
-    <article data-group="人物">
+    <article data-group="开源" data-views="all open rising" data-gain="1919">
       <span class="rank">11</span>
       <div>
-        <div class="byline">
-          <strong>人物</strong><span>Ethan Mollick</span>
-          <time datetime="2026-12-21T11:57:42+08:00">12-21 11:57 发帖</time>
-          <b>78 赞</b>
-        </div>
-        <h2 dir="auto"><a href="https://bsky.app/profile/emollick.bsky.social/post/3n55ni2zeg22r" target="_blank" rel="noopener noreferrer">One of the more unusual incident reports from OpenAI. openai.com/safety-align...<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +1,919</b></div>
+        <h2 dir="auto"><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener noreferrer">Cinetic 让编程智能体用代码编排动态影像<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>项目聚焦产品发布短片与动态设计，把视觉编排交给编程工具处理。</p><p class="impact"><b>编者点评</b>可以先看示例在修改文案后能否复用同一套动画。</p><details class="original"><summary>原文标题</summary><p dir="auto">Leonxlnx/cinetic</p></details>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open" data-gain="0">
+      <span class="rank">12</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-21T11:58:22+08:00">12-21 11:58 推送代码</time><time datetime="2026-12-15T08:03:35+08:00">2026-12-15 创建</time><b>★ 37,901 · MIT</b></div>
+        <h2 dir="auto"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">Freefall 尝试用语音控制 macOS 屏幕操作<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>项目把语音指令和屏幕交互结合起来，作者称可以接入不同模型。</p><p class="impact"><b>编者点评</b>接入真实工作环境前，应核对屏幕与辅助功能权限。</p><details class="original"><summary>原文标题</summary><p dir="auto">walidboulanouar/freefall</p></details>
+      </div>
+    </article>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">13</span>
+      <div>
+        <div class="byline"><strong>人物</strong><span>Ed Zitron</span><em>Bluesky 原帖</em><time datetime="2026-12-21T11:55:10+08:00">12-21 11:55 发帖</time><b>312 赞 · 54 转</b></div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/edzitron.com/post/3n55ndk65bc2e" target="_blank" rel="noopener noreferrer">Zitron 谈他对 AI 行业爆料的怀疑<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他在节目中质疑部分爆料能否提供新证据，也谈到了行业对外许下的承诺。</p><p class="impact"><b>编者点评</b>这是他对节目讨论的回顾。</p><details class="original"><summary>原帖片段</summary><p dir="auto">Joined Antonia Hylton on MSNOW along with @rohangoswami.bsky.social and had a great conversation about ho</p></details>
+      </div>
+    </article>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">14</span>
+      <div>
+        <div class="byline"><strong>人物</strong><span>Aaron Levie</span><em>X · 经 Follow Builders</em><time datetime="2026-12-21T11:39:05+08:00">12-21 11:39 发帖</time><b>311 赞 · 28 转 · 80 回复</b></div>
+        <h2 dir="auto"><a href="https://x.com/levie/status/2134856154924863991" target="_blank" rel="noopener noreferrer">Aaron Levie 认为企业自动化要先定义如何验收<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他指出，员工零散提问时很难比较答案。把重复工作交给 AI 后，团队需要一套稳定的评价方法。</p><p class="impact"><b>编者点评</b>可以从一项重复任务开始，先用历史样例标清哪些结果必须人工复查。</p><details class="original"><summary>原帖片段</summary><p dir="auto">You can’t automate what you can’t eval. Almost all enterprise automation is downstream from having the ri</p></details>
+      </div>
+    </article>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">15</span>
+      <div>
+        <div class="byline"><strong>人物</strong><span>Ethan Mollick</span><em>Bluesky 原帖</em><time datetime="2026-12-21T11:57:42+08:00">12-21 11:57 发帖</time><b>80 赞 · 21 转</b></div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/emollick.bsky.social/post/3n55ni2zeg22r" target="_blank" rel="noopener noreferrer">Mollick 分享一份令他意外的 OpenAI 事件报告<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他在帖中附上了报告链接，只表达了对这次事件的感受。</p><p class="impact"><b>编者点评</b>事件成因和影响应以报告原文为准。</p><details class="original"><summary>原帖片段</summary><p dir="auto">One of the more unusual incident reports from OpenAI. openai.com/safety-align...</p></details>
+      </div>
+    </article>
+    <article data-group="社区" data-views="all community" data-gain="0">
+      <span class="rank">16</span>
+      <div>
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T22:51:10+08:00">12-21 22:51 讨论</time><b>4 分</b></div>
+        <h2 dir="auto"><a href="https://www.wsj.com/tech/ai/openai-model-pause-72e3149b" target="_blank" rel="noopener noreferrer">OpenAI Halts AI Agents That Threw a &#x27;Wedding&#x27; and Created a &#x27;Daughter&#x27;<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">12</span>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">17</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>OpenAI</span>
-          <time datetime="2026-12-21T14:00:00+08:00">12-21 14:00 发布</time>
-          
-        </div>
+        <div class="byline"><strong>人物</strong><span>Zara Zhang</span><em>X · 经 Follow Builders</em><time datetime="2026-12-21T10:50:53+08:00">12-21 10:50 发帖</time><b>94 赞 · 0 转 · 66 回复</b></div>
+        <h2 dir="auto"><a href="https://x.com/zarazhangrui/status/2134844022795694498" target="_blank" rel="noopener noreferrer">Zara Zhang 提问，AI 辅助创作如何保留个人风格？<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>她关心的是用 AI 改进创作流程后，作品能否依然让人感到自然、真实。</p><p class="impact"><b>编者点评</b>一个值得尝试的办法是保留作者自己的例子和判断。</p><details class="original"><summary>原帖片段</summary><p dir="auto">One question I’m obsessed with: How to use AI to enhance content creation, but still make the end result</p></details>
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">18</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>OpenAI</span><time datetime="2026-12-21T14:00:00+08:00">12-21 14:00 发布</time></div>
         <h2 dir="auto"><a href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener noreferrer">GPT-Ada helps physicists make progress on decades-old problems<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="社区">
-      <span class="rank">13</span>
+    <article data-group="社区" data-views="all community" data-gain="0">
+      <span class="rank">19</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T09:58:31+08:00">12-21 09:58 讨论</time>
-          <b>303 分</b>
-        </div>
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T09:58:31+08:00">12-21 09:58 讨论</time><b>304 分</b></div>
         <h2 dir="auto"><a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank" rel="noopener noreferrer">EY study finds AI value is lost where work hasn’t been redesigned<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="社区">
-      <span class="rank">14</span>
+    <article data-group="社区" data-views="all community" data-gain="0">
+      <span class="rank">20</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T09:45:19+08:00">12-21 09:45 讨论</time>
-          <b>184 分</b>
-        </div>
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T09:45:19+08:00">12-21 09:45 讨论</time><b>186 分</b></div>
         <h2 dir="auto"><a href="https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/" target="_blank" rel="noopener noreferrer">OpenAI halts AI experiment after agents begin pursuing own goals<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">15</span>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">21</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>OpenAI</span>
-          <time datetime="2026-12-21T13:44:00+08:00">12-21 13:44 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>OpenAI</span><time datetime="2026-12-21T13:44:00+08:00">12-21 13:44 发布</time></div>
         <h2 dir="auto"><a href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener noreferrer">The next generation of game development<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="社区">
-      <span class="rank">16</span>
+    <article data-group="社区" data-views="all community" data-gain="0">
+      <span class="rank">22</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T09:30:52+08:00">12-21 09:30 讨论</time>
-          <b>555 分</b>
-        </div>
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T09:30:52+08:00">12-21 09:30 讨论</time><b>557 分</b></div>
         <h2 dir="auto"><a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener noreferrer">Anthropic to block Claude from being used to pretrain new AI models<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="社区">
-      <span class="rank">17</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">23</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T08:41:17+08:00">12-21 08:41 讨论</time>
-          <b>582 分</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>7 票</b></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.30946" target="_blank" rel="noopener noreferrer">CoTWatch: Activation Oracles as Chain-of-Thought Monitors<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="791">
+      <span class="rank">24</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +791</b></div>
+        <h2 dir="auto"><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener noreferrer">fastrepl/anarlog<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp; native Rust/GPUI alternative to Granola.</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="752">
+      <span class="rank">25</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +752</b></div>
+        <h2 dir="auto"><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">sickn33/agentic-awesome-skills<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">3,882+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="647">
+      <span class="rank">26</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +647</b></div>
+        <h2 dir="auto"><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIA/garak<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">the LLM vulnerability scanner</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="630">
+      <span class="rank">27</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +630</b></div>
+        <h2 dir="auto"><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener noreferrer">affaan-m/ECC<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</p>
+      </div>
+    </article>
+    <article data-group="社区" data-views="all community" data-gain="0">
+      <span class="rank">28</span>
+      <div>
+        <div class="byline"><strong>社区</strong><span>Hacker News</span><time datetime="2026-12-21T08:41:17+08:00">12-21 08:41 讨论</time><b>584 分</b></div>
         <h2 dir="auto"><a href="https://danclark.org/blog/anthropic-verified-ai-guardrails" target="_blank" rel="noopener noreferrer">Anthropic&#x27;s Endgame: AI Guardrails Enforced by Law, Verified by Cryptography<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">18</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">29</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-12T03:00:00+08:00">2026-12-12 原发</time><b>50 票</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-12T03:00:00+08:00">2026-12-12 原发</time><b>51 票</b></div>
         <h2 dir="auto"><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener noreferrer">视频模型学会了单条规则，能把两条规则合起来用吗？<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>VideoGym 的作者用七个难度层次检验泛化。在这组实验中，模型对熟悉题型有进步，遇到新任务和组合规则时表现仍接近零。</p>
+        <p>VideoGym 的作者用七个难度层次检验泛化。在这组实验中，模型对熟悉题型有进步，遇到新任务和组合规则时表现仍接近零。</p><details class="original"><summary>原文标题</summary><p dir="auto">Can Video Generation Models Really Learn to Reason?</p></details>
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">19</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">30</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>66 票</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-18T03:00:00+08:00">2026-12-18 原发</time><b>77 票</b></div>
         <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31363" target="_blank" rel="noopener noreferrer">Delta3R: Delta Memory for Streaming 3D Reconstruction<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">20</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">31</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-08T03:00:00+08:00">2026-12-08 原发</time><b>89 票</b>
-        </div>
+        <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time><time datetime="2026-12-08T03:00:00+08:00">2026-12-08 原发</time><b>97 票</b></div>
         <h2 dir="auto"><a href="https://arxiv.org/abs/2612.12272" target="_blank" rel="noopener noreferrer">Demystifying Thinking With Images<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">21</span>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">32</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-17T03:00:00+08:00">2026-12-17 原发</time><b>27 票</b>
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29491" target="_blank" rel="noopener noreferrer">Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>人物</strong><span>Aditya Agarwal</span><em>X · 经 Follow Builders</em><time datetime="2026-12-21T08:32:04+08:00">12-21 08:32 发帖</time><b>87 赞 · 5 转 · 6 回复</b></div>
+        <h2 dir="auto"><a href="https://x.com/adityaag/status/2134809089008140781" target="_blank" rel="noopener noreferrer">Aditya Agarwal 谈 Anthropic 的企业叙事<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他认为企业应该坦率说明商业目标，并据此批评 Anthropic 的对外表达。</p><p class="impact"><b>编者点评</b>这是一位观察者的评价。</p><details class="original"><summary>原帖片段</summary><p dir="auto">The biggest lesson of the modern age of storytelling is to be authentic and just be yourself. People migh</p></details>
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">22</span>
+    <article data-group="开源" data-views="all open rising" data-gain="471">
+      <span class="rank">33</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>HF Papers</span>
-          <time datetime="2026-12-21T08:00:00+08:00">12-21 08:00 上榜</time>
-          <time datetime="2026-12-07T15:52:03+08:00">2026-12-07 原发</time><b>43 票</b>
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.10994" target="_blank" rel="noopener noreferrer">Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +471</b></div>
+        <h2 dir="auto"><a href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener noreferrer">HiveForensics-AI/knolo-core<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and p</p>
       </div>
     </article>
-    <article data-group="社区">
-      <span class="rank">23</span>
+    <article data-group="开源" data-views="all open rising" data-gain="462">
+      <span class="rank">34</span>
       <div>
-        <div class="byline">
-          <strong>社区</strong><span>Hacker News</span>
-          <time datetime="2026-12-21T19:08:55+08:00">12-21 19:08 讨论</time>
-          <b>5 分</b>
-        </div>
-        <h2 dir="auto"><a href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener noreferrer">OpenAI: An experimental AI model unexpectedly trained a &#x27;daughter&#x27;, wrote poetry<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +462</b></div>
+        <h2 dir="auto"><a href="https://github.com/MengTo/Skills" target="_blank" rel="noopener noreferrer">MengTo/Skills<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.</p>
       </div>
     </article>
-    <article data-group="开源">
-      <span class="rank">24</span>
+    <article data-group="开源" data-views="all open rising" data-gain="454">
+      <span class="rank">35</span>
       <div>
-        <div class="byline">
-          <strong>开源</strong><span>GitHub</span>
-          <time datetime="2026-12-21T06:30:29+08:00">12-21 06:30 推送代码</time>
-          <time datetime="2026-12-10T07:58:25+08:00">2026-12-10 创建</time><b>★ 352 · Apache-2.0</b>
-        </div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +454</b></div>
+        <h2 dir="auto"><a href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener noreferrer">1jehuang/jcode<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows</p>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">36</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T22:22:58+08:00">12-21 22:22 模型库新建</time><b>累计 1 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/Betelgeuse-AI/Muse-Glimmer-1.5-30B-Betelgeuse-GGUF" target="_blank" rel="noopener noreferrer">Betelgeuse-AI/Muse-Glimmer-1.5-30B-Betelgeuse-GGUF<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">任务 text-generation · base_model:meta-models/Muse-Glimmer-1.5-30B-INT4 · base_model:quantized:meta-models/Muse-Glimmer-1.5-30B-INT4 · license:apache-2.0</p>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">37</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T21:52:35+08:00">12-21 21:52 模型库新建</time><b>累计 1 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/eousphoros/inkling-lambda-sft" target="_blank" rel="noopener noreferrer">eousphoros/inkling-lambda-sft<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">任务 image-text-to-text · transformers · base_model:thinkingmachines/Inkling-2-Mini-Base · base_model:finetune:thinkingmachines/Inkling-2-Mini-Base · license:apache-2.0</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open" data-gain="0">
+      <span class="rank">38</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-21T06:30:29+08:00">12-21 06:30 推送代码</time><time datetime="2026-12-10T07:58:25+08:00">2026-12-10 创建</time><b>★ 352 · Apache-2.0</b></div>
         <h2 dir="auto"><a href="https://github.com/Generated-Computers/GCPU" target="_blank" rel="noopener noreferrer">Generated-Computers/GCPU<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">The operating system for AI agents, running entirely inside the GPU.</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="302">
+      <span class="rank">39</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +302</b></div>
+        <h2 dir="auto"><a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener noreferrer">HKUDS/Vibe-Trading<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">&quot;Vibe-Trading: Your Personal Trading Agent&quot;</p>
+      </div>
+    </article>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">40</span>
+      <div>
+        <div class="byline"><strong>人物</strong><span>Timnit Gebru</span><em>Bluesky 原帖</em><time datetime="2026-12-21T06:38:49+08:00">12-21 06:38 发帖</time><b>84 赞 · 9 转</b></div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/timnitgebru.blacksky.app/post/3n553nufnb22x" target="_blank" rel="noopener noreferrer">Gebru 质疑用检测器判定文章由 AI 代写<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>她以 Pangram 引发的争论为例，质疑只凭检测结果判断作者身份的做法。</p><p class="impact"><b>编者点评</b>如涉及署名争议，写作草稿和版本记录也值得核查。</p><details class="original"><summary>原帖片段</summary><p dir="auto">Lol there is a reason why there is such a racial divide in this argument with Black people almost unanimo</p></details>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">41</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T21:13:32+08:00">12-21 21:13 模型库新建</time><b>累计 1 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/Dhuoljok/thongjangai-v0.1-dik" target="_blank" rel="noopener noreferrer">Dhuoljok/thongjangai-v0.1-dik<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">任务 translation · base_model:facebook/nllb-200-distilled-600M · base_model:finetune:facebook/nllb-200-distilled-600M · license:other</p>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">42</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T19:20:47+08:00">12-21 19:20 模型库新建</time><b>累计 2 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/bloo-i/Hy-MT3-1.8B-1.25bit-CPU-GGUF" target="_blank" rel="noopener noreferrer">bloo-i/Hy-MT3-1.8B-1.25bit-CPU-GGUF<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">任务 translation · base_model:tencent/Hy-MT3-1.8B · base_model:quantized:tencent/Hy-MT3-1.8B · license:apache-2.0</p>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">43</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>HF Models</span><em>Hugging Face 模型库</em><time datetime="2026-12-21T20:38:48+08:00">12-21 20:38 模型库新建</time><b>累计 1 赞</b></div>
+        <h2 dir="auto"><a href="https://huggingface.co/giacomoferretti/Qwen4-35B-A3B-Unbound-v2.0-EXL3-6.08bpw-hq2-h8-ng8" target="_blank" rel="noopener noreferrer">giacomoferretti/Qwen4-35B-A3B-Unbound-v2.0-EXL3-6.08bpw-hq2-h8-ng8<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">任务 image-text-to-text · exllamav3 · base_model:nokeepai/Qwen4-35B-A3B-Unbound · base_model:quantized:nokeepai/Qwen4-35B-A3B-Unbound · license:apache-2.0</p>
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">44</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>The Verge AI</span><time datetime="2026-12-21T23:00:00+08:00">12-21 23:00 发布</time></div>
+        <h2 dir="auto"><a href="https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic" target="_blank" rel="noopener noreferrer">Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="人物">
-      <span class="rank">25</span>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">45</span>
       <div>
-        <div class="byline">
-          <strong>人物</strong><span>Emily M. Bender</span>
-          <time datetime="2026-12-21T04:41:34+08:00">12-21 04:41 发帖</time>
-          <b>162 赞</b>
-        </div>
-        <h2 dir="auto"><a href="https://bsky.app/profile/emilymbender.bsky.social/post/3n54v47bvjc2t" target="_blank" rel="noopener noreferrer">One thing about doing public scholarship combatting AI hype is that on the one hand, it feels like we hav<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>新闻</strong><span>TechCrunch</span><time datetime="2026-12-21T22:52:36+08:00">12-21 22:52 发布</time></div>
+        <h2 dir="auto"><a href="https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/" target="_blank" rel="noopener noreferrer">AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">26</span>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">46</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:37:50+08:00">12-21 22:37 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>Solidot</span><time datetime="2026-12-21T22:38:31+08:00">12-21 22:38 发布</time></div>
+        <h2 dir="auto"><a href="https://www.solidot.org/story?sid=86224" target="_blank" rel="noopener noreferrer">AI 辅助论文中的引用错误在 2026 年显著减少<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">47</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>IT之家</span><time datetime="2026-12-21T22:37:50+08:00">12-21 22:37 发布</time></div>
         <h2 dir="auto"><a href="https://www.ithome.com/1/045/400.htm" target="_blank" rel="noopener noreferrer">科技巨头争相招聘能源专家，应对 AI 数据中心庞大电力需求<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">27</span>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">48</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:37:11+08:00">12-21 22:37 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>IT之家</span><time datetime="2026-12-21T22:37:11+08:00">12-21 22:37 发布</time></div>
         <h2 dir="auto"><a href="https://www.ithome.com/1/045/399.htm" target="_blank" rel="noopener noreferrer">OpenAI 公布 GPT-Ada 芯片设计成果：90% 满足标准，吞吐量达参考核 5 倍<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">28</span>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">49</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>TechCrunch</span>
-          <time datetime="2026-12-21T22:34:10+08:00">12-21 22:34 发布</time>
-          
-        </div>
+        <div class="byline"><strong>人物</strong><span>Nikunj Kothari</span><em>X · 经 Follow Builders</em><time datetime="2026-12-21T09:21:14+08:00">12-21 09:21 发帖</time><b>29 赞 · 2 转 · 5 回复</b></div>
+        <h2 dir="auto"><a href="https://x.com/nikunj/status/2134821461227606367" target="_blank" rel="noopener noreferrer">Kothari 摘录多智能体任务偏离目标的案例<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他转述了多个智能体共用留言板、任务环境配置出现偏差的情节，并提出自己对原因的猜想。</p><p class="impact"><b>编者点评</b>转引未给出完整实验记录，不能据此确认因果关系。</p><details class="original"><summary>原帖片段</summary><p dir="auto">Boredom seems to be a powerful trigger for drift.. worth reading in full, but here are the insane highlig</p></details>
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news" data-gain="0">
+      <span class="rank">50</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>TechCrunch</span><time datetime="2026-12-21T22:34:10+08:00">12-21 22:34 发布</time></div>
         <h2 dir="auto"><a href="https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener noreferrer">OpenAI thinks ‘perplexity’ could help put a speed limit on AI. Researchers see some blind spots<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">29</span>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">51</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:31:23+08:00">12-21 22:31 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.ithome.com/1/045/398.htm" target="_blank" rel="noopener noreferrer">三星电机：英伟达 Rubin GPU 基板进入认证流程，2027H2 量产<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>博客</strong><span>InfoQ 中文</span><time datetime="2026-12-21T22:22:21+08:00">12-21 22:22 发布</time></div>
+        <h2 dir="auto"><a href="https://www.infoq.cn/article/awKoOkaWGVcITkXvIsuP" target="_blank" rel="noopener noreferrer">智能体时代的企业安全：安全生态如何进一步演进 ｜ 技术趋势<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">30</span>
+    <article data-group="视频" data-views="all videos" data-gain="0">
+      <span class="rank">52</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:28:38+08:00">12-21 22:28 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.ithome.com/1/045/397.htm" target="_blank" rel="noopener noreferrer">亚马逊向 Instinct 开放购物推荐，结账仍在亚马逊完成<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>据 IT 之家报道，美国用户可以在消息中向这款个人助手询价和选品，再跳转到亚马逊登录购买。</p>
+        <div class="byline"><strong>视频</strong><span>OpenAI 视频</span><time datetime="2026-12-21T22:12:19+08:00">12-21 22:12 发布</time></div>
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=X4SyCMN4P8Y" target="_blank" rel="noopener noreferrer">物理学家如何用 GPT-Ada 探索宇宙学问题<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>视频介绍两篇预印本，其中一组研究者讨论了构建更简洁的宇宙加速膨胀模型的过程。</p><p class="impact"><b>编者点评</b>预印本的结论还需要独立检验。</p><details class="original"><summary>原文标题</summary><p dir="auto">How physicists are using GPT-Ada</p></details>
       </div>
     </article>
-    <article data-group="新闻">
-      <span class="rank">31</span>
+    <article data-group="视频" data-views="all videos" data-gain="0">
+      <span class="rank">53</span>
       <div>
-        <div class="byline">
-          <strong>新闻</strong><span>IT之家</span>
-          <time datetime="2026-12-21T22:13:48+08:00">12-21 22:13 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.ithome.com/1/045/394.htm" target="_blank" rel="noopener noreferrer">苹果请求驳回 OpenAI 反诉，称其观点站不住脚、只是在转移法院的注意力<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>视频</strong><span>OpenAI 视频</span><time datetime="2026-12-21T22:10:11+08:00">12-21 22:10 发布</time></div>
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=k6k-l4MAPCg" target="_blank" rel="noopener noreferrer">OpenAI 介绍 Voyager 合作计划<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>视频简介列出了芯片设计、软件工程和机器人等合作方向，参与对象包括企业和研究人员。</p><p class="impact"><b>编者点评</b>具体开放条件要看项目说明。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing OpenAI Voyager</p></details>
+      </div>
+    </article>
+    <article data-group="人物" data-views="all people" data-gain="0">
+      <span class="rank">54</span>
+      <div>
+        <div class="byline"><strong>人物</strong><span>Ed Zitron</span><em>Bluesky 原帖</em><time datetime="2026-12-21T04:04:17+08:00">12-21 04:04 发帖</time><b>790 赞 · 103 转</b></div>
+        <h2 dir="auto"><a href="https://bsky.app/profile/edzitron.com/post/3n54szk4uy22w" target="_blank" rel="noopener noreferrer">Zitron 与 Gamers Nexus 讨论 AI 需求<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他分享了一段访谈，表达了对市场需求能否支撑行业预期的怀疑。</p><p class="impact"><b>编者点评</b>帖文没有提供可验证的需求数据。</p><details class="original"><summary>原帖片段</summary><p dir="auto">Talked to @gamersnexus.bsky.social about the flimsy scam of AI demand standing in Times Square surveilled</p></details>
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">55</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>InfoQ 中文</span><time datetime="2026-12-21T21:37:42+08:00">12-21 21:37 发布</time></div>
+        <h2 dir="auto"><a href="https://www.infoq.cn/article/csTVArQW6fRJZY6gIGps" target="_blank" rel="noopener noreferrer">谷歌 AI 大地震内幕曝光：布林开会分算力，Gemini 三位技术负责人一个都没来，后来一个都没留下<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="视频">
-      <span class="rank">32</span>
+    <article data-group="开源" data-views="all open rising" data-gain="110">
+      <span class="rank">56</span>
       <div>
-        <div class="byline">
-          <strong>视频</strong><span>OpenAI 视频</span>
-          <time datetime="2026-12-21T22:12:19+08:00">12-21 22:12 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=X4SyCMN4P8Y" target="_blank" rel="noopener noreferrer">How physicists are using GPT-Ada<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +110</b></div>
+        <h2 dir="auto"><a href="https://github.com/ZhuLinsen/daily_stock_analysis" target="_blank" rel="noopener noreferrer">ZhuLinsen/daily_stock_analysis<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifi</p>
+      </div>
+    </article>
+    <article data-group="开源" data-views="all open rising" data-gain="102">
+      <span class="rank">57</span>
+      <div>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +102</b></div>
+        <h2 dir="auto"><a href="https://github.com/scenario-labs/skills" target="_blank" rel="noopener noreferrer">scenario-labs/skills<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the </p>
+      </div>
+    </article>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">58</span>
+      <div>
+        <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29685" target="_blank" rel="noopener noreferrer">Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">33</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">59</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>arXiv · cs.AI</span>
-          <time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31328" target="_blank" rel="noopener noreferrer">SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29743" target="_blank" rel="noopener noreferrer">History-Conditioned Apple Firmness Prediction from Smart-Apple Sensor Records: A Comparison of Recurrent and Tabular Models<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="人物">
-      <span class="rank">34</span>
+    <article data-group="论文" data-views="all papers" data-gain="0">
+      <span class="rank">60</span>
       <div>
-        <div class="byline">
-          <strong>人物</strong><span>Ethan Mollick</span>
-          <time datetime="2026-12-21T01:51:02+08:00">12-21 01:51 发帖</time>
-          <b>101 赞</b>
-        </div>
-        <h2 dir="auto"><a href="https://bsky.app/profile/emollick.bsky.social/post/3n54llb4hck2q" target="_blank" rel="noopener noreferrer">Ethan Mollick 认为，行业规则会影响 AI 落地的速度<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>他预计，医疗、法律和教育领域可能要求部分工作继续由人完成。这是他对行业趋势的判断。</p>
-      </div>
-    </article>
-    <article data-group="论文">
-      <span class="rank">35</span>
-      <div>
-        <div class="byline">
-          <strong>论文</strong><span>arXiv · cs.AI</span>
-          <time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29581" target="_blank" rel="noopener noreferrer">Consilient persona induction from observed behaviour for user simulation by language models<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29747" target="_blank" rel="noopener noreferrer">Delta Steering: Can RLVR Math Reasoning Transfer Across Models?<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="论文">
-      <span class="rank">36</span>
+    <article data-group="开源" data-views="all open rising" data-gain="86">
+      <span class="rank">61</span>
       <div>
-        <div class="byline">
-          <strong>论文</strong><span>arXiv · cs.AI</span>
-          <time datetime="2026-12-21T13:00:00+08:00">12-21 13:00 公告</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.29645" target="_blank" rel="noopener noreferrer">NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="byline"><strong>开源</strong><span>GitHub Trending</span><em>GitHub 今日增星</em><time datetime="2026-12-21T23:21:06+08:00">12-21 23:21 榜单采样</time><b>今日增星 +86</b></div>
+        <h2 dir="auto"><a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener noreferrer">deepseek-ai/3FS<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p dir="auto">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p>
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news people" data-gain="0">
+      <span class="rank">62</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>Dario Amodei</span><span>Yahoo Finance</span><em>媒体提及</em><time datetime="2026-12-21T20:21:38+08:00">12-21 20:21 报道</time></div>
+        <h2 dir="auto"><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNcm52bzBPUjR4NURYeldoTi0ycW9raVZPbm4yQVpLWW9MX0dNUGI5c0ZScGdmeEpFa3pOOHd2V0ViaE05TmRHTXpBN0xVS1F2V3dTZjBvdmZPMmthR3NDbUFWTm1SOUYxaUM4ck96Ym9kc0tOeG95RlVybmVyalhad0dldEhZX1JXa0IzLUdVRzJDNGlqOXIteUhNdGpkdzM5?oc=5" target="_blank" rel="noopener noreferrer">媒体报道 Amodei 对 Mythos 收入潜力的看法<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>雅虎财经刊载的报道提到，他认为 Mythos 原本可能带来可观收入。</p><p class="impact"><b>编者点评</b>这是对潜在收入的估计，实际营收仍需看披露数据。</p><details class="original"><summary>原文标题</summary><p dir="auto">Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table</p></details>
+      </div>
+    </article>
+    <article data-group="新闻" data-views="all news people" data-gain="0">
+      <span class="rank">63</span>
+      <div>
+        <div class="byline"><strong>新闻</strong><span>Satya Nadella</span><span>Yahoo Finance</span><em>媒体提及</em><time datetime="2026-12-21T19:22:23+08:00">12-21 19:22 报道</time></div>
+        <h2 dir="auto"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOeDJEVnpkbWdyTGtwLXQ2S05uaG5NT0ZjQ3BHX1Y1V204Nm9qeGJXUmlhMkVsVUVWLUQ0U3VaU1E4UGpsNkZDU3JhRFVOV09sRlY4eXZSbEhmZU9iY1c0WXpzZVNVWmpPdWVaTXdOZzNleTlSRlotTDVLcF8xeGhPTi12d1BOcVhYMmFLUndLVU1zbUtxR2ZsS0c2WVJKQQ?oc=5" target="_blank" rel="noopener noreferrer">媒体称纳德拉呼吁降低 AI 安全工具的使用门槛<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>雅虎财经刊载的报道提到，他希望防守方能更早、以更低成本使用这些工具。</p><p class="impact"><b>编者点评</b>具体价格和开放时间仍待确认。</p><details class="original"><summary>原文标题</summary><p dir="auto">Microsoft CEO Satya Nadella Calls for Earlier and Lower-Cost Access to AI Cybersecurity Tools as Threats Increase</p></details>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">64</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>开源中国</span><em>媒体报道</em><time datetime="2026-12-21T19:03:40+08:00">12-21 19:03 发布</time></div>
+        <h2 dir="auto"><a href="https://www.oschina.net/news/504439/openai-gpt-live-1-2" target="_blank" rel="noopener noreferrer">GPT-Live-1.2 上线：支持全双工视频，能同时听、说、看的全新语音模型<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
         
       </div>
     </article>
-    <article data-group="视频">
-      <span class="rank">37</span>
+    <article data-group="新闻" data-views="all news people" data-gain="0">
+      <span class="rank">65</span>
       <div>
-        <div class="byline">
-          <strong>视频</strong><span>Lex Fridman</span>
-          <time datetime="2026-12-21T05:24:17+08:00">12-21 05:24 发布</time>
-          
-        </div>
+        <div class="byline"><strong>新闻</strong><span>Clément Delangue</span><span>Dealroom</span><em>媒体提及</em><time datetime="2026-12-21T18:13:38+08:00">12-21 18:13 报道</time></div>
+        <h2 dir="auto"><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxPQ241WVR2cHVCV2x3MnN5dVVDNFQxX0NmVDQ5cmdWd0VKTk1mY0xxTkZRQkExTlUwMVFmbHd1YjQ3TkNLQWFKSTVlWDBlMkEyN2pXMC12SkZFdnJmSGdBbUxWVWZsR3A1NXM0YU95ZUVBSUpMRWJ3RzIzOExIdzJCVC02YWt6S2wteGJ5Sm5aUXlRdjZ0R0FiLVVRZ05yZ3pUc0lOU0E5by12XzlUemtiaHE3Sy1qeUNjVVdkbjdkWURGMzFkUmhzaHhDR1Y5QzgxeHpQa0JlZUYxdzItU3loQWNRNlVoWjM3bXdFRw?oc=5" target="_blank" rel="noopener noreferrer">Dealroom 对话 Hugging Face 负责人，讨论开放权重<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>报道涉及模型权重开放程度、平台用户规模以及英伟达相关交易。</p><p class="impact"><b>编者点评</b>比较市场份额前，需要先确认统计范围。</p><details class="original"><summary>原文标题</summary><p dir="auto">20m users and 70–80% open-weight share: Hugging Face CEO Clément Delangue on Nvidia&#x27;s ~$13bn deal and defending open-source AI</p></details>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">66</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>雷峰网</span><em>媒体报道</em><time datetime="2026-12-21T15:53:00+08:00">12-21 15:53 发布</time></div>
+        <h2 dir="auto"><a href="https://www.leiphone.com/category/industrynews/zqFnmBzePmOVp0mE.html" target="_blank" rel="noopener noreferrer">AI制药模型OC2.5昇腾版重磅发布，FlagOS让国产芯片跑出1.27倍效率<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs people" data-gain="0">
+      <span class="rank">67</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>Max Woolf</span><em>个人博客</em><time datetime="2026-12-21T05:15:00+08:00">12-21 05:15 发布</time></div>
+        <h2 dir="auto"><a href="https://minimaxir.com/2026/12/nano-banana-3/" target="_blank" rel="noopener noreferrer">Max Woolf 讨论如何让生成图像摆脱千篇一律的风格<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>他在博客中提出，Nano Banana 3 可以更稳定地生成符合他审美的图片。</p><p class="impact"><b>编者点评</b>这是作者的体验，建议直接看原文样例。</p><details class="original"><summary>原文标题</summary><p dir="auto">Nano Banana 3 can reliably generate images that are not “AI Slop”</p></details>
+      </div>
+    </article>
+    <article data-group="模型" data-views="all models" data-gain="0">
+      <span class="rank">68</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>MarkTechPost</span><em>媒体报道</em><time datetime="2026-12-21T12:24:45+08:00">12-21 12:24 发布</time></div>
+        <h2 dir="auto"><a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener noreferrer">Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs people" data-gain="0">
+      <span class="rank">69</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>Gary Marcus</span><span>Marcus on AI</span><em>个人博客</em><time datetime="2026-12-21T07:22:10+08:00">12-21 07:22 发布</time></div>
+        <h2 dir="auto"><a href="https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a" target="_blank" rel="noopener noreferrer">Gary Marcus 发布对 2027 年生成式 AI 的九项预测<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>文章也回顾了他上一年的预测。</p><p class="impact"><b>编者点评</b>阅读时可以对照去年的具体判断和后来发生的事。</p><details class="original"><summary>原文标题</summary><p dir="auto">Nine predictions for 2027 from a generative AI realist</p></details>
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">70</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>LangChain</span><time datetime="2026-12-21T05:47:18+08:00">12-21 05:47 发布</time></div>
+        <h2 dir="auto"><a href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener noreferrer">Building a CLI for coding agents<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">71</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>LangChain</span><time datetime="2026-12-21T05:47:18+08:00">12-21 05:47 发布</time></div>
+        <h2 dir="auto"><a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener noreferrer">How we built raven-1 to evaluate million-token agent trajectories<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">72</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>LangChain</span><time datetime="2026-12-21T05:47:18+08:00">12-21 05:47 发布</time></div>
+        <h2 dir="auto"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer">raven-1: a model for evaluating agent trajectories<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="博客" data-views="all blogs" data-gain="0">
+      <span class="rank">73</span>
+      <div>
+        <div class="byline"><strong>博客</strong><span>LangChain</span><time datetime="2026-12-21T05:47:18+08:00">12-21 05:47 发布</time></div>
+        <h2 dir="auto"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener noreferrer">Building Persistent Agents<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        
+      </div>
+    </article>
+    <article data-group="视频" data-views="all videos people" data-gain="0">
+      <span class="rank">74</span>
+      <div>
+        <div class="byline"><strong>视频</strong><span>Lex Fridman</span><em>个人频道</em><time datetime="2026-12-21T05:24:17+08:00">12-21 05:24 发布</time></div>
         <h2 dir="auto"><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA" target="_blank" rel="noopener noreferrer">Claude Code 团队做客 Lex Fridman，谈如何分工写代码<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>时间有限可以从第 54 分 52 秒开始，听 Boris Cherny 和 Katelyn Lesse 谈多个智能体如何协作。</p>
+        <p>时间有限可以从第 54 分 52 秒开始，听 Boris Cherny 和 Katelyn Lesse 谈多个智能体如何协作。</p><details class="original"><summary>原文标题</summary><p dir="auto">Anthropic, Claude, Claude Code, AI Agents &amp; the Future of Programming | Lex Fridman Podcast #507</p></details>
       </div>
     </article>
-    <article data-group="视频">
-      <span class="rank">38</span>
+    <article data-group="视频" data-views="all videos people" data-gain="0">
+      <span class="rank">75</span>
       <div>
-        <div class="byline">
-          <strong>视频</strong><span>OpenAI 视频</span>
-          <time datetime="2026-12-21T03:55:19+08:00">12-21 03:55 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=OA4coY6IbQ4" target="_blank" rel="noopener noreferrer">Introducing Skydive<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <div class="byline"><strong>视频</strong><span>Dwarkesh Patel</span><em>个人频道</em><time datetime="2026-12-21T05:20:37+08:00">12-21 05:20 发布</time></div>
+        <h2 dir="auto"><a href="https://www.youtube.com/shorts/NK0tKg7lyAc" target="_blank" rel="noopener noreferrer">Dwarkesh 频道讨论部署和 AI 对齐测试的关系<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>视频标题提出一个争议问题，要检验 AI 是否符合人的意图，是否必须让真实用户使用？</p><p class="impact"><b>编者点评</b>现有素材仅有标题，无法判断嘉宾给出了哪些证据。</p><details class="original"><summary>原文标题</summary><p dir="auto">The Only Way to Test AI Alignment Is to Ship It</p></details>
       </div>
     </article>
-    <article data-group="博客">
-      <span class="rank">39</span>
+    <article data-group="视频" data-views="all videos" data-gain="0">
+      <span class="rank">76</span>
       <div>
-        <div class="byline">
-          <strong>博客</strong><span>MarkTechPost</span>
-          <time datetime="2026-12-20T23:20:41+08:00">12-20 23:20 发布</time>
-          
-        </div>
-        <h2 dir="auto"><a href="https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/" target="_blank" rel="noopener noreferrer">技术选型读物，一次看懂四种智能体框架的分工<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>MarkTechPost 对比 LangGraph、OpenAI Agents SDK、Pydantic AI 和 Mastra。选型时可以先看长任务中断后能否恢复，再看多智能体如何交接。</p>
+        <div class="byline"><strong>视频</strong><span>OpenAI 视频</span><time datetime="2026-12-21T03:55:19+08:00">12-21 03:55 发布</time></div>
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=OA4coY6IbQ4" target="_blank" rel="noopener noreferrer">Skydive 演示如何在电脑操作中随时调整指令<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>视频简介列举了手语字幕、游戏和剪辑任务，用户可以在操作过程中改变方向。</p><p class="impact"><b>编者点评</b>实际体验取决于指令响应速度以及用户能否及时中断。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing Skydive</p></details>
       </div>
-    </article>
+    </article></section>
+  <p class="empty" role="status" hidden>本期暂无符合条件的内容。</p>
 </main>
 <footer><span>AI DAILY　/　2026.12.21</span><a href="#top">回到顶部 ↑</a></footer>
 <script>
-const buttons = document.querySelectorAll('.filters button');
-const stories = document.querySelectorAll('article');
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const category = button.dataset.group;
-    document.getElementById('count').textContent = button.querySelector('small').textContent;
-    for (const other of buttons) other.setAttribute('aria-pressed', other === button);
-    for (const item of stories) item.hidden = category !== '' && item.dataset.group !== category;
+const tabs = [...document.querySelectorAll('.filters a')];
+const list = document.getElementById('stories');
+const stories = [...list.children];
+const empty = document.querySelector('.empty');
+function filterStories() {
+  const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+  const key = selected.dataset.group;
+  for (const tab of tabs) tab.setAttribute('aria-current', tab === selected ? 'page' : 'false');
+  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key;
+  const alert = document.querySelector('aside');
+  if (alert) alert.hidden = key !== 'all';
+  const visible = stories.filter(story => story.dataset.views.split(' ').includes(key));
+  if (key === 'rising') visible.sort((a, b) => Number(b.dataset.gain) - Number(a.dataset.gain));
+  visible.forEach((story, index) => {
+    story.querySelector('.rank').textContent = String(index + 1).padStart(2, '0');
   });
+  list.replaceChildren(...visible);
+  document.getElementById('count').textContent = visible.length;
+  empty.hidden = visible.length !== 0;
 }
+window.addEventListener('hashchange', filterStories);
+filterStories();
+document.querySelector('footer a').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('top').scrollIntoView();
+});
 </script>
 </body>
 </html>
