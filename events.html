@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e4461d'/%3E%3Cpath d='M1 16H31M16 1V31' stroke='white'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='15' fill='none' stroke='white'/%3E%3C/svg%3E">
+<title>事件追踪 · 多源专题 · 2026.12.22</title>
+<link rel="alternate" type="application/rss+xml" title="全球 AI 热榜" href="feed.xml">
+<style>
+:root { --ink:#1b1c18; --accent:#c63712; --muted:#65655c; --rule:#d4d4cb; --paper:#f8f7f1;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
+* { box-sizing:border-box }
+html { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:auto; width:min(90%,1050px); overflow-wrap:anywhere }
+a { color:inherit; text-decoration:none }
+a:hover { color:var(--accent) }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+header,nav,footer,.stats,.brand,nav a,.byline { display:flex; align-items:center }
+header,footer { justify-content:space-between; border-bottom:1.5px solid; padding:19px 0 }
+.brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em; gap:9px }
+.brand svg { width:31px; fill:#e4461d }
+nav { gap:24px; font-weight:600; font-size:14px }
+nav a { gap:6px; min-height:32px }
+nav svg,.arrow { fill:none; stroke:currentColor; stroke-width:1.75; width:17px; height:17px }
+.masthead { position:relative; padding:34px 0 23px; isolation:isolate }
+.dateline,.rank,time,small,.stats b,footer { font-family:var(--mono) }
+.dateline,.stats,footer,.issue { font-size:14px; color:var(--muted) }
+.dateline strong { color:var(--accent); letter-spacing:.08em; padding-right:1em; white-space:nowrap }
+.dateline strong::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.5em; background:currentColor; border-radius:50% }
+h1 { margin:14px 0 17px; font-size:clamp(44px,7vw,84px); font-weight:850; line-height:1.14; letter-spacing:-.055em }
+.masthead p { font-size:18px; line-height:1.72; margin:0 0 16px; max-width:64%; text-wrap:pretty }
+.stats { flex-wrap:wrap; gap:6px 20px; max-width:70% }
+.stats b { color:var(--ink); font-size:16px }
+.globe { position:absolute; width:33%; max-height:100%; top:50%; right:0; transform:translateY(-50%); z-index:-1 }
+summary { cursor:pointer; width:fit-content; max-width:100% }
+summary:hover,summary::marker { color:var(--accent) }
+details[open] summary { margin-bottom:6px }
+.catalog,.issue { font-size:14px; color:var(--muted); margin:0 0 16px }
+.catalog b { color:var(--ink) }
+dl { display:grid; grid-template-columns:minmax(100px,1fr) 5fr; margin:14px 0 24px; line-height:1.8 }
+dt,dd { border-top:1px solid var(--rule); padding:12px 0; margin:0 }
+dt { color:var(--ink); font-weight:650 }
+dt small { color:var(--accent) }
+.issue summary { color:var(--accent) }
+aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
+aside > strong { display:block; margin-bottom:6px; font-size:14px; color:var(--accent); margin-right:12px }
+aside time { color:var(--muted); font-size:13px }
+.track,.finder,.resources { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px }
+.track,.finder { margin:0 0 14px; padding:12px 0; border-block:1px solid var(--rule); font-size:14px }
+.track b,.resources a { color:var(--accent) }
+.track span { color:var(--muted) }
+.track:hover b,.resources a:hover { text-decoration:underline }
+.resources { margin-top:10px; font-size:14px }
+.finder { font-weight:600 }
+.finder input { flex:1; min-width:150px; background:transparent; color:var(--ink); font:inherit; border:0; font-weight:400; padding:6px }
+.byline span.tag { font-size:12px; padding:1px 6px; background:#ecece4; font-weight:500 }
+.releases .masthead p { font-size:15px; max-width:60% }
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
+.filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
+.filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
+.guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
+.guide a,.credits a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+#people-panel { padding:6px 0 16px; border-bottom:1px solid var(--rule); font-size:14px; color:var(--muted) }
+#people-panel p { margin:3px 0; text-wrap:pretty }
+#people-panel .finder { color:var(--ink); padding:7px 0; margin-bottom:12px }
+#people-panel input { width:100%; min-width:0; font-size:16px }
+.channels { display:flex; gap:clamp(16px,3vw,36px) }
+.channels a { color:var(--ink); padding:10px 0; font-weight:600; text-align:center }
+.channels a[aria-current=page],.channels a:hover { color:var(--accent) }
+.channels a[aria-current=page] { box-shadow:inset 0 -2px currentColor }
+.credits { margin-top:8px; color:var(--muted); font-size:14px; line-height:1.8 }
+.credits a { white-space:nowrap }
+.byline span.handle,.byline span.verified { color:var(--muted); font-weight:400 }
+.byline span.handle { font-family:var(--mono) }
+.byline span.verified { font-size:12px }
+small { font-size:12px }
+article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
+.event-nav { margin-top:-15px }
+.event-link { display:inline-block; font-size:14px; margin-top:12px; color:var(--accent); font-weight:600 }
+.event-link:hover,.events article a:hover { text-decoration:underline }
+.events .filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.events .byline { flex-wrap:wrap; gap:4px 16px }
+.events .byline b { color:var(--accent) }
+.events .catalog p { max-width:68ch; margin:8px 0 }
+.events .finder input { font-size:16px }
+.events article { padding-block:30px; scroll-margin-top:12px }
+.events article:target { border-top:2px solid var(--accent) }
+.events .citations { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; align-items:center; font-size:14px }
+.events .citations a { color:var(--muted); border-bottom:1px dotted #adab9f }
+.events .citations a:hover { color:var(--accent) }
+.events .event-trail { position:relative; border-top:1px solid var(--rule); margin-top:16px; padding-top:13px }
+.event-trail > a { position:absolute; right:0; top:0 }
+.event-trail summary { color:var(--accent); font-size:15px; font-weight:600; margin-right:80px }
+.event-trail ol { list-style:none; padding:0 0 0 16px; margin:18px 0 0 5px; border-left:1px solid #c4bfae }
+.event-trail li { display:grid; grid-template-columns:145px 1fr; position:relative; gap:0 20px; margin-bottom:18px }
+.event-trail li::before { content:""; position:absolute; top:7px; left:-21px; border-radius:50%; width:9px; height:9px; background:#aaa697 }
+.event-trail li:first-child::before { background:var(--accent) }
+.event-trail time,.event-trail small { display:block; font:13px/1.7 var(--mono); color:var(--muted) }
+.event-trail time span { display:block }
+.event-trail b { color:var(--accent) }
+@media(max-width:760px) {
+  .events .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .events .filters a:nth-child(n) { grid-column:span 1 }
+  .events .filters a small { display:block }
+  .events .finder { gap:0; font-size:0 }
+  .events .finder input { padding-left:0 }
+  .event-trail li { grid-template-columns:1fr; font-size:14px }
+  .event-trail time span { display:inline }
+  .event-trail summary,.event-trail .event-link { font-size:13px }
+  .event-trail ol { margin-left:-23px }
+  .events .byline,.events .citations { font-size:12px }
+}
+[hidden] { display:none }
+.rank { font-size:28px; line-height:1.12; letter-spacing:-.05em; color:var(--muted) }
+article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--accent) }
+.byline { gap:4px 16px; font-size:13px; color:var(--muted); flex-wrap:wrap }
+.byline span,.byline b { color:var(--ink); font-weight:600 }
+.byline b { margin-left:auto }
+.byline em { font-style:normal; border-left:1px solid var(--rule); padding-left:10px }
+.impact b { color:var(--accent); font-size:.9em; margin-right:.75em }
+.original { margin-top:10px; font-size:14px; color:var(--muted) }
+.original p { margin-top:0; color:inherit }
+h2 { margin:7px 0 0; font-size:clamp(20px,2.25vw,26px); letter-spacing:-.022em; line-height:1.38; text-wrap:pretty }
+.arrow { color:var(--muted); margin-left:.4em; width:.75em; height:.75em }
+article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:56em }
+.empty { margin:52px auto; text-align:center; color:var(--muted) }
+footer { border:none; font-size:13px; padding:28px 0 45px }
+@media(max-width:940px) {
+  .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .releases .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .filters a { font-size:14px; padding:11px 0 8px }
+}
+@media(max-width:760px) {
+  header { padding:12px 0 }
+  nav { gap:15px; font-size:13px }
+  .brand { font-size:17px; gap:6px }
+  .brand svg { width:24px }
+  .masthead { padding:23px 0 21px }
+  h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
+  .globe { top:40px; transform:none; width:min(25%,135px); right:-2% }
+  .dateline,.stats,footer,.issue { font-size:12px }
+  .releases .masthead p { max-width:none; font-size:14px }
+  .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
+  .stats { gap:4px 14px; max-width:none }
+  .stats b { font-size:14px }
+  .byline { font-size:12px; gap:3px 10px }
+  article { grid-template-columns:39px minmax(0,1fr); padding:19px 0 }
+  article p,aside p { font-size:15px }
+  .rank { font-size:21px }
+  .catalog,.guide,.original,.credits,#people-panel { font-size:13px }
+  #people-panel .finder { gap:8px }
+  dl { display:block }
+  dt { padding:8px 0 2px }
+  dd { border-top:none; padding:0 0 9px }
+  summary { padding:4px 0 }
+  small { font-size:11px }
+  aside { padding:15px 16px; margin-bottom:18px }
+}
+@media(max-width:520px) {
+  .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .filters a { grid-column:span 3 }
+  .filters a:nth-child(-n+6) { grid-column:span 4 }
+  .releases .filters a { grid-column:span 1 }
+  .releases .filters a small { display:block }
+  .channels { justify-content:space-between; gap:6px }
+  .channels small { display:block; margin-top:2px }
+  .channels a { padding:8px 2px }
+  #people-panel .finder { font-size:0; gap:0 }
+  #people-panel input { padding-left:0 }
+  .globe { top:39px; width:min(28%,110px) }
+  .masthead p { margin-top:20px }
+  .stats { gap:4px 10px }
+  nav svg { display:none }
+}
+@media(max-width:360px) {
+  nav { gap:9px }
+  .filters a { font-size:13px }
+  .globe { width:23%; top:49px }
+}
+.discover-link { margin-top:-15px; gap:8px 18px }
+.discover-link a:hover { text-decoration:underline }
+.scope,.model-info,.motion { color:var(--muted); font-size:14px }
+.scope { margin-bottom:16px }
+.scope { display:flex; gap:4px 16px; flex-wrap:wrap }
+.motion { display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 0; font-variant-numeric:tabular-nums }
+.motion span:nth-child(3) { color:var(--accent); font-weight:600 }
+.discover .filters { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)) }
+.discover .finder input { font-size:16px }
+.discover .masthead { padding-bottom:8px }
+.discover .rank { font-size:24px }
+@media(max-width:760px) {
+  .discover .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .discover .filters a { grid-column:span 3; font-size:13px }
+  .discover .filters a:nth-child(n+5) { grid-column:span 4 }
+  .discover .finder { font-size:0; gap:0 }
+  .discover .finder input { padding-left:0 }
+  .discover-link { font-size:13px; gap:6px 10px; justify-content:space-between }
+  .scope,.motion { font-size:12px }
+  .discover .rank { font-size:20px }
+}
+/* Technical topics and per-reader controls. */
+.interest-link { margin-top:-15px; justify-content:flex-start }
+#focus { font-size:14px; border-bottom:1px solid var(--rule); padding-bottom:5px }
+#focus button { background:transparent; padding:6px 0; border:0; font:inherit; font-weight:600; cursor:pointer; color:var(--muted) }
+#focus button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#focus button:hover,#focus a:hover,#focus a[aria-current=page],.labels a:hover { color:var(--accent) }
+#focus a[aria-current=page] { box-shadow:inset 0 -2px currentColor }
+#focus .guide { margin:6px 0 10px }
+.focus-nav,.reader-links,.topics,.interests,.labels { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px }
+.focus-nav { justify-content:space-between; border-bottom:1px solid var(--rule); gap:6px }
+.reader-links a,#focus #settings { font-weight:650; padding:12px 0 }
+#focus #settings { color:var(--accent) }
+.topics { color:#5a594e }
+.topics a { padding:8px 0 }
+#focus #more { margin-left:auto; font-weight:500 }
+#interests { padding:14px 16px; background:#f0eee3; margin:10px 0 }
+.interests { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px 12px; padding:10px 0 }
+.interests label { display:flex; align-items:center; gap:6px; min-height:32px; cursor:pointer }
+.interests input { margin:0; width:16px; height:16px; accent-color:var(--accent) }
+#interests button { margin-right:20px }
+#interests button[type=submit] { background:var(--ink); padding:7px 12px; color:white }
+#interests span,#notice { font-size:13px; color:var(--muted) }
+#notice { padding:8px 0; color:var(--accent) }
+.labels { gap:4px 14px; color:var(--muted); margin:6px 0; font-size:13px }
+.labels a::before { content:"#"; color:#989783; margin-right:3px }
+.personal .labels a.match { color:var(--accent); font-weight:600 }
+.personal .labels::before { content:"推荐方向"; font-weight:600 }
+.personal .labels a:not(.match) { display:none }
+.chart { margin:10px 0; font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums }
+.chart b { color:var(--accent); margin-right:14px }
+.chart summary span { display:inline-block; color:var(--muted); margin-left:12px }
+.chart ol { list-style:none; margin:10px 0; padding:8px 0; display:grid; grid-template-columns:repeat(7,1fr);
+  max-width:530px; background:#efede2 }
+.chart li { display:grid; text-align:center; gap:3px; font-size:13px }
+.chart small,.chart div { color:var(--muted); font-size:12px }
+.chart li span { height:40px; display:flex; align-items:end; justify-content:center }
+.chart i { background:#a59d88; width:38% }
+.chart li:last-child i { background:var(--accent) }
+@media(max-width:760px) {
+  .interests { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .interest-link { gap:8px 20px; font-size:13px }
+  #interests span { display:block; margin-top:10px }
+  #focus,.chart { font-size:13px }
+  .reader-links,.topics { gap:0 12px }
+  .reader-links a { padding:10px 0 }
+  .chart { line-height:1.8 }
+  .chart small,.chart li { font-size:11px }
+  .chart ol { margin-left:-37px }
+}
+@media(max-width:420px) {
+  .reader-links,.topics { gap:0 9px }
+  .reader-links a small,.topics a small { font-size:10px }
+  #focus .guide { font-size:13px }
+}
+@media(max-width:370px) {
+  .reader-links small,.topics small { display:none }
+  .interest-link { gap:6px 12px }
+}
+[hidden] { display:none }
+</style>
+</head>
+<body class="events">
+<header id="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</div>
+  <nav aria-label="阅读与订阅">
+    <a href="index.html">滚动热榜</a>
+    <a href="events.png"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="1.5" width="14" height="17" rx="1"/><circle cx="8" cy="7" r="1.3"/><path d="m3 15 4-3 2 2 5-5 3 3"/></svg>海报</a>
+    <a href="feed.xml"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="4" cy="16" r="1.4" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 3a15 15 0 0 1 15 15"/></svg>RSS</a>
+  </nav>
+</header>
+<main>
+  <section class="masthead">
+    <div class="dateline"><strong>多源专题</strong>2026.12.22　周二　22:42 北京时间</div>
+    <h1>事件追踪</h1>
+    <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
+      <g stroke="#898b7f" stroke-width=".8">
+        <path d="M16 100h308m-154 96V4" stroke-dasharray="2 5"/>
+        <path d="M18 20h10m-5-5v10m289 155h10m-5-5v10M18 180h10m-5-5v10m289-165h10m-5-5v10"/>
+      </g>
+      <g transform="translate(170 100) rotate(-21)" fill="none">
+        <ellipse rx="164" ry="30" stroke="#20201c" stroke-width="1.5"/>
+        <ellipse rx="141" ry="50" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle r="85" fill="#e7471d"/>
+        <g stroke="#fff3df" stroke-width="1.1">
+          <ellipse rx="82" ry="85"/><ellipse rx="74" ry="85"/><ellipse rx="61" ry="85"/>
+          <ellipse rx="44" ry="85"/><ellipse rx="23" ry="85"/><path d="M0-85V85"/>
+          <path d="M-85 0H85m-167-22H82m-164 44H82m-156-64H74m-148 84H74m-134-102H60m-120 120H60m-102-134H42m-84 148H42m-64-156H22m-44 164H22"/>
+        </g>
+        <path d="M-164 0a164 30 0 0 0 328 0" stroke="#20201c" stroke-width="1.5"/>
+        <path d="M-141 0a141 50 0 0 0 282 0" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle cx="124" cy="19.6" r="6" fill="#20201c"/><circle cx="-116" cy="-28.4" r="4" fill="#e7471d"/>
+      </g>
+    </svg>
+    <p>按时间梳理发布、研究与各方回应。展开时间线查看原文。</p>
+    <div class="stats"><span>近 <b>7</b> 天</span><span>收录 <b>9</b> 条</span><span>展示 <b id="count" aria-live="polite">9</b> 条</span><span>采集成功 <b>221/221</b></span></div>
+  </section>
+  <label class="finder">查找事件<input id="query" type="search" placeholder="搜索产品、作者或原文标题" autocomplete="off"></label><details class="catalog"><summary>如何关联原文和判断时间？</summary><p>按明确版本、产品动作或论文与仓库的直接链接匹配。至少两个出处才展示，来源数量不代表独立证实。近七天有进展的事件可附近三十天的官方背景，每组精选至多十六条。只有日期的材料不推测时分。</p><p>人物观点仅代表发言人，X 帖来自转引。视频仅依据标题与简介。权重库建库、论文修订和代码推送分别记录，同名衍生版不代表官方背书。点击「专题链接」可直接打开该事件的完整时间线。</p></details>
+  
+  
+  
+  <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部事件 <small>9</small></a><a href="#official" data-group="official" aria-current="false">官方动态 <small>5</small></a><a href="#research" data-group="research" aria-current="false">论文与代码 <small>1</small></a><a href="#models" data-group="models" aria-current="false">模型生态 <small>2</small></a><a href="#voices" data-group="voices" aria-current="false">人物观点 <small>4</small></a><a href="#video" data-group="video" aria-current="false">视频解读 <small>1</small></a></div>
+  
+  
+  <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
+  <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
+  <p class="guide" data-section="papers" hidden>论文标题直达 arXiv。HF 榜日与 arXiv 公告日分别标注，论文结论以作者报告为准。</p>
+  <p class="guide" data-section="code" hidden>“摘要列出的代码”取自论文摘要，“HF 关联仓库”来自社区登记。仓库与论文的对应关系、许可和可复现性需自行核对。</p>
+  <p class="guide" data-section="hot" hidden>保留 <a href="https://huggingface.co/models?sort=trending">Hugging Face 趋势榜</a> 原始名次，筛选公开且列有权重的模型。热度反映社区关注度，不能用于比较性能。</p>
+  <p class="guide" data-section="speed" hidden>比较同一来源两次采样的累计星数，按每小时净增排序。间隔 30 至 180 分钟，优先接近一小时的样本。新项目在下次满足条件时入榜。</p>
+  <p class="guide" data-section="open" hidden>项目描述来自公开仓库。今日增星取自 GitHub Trending，小时增速由两次采样计算。使用前请查看项目许可。</p>
+  <p class="guide" data-section="terms" hidden>收录涉及价格或上下文的条目，也包括价格不变的说明。具体适用范围以厂商原文为准。</p>
+  <p class="guide" data-section="weights" hidden>权重库按创建时间记录，可能早于正式公告。下载和使用前请核对模型许可。</p>
+  <section id="stories" aria-label="热榜内容">
+    <article id="event-claude-5-6" data-views="all official voices video">
+      <span class="rank">01</span>
+      <div>
+        <div class="byline"><strong>人物 · 博客 · 官方 · 报道 · 视频</strong>
+          <span>最近记录　12-22 20:13　钛媒体</span></div>
+        <h2>Claude 5.6</h2>
+        <p>Anthropic 发布 Opus 5.6 和 Sonnet 5.6，AWS 随后公布两款模型的接入方式。Sonnet 5.6 默认使用中等推理强度，Simon Willison 则分享了视频生成体验。</p><p class="impact"><b>编者观察</b>升级前先固定推理强度，在同一批任务上比较结果、耗时与成本，避免把默认设置的变化误读为模型能力变化。</p><div class="citations"><strong>依据</strong><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener noreferrer" target="_blank">〔1〕Anthropic Newsroom&nbsp;↗</a><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" rel="noopener noreferrer" target="_blank">〔2〕AWS AI&nbsp;↗</a><a href="https://platform.claude.com/docs/en/release-notes/overview#december-21-2026:~:text=On%20Claude%20Sonnet%205.6%2C%20thinking%20is%20always%20on%20and%20the%20default%20effort%20is%20medium.%20If%20you%20rely%20on%20Claude%20Sonnet%205.5%E2%80%99s%20high" rel="noopener noreferrer" target="_blank">〔3〕Claude Platform&nbsp;↗</a><a href="https://x.com/simonw/status/2135160944611459135" rel="noopener noreferrer" target="_blank">〔4〕Simon Willison&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　16 条</summary><ol><li><time datetime="2026-12-22T20:13:54+08:00">12-22 20:13 <span>发布</span></time><div><small>报道　钛媒体 </small><a href="https://www.tmtpost.com/8249438.html" rel="noopener noreferrer" target="_blank">硬刚OpenAI！Claude 5.6双模型齐发，为何越强越受争议？&nbsp;↗</a></div></li><li><time datetime="2026-12-22T19:47:55+08:00">12-22 19:47 <span>发布</span></time><div><small>报道　The Decoder </small><a href="https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide/" rel="noopener noreferrer" target="_blank">How to prompt Claude Opus 5.6 according to Anthropic&#x27;s new guide&nbsp;↗</a></div></li><li><time datetime="2026-12-22T18:17:48+08:00">12-22 18:17 <span>发帖</span></time><div><small>人物　Tim Kellogg · Bluesky 原帖 </small><a href="https://bsky.app/profile/timkellogg.me/post/3n5at6oawwd2x" rel="noopener noreferrer" target="_blank">Tim Kellogg 称 Opus 5.6 对应早先 Model 6&nbsp;↗</a></div></li><li><time datetime="2026-12-22T15:37:42+08:00">12-22 15:37 <span>发布</span></time><div><small>报道　TechOrange </small><a href="https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/" rel="noopener noreferrer" target="_blank">Claude Opus 5.6、Sonnet 5.6 登場！新功能「3D Builds」描述需求就能建模，還能 3D 列印&nbsp;↗</a></div></li><li><time datetime="2026-12-22T14:16:13+08:00">12-22 14:16 <span>发布</span></time><div><small>报道　开源中国 </small><a href="https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6" rel="noopener noreferrer" target="_blank">Claude Opus 5.6 和 Sonnet 5.6 发布，强化编程和复杂任务处理能力&nbsp;↗</a></div></li><li><time datetime="2026-12-22T11:28:11+08:00">12-22 11:28 <span>发帖</span></time><div><small>人物　Ethan Mollick · X 转引 </small><a href="https://x.com/emollick/status/2135215799455383837" rel="noopener noreferrer" target="_blank">This series of hard science fiction space combat films, entirely generated in code by Claude Opus 5.6 wit&nbsp;↗</a></div></li><li><time datetime="2026-12-22T11:18:21+08:00">12-22 11:18 <span>发布</span></time><div><small>博客　Latent Space </small><a href="https://latent.space/p/ainews-claude-opus-sonnet-5-6/" rel="noopener noreferrer" target="_blank">[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy&nbsp;↗</a></div></li><li><time datetime="2026-12-22T08:58:14+08:00">12-22 08:58 <span>发帖</span></time><div><small>人物　玉伯 · X 转引 </small><a href="https://x.com/lifesinger/status/2135178064418263071" rel="noopener noreferrer" target="_blank">玉伯：YouMind 已上线 Claude Opus 5.6 与 Sonnet 5.6&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:56:01+08:00">12-22 07:56 <span>发帖</span></time><div><small>人物　小互 · X 转引 </small><a href="https://x.com/xiaohu/status/2135162406213234912" rel="noopener noreferrer" target="_blank">Opus 5.6 官方实战指南：16 组实测讲透新用法 https://xiaohu.ai/article/claude-opus-5-6-guide/&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:50:13+08:00">12-22 07:50 <span>发帖</span></time><div><small>人物　Simon Willison · X 转引 <b>〔4〕</b></small><a href="https://x.com/simonw/status/2135160944611459135" rel="noopener noreferrer" target="_blank">Simon Willison 试用 Claude 5.6 做视频&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:47:39+08:00">12-22 07:47 <span>发布</span></time><div><small>博客　Simon Willison </small><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" rel="noopener noreferrer" target="_blank">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:32:02+08:00">12-22 07:32 <span>发帖</span></time><div><small>人物　Peter Yang · X 转引 </small><a href="https://x.com/petergyang/status/2135156368684495254" rel="noopener noreferrer" target="_blank">Peter Yang 谈主力模型分工：Opus 5.6 擅长编程与长任务&nbsp;↗</a></div></li><li><time datetime="2026-12-22T03:58:28+08:00">12-22 03:58 <span>发布</span></time><div><small>官方　AWS AI <b>〔2〕</b></small><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" rel="noopener noreferrer" target="_blank">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS&nbsp;↗</a></div></li><li><time datetime="2026-12-22T03:56:42+08:00">12-22 03:56 <span>发布</span></time><div><small>视频　Matthew Berman </small><a href="https://www.youtube.com/watch?v=8uLH3ik23T0" rel="noopener noreferrer" target="_blank">Matthew Berman 实测 Opus 5.6：三轮做出游戏但改项目需复核&nbsp;↗</a></div></li><li><time datetime="2026-12-21">12-21 <span>官方日期</span></time><div><small>官方　Anthropic Newsroom <b>〔1〕</b></small><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener noreferrer" target="_blank">Anthropic 正式发布 Claude Opus 5.6 与 Sonnet 5.6&nbsp;↗</a></div></li><li><time datetime="2026-12-21">12-21 <span>官方日期</span></time><div><small>官方　Claude Platform <b>〔3〕</b></small><a href="https://platform.claude.com/docs/en/release-notes/overview#december-21-2026:~:text=On%20Claude%20Sonnet%205.6%2C%20thinking%20is%20always%20on%20and%20the%20default%20effort%20is%20medium.%20If%20you%20rely%20on%20Claude%20Sonnet%205.5%E2%80%99s%20high" rel="noopener noreferrer" target="_blank">On Claude Sonnet 5.6, thinking is always on and the default effort is medium.&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-claude-5-6">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-kimi-k3-2-flash" data-views="all official">
+      <span class="rank">02</span>
+      <div>
+        <div class="byline"><strong>官方 · 报道</strong>
+          <span>最近记录　12-22 22:12　The Decoder</span></div>
+        <h2>Kimi K3.2 Flash</h2>
+        <p>Kimi 官方博客介绍 K3.2 Flash。IT之家报道豆包工作已接入，The Decoder 的评测报道则指出，较长的输出可能抵消部分输入价格优势。</p><p class="impact"><b>编者观察</b>高频任务适合按每次成功完成的总费用比较，同时记录输出长度和重试次数。</p><div class="citations"><strong>依据</strong><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" rel="noopener noreferrer" target="_blank">〔1〕Kimi 研究博客&nbsp;↗</a><a href="https://www.ithome.com/1/045/910.htm" rel="noopener noreferrer" target="_blank">〔2〕IT之家&nbsp;↗</a><a href="https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/" rel="noopener noreferrer" target="_blank">〔3〕The Decoder&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　3 条</summary><ol><li><time datetime="2026-12-22T22:12:59+08:00">12-22 22:12 <span>发布</span></time><div><small>报道　The Decoder <b>〔3〕</b></small><a href="https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/" rel="noopener noreferrer" target="_blank">Moonshot&#x27;s Kimi K3.2 Flash matches Pro in benchmarks but burns through far more tokens&nbsp;↗</a></div></li><li><time datetime="2026-12-22T19:15:20+08:00">12-22 19:15 <span>发布</span></time><div><small>报道　IT之家 <b>〔2〕</b></small><a href="https://www.ithome.com/1/045/910.htm" rel="noopener noreferrer" target="_blank">豆包工作接入 Kimi K3.2 Flash 模型，面向高频任务场景&nbsp;↗</a></div></li><li><time datetime="2026-12-22">12-22 <span>官方日期</span></time><div><small>官方　Kimi 研究博客 <b>〔1〕</b></small><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" rel="noopener noreferrer" target="_blank">Kimi 官方博客刊登 Kimi K3.2 Flash&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-kimi-k3-2-flash">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-qwen4-35b-a3b" data-views="all official models">
+      <span class="rank">03</span>
+      <div>
+        <div class="byline"><strong>官方 · 权重</strong>
+          <span>最近记录　12-22 21:33　netprojects</span></div>
+        <h2>Qwen4-35B-A3B</h2>
+        <p>Qwen 先开放模型仓库，百炼随后列出可用地域。近期出现的社区 GGUF 仓库注明其上游是适配 OpenCode 的衍生模型。</p><p class="impact"><b>编者观察</b>本地测试前先核对上游权重、对话模板和量化方式，避免把适配带来的差异归给原模型。</p><div class="citations"><strong>依据</strong><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">〔1〕Qwen&nbsp;↗</a><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">〔2〕Qwen 百炼上架&nbsp;↗</a><a href="https://huggingface.co/netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF" rel="noopener noreferrer" target="_blank">〔3〕netprojects&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　6 条</summary><ol><li><time datetime="2026-12-22T21:33:26+08:00">12-22 21:33 <span>模型库新建</span></time><div><small>权重　netprojects · 社区模型库 <b>〔3〕</b></small><a href="https://huggingface.co/netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF" rel="noopener noreferrer" target="_blank">netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-22T19:51:01+08:00">12-22 19:51 <span>模型库新建</span></time><div><small>权重　jan1k · 社区模型库 </small><a href="https://huggingface.co/jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16" rel="noopener noreferrer" target="_blank">jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16&nbsp;↗</a></div></li><li><time datetime="2026-12-21T23:49:37+08:00">12-21 23:49 <span>模型库新建</span></time><div><small>权重　maternion · 社区模型库 </small><a href="https://huggingface.co/maternion/Qwen4-35B-A3B-DFlash2-GGUF" rel="noopener noreferrer" target="_blank">maternion/Qwen4-35B-A3B-DFlash2-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-04">12-04 <span>官方日期</span></time><div><small>官方　Qwen 百炼上架 <b>〔2〕</b></small><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">百炼多地域上架 Qwen4-35B-A3B，支持 100 万 Token 上下文&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:46:44+08:00">12-03 10:46 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 </small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 的 FP8 量化权重可查&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:45:46+08:00">12-03 10:45 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 <b>〔1〕</b></small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 官方权重可查&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-qwen4-35b-a3b">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-gpt-ada" data-views="all voices">
+      <span class="rank">04</span>
+      <div>
+        <div class="byline"><strong>人物 · 报道</strong>
+          <span>最近记录　12-22 18:40　钛媒体</span></div>
+        <h2>GPT-Ada</h2>
+        <p>TechCrunch 和 The Decoder 报道，OpenAI 正通过 Voyager 计划为 GPT-Ada 寻找试用伙伴，现阶段面向部分合作机构。</p><p class="impact"><b>编者观察</b>评估能否用于现有业务时，先看准入范围、可调用接口和服务条款。演示案例无法回答这些问题。</p><div class="citations"><strong>依据</strong><a href="https://techorange.com/2026/12/22/openai-voyager-project-explained/" rel="noopener noreferrer" target="_blank">〔1〕TechOrange&nbsp;↗</a><a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" rel="noopener noreferrer" target="_blank">〔2〕TechCrunch&nbsp;↗</a><a href="https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/" rel="noopener noreferrer" target="_blank">〔3〕The Decoder&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　16 条</summary><ol><li><time datetime="2026-12-22T18:40:16+08:00">12-22 18:40 <span>发布</span></time><div><small>报道　钛媒体 </small><a href="https://www.tmtpost.com/8248846.html" rel="noopener noreferrer" target="_blank">刚刚！OpenAI发布GPT-Ada：从零造芯片，1亿算力省7200万&nbsp;↗</a></div></li><li><time datetime="2026-12-22T16:00:38+08:00">12-22 16:00 <span>发布</span></time><div><small>报道　IT之家 </small><a href="https://www.ithome.com/1/045/760.htm" rel="noopener noreferrer" target="_blank">24.36MB 装下一座城：Epic 高管用 GPT-Ada 打造“马尔代夫”，88 万个物体、1.1 万栋大楼&nbsp;↗</a></div></li><li><time datetime="2026-12-22T15:42:00+08:00">12-22 15:42 <span>发布</span></time><div><small>报道　IT之家 </small><a href="https://www.ithome.com/1/045/716.htm" rel="noopener noreferrer" target="_blank">只用 2 周：OpenAI 新 AI 模型 GPT-Ada 手搓约 1.8GB 虚幻引擎 3D 游戏&nbsp;↗</a></div></li><li><time datetime="2026-12-22T12:06:53+08:00">12-22 12:06 <span>发布</span></time><div><small>报道　TechOrange <b>〔1〕</b></small><a href="https://techorange.com/2026/12/22/openai-voyager-project-explained/" rel="noopener noreferrer" target="_blank">OpenAI Voyager 計畫是什麼？首個模型 GPT-Ada 七大能力解析，AMD、Shopify、Epic Games 搶先試用&nbsp;↗</a></div></li><li><time datetime="2026-12-22T10:48:23+08:00">12-22 10:48 <span>发布</span></time><div><small>报道　开源中国 </small><a href="https://www.oschina.net/news/504442/openai-voyager-gpt-ada" rel="noopener noreferrer" target="_blank">GPT-Ada 两天写出 37.5 万行代码，OpenAI 先向少数伙伴开放&nbsp;↗</a></div></li><li><time datetime="2026-12-22T09:39:34+08:00">12-22 09:39 <span>发布</span></time><div><small>报道　IT之家 </small><a href="https://www.ithome.com/1/045/470.htm" rel="noopener noreferrer" target="_blank">OpenAI GPT-Ada 新模型击溃英伟达软件护城河，优化旧显卡帮 Kimi 省钱 7200 万美元&nbsp;↗</a></div></li><li><time datetime="2026-12-22T09:31:20+08:00">12-22 09:31 <span>发布</span></time><div><small>报道　钛媒体 </small><a href="https://www.tmtpost.com/8248787.html" rel="noopener noreferrer" target="_blank">70个智能体两天交出37万行代码和一颗64位核心，GPT-Ada 演示了什么&nbsp;↗</a></div></li><li><time datetime="2026-12-22T09:15:03+08:00">12-22 09:15 <span>发帖</span></time><div><small>人物　Tim Kellogg · Bluesky 原帖 </small><a href="https://bsky.app/profile/timkellogg.me/post/3n57uu566ul2x" rel="noopener noreferrer" target="_blank">prediction: GPT-Ada *will* become generally available, but the one after it might not, and after that pro&nbsp;↗</a></div></li><li><time datetime="2026-12-22T08:27:16+08:00">12-22 08:27 <span>发布</span></time><div><small>报道　爱范儿 </small><a href="https://www.ifanr.com/1703472" rel="noopener noreferrer" target="_blank">AI 圈一夜未眠！GPT-Ada 新模型发布，奥特曼：非常非常强大&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:48:20+08:00">12-22 07:48 <span>发帖</span></time><div><small>人物　Tim Kellogg · Bluesky 原帖 </small><a href="https://bsky.app/profile/timkellogg.me/post/3n57pz3cycd2x" rel="noopener noreferrer" target="_blank">Tim Kellogg 分享直接设置模型权重的实验&nbsp;↗</a></div></li><li><time datetime="2026-12-22T07:32:27+08:00">12-22 07:32 <span>发帖</span></time><div><small>人物　玉伯 · X 转引 </small><a href="https://x.com/lifesinger/status/2135156473684717707" rel="noopener noreferrer" target="_blank">GPT-Ada 的命名，是致敬被誉为历史上第一个程序员的英国数学家 Ada Lovelace。 1843 年，27 岁的 Ada 在研究巴贝奇的分析机时，意识到一件极其超前的事： 机器可以处理的不仅是数字，而是&nbsp;↗</a></div></li><li><time datetime="2026-12-22T02:55:59+08:00">12-22 02:55 <span>发布</span></time><div><small>报道　The Decoder </small><a href="https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/" rel="noopener noreferrer" target="_blank">OpenAI&#x27;s GPT-Ada solves a research problem that stumped an expert for years&nbsp;↗</a></div></li><li><time datetime="2026-12-22T02:24:08+08:00">12-22 02:24 <span>发帖</span></time><div><small>人物　Greg Brockman · X 转引 </small><a href="https://x.com/gdb/status/2135078885977133080" rel="noopener noreferrer" target="_blank">many engineers i know began programming because they wanted to build games. with GPT-Ada, game developmen&nbsp;↗</a></div></li><li><time datetime="2026-12-22T02:05:35+08:00">12-22 02:05 <span>发布</span></time><div><small>报道　TechCrunch <b>〔2〕</b></small><a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" rel="noopener noreferrer" target="_blank">OpenAI wants partners for GPT-Ada, a powerful unreleased AI model&nbsp;↗</a></div></li><li><time datetime="2026-12-22T01:38:31+08:00">12-22 01:38 <span>发布</span></time><div><small>报道　The Decoder <b>〔3〕</b></small><a href="https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/" rel="noopener noreferrer" target="_blank">OpenAI is restricting its new GPT-Ada research model to select &quot;Voyager&quot; partners&nbsp;↗</a></div></li><li><time datetime="2026-12-22T01:09:23+08:00">12-22 01:09 <span>发布</span></time><div><small>报道　The Decoder </small><a href="https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/" rel="noopener noreferrer" target="_blank">OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-gpt-ada">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-deepseek-v4-1-flash-1214" data-views="all official models">
+      <span class="rank">05</span>
+      <div>
+        <div class="byline"><strong>官方 · 权重</strong>
+          <span>最近记录　12-22 18:27　huihui-ai</span></div>
+        <h2>DeepSeek-V4.1-Flash-1214</h2>
+        <p>DeepSeek 的官方权重库在 12 月 12 日建立，14 日的更新日志确认服务端已切换版本。22 日新增的 GGUF 仓库来自社区作者。</p><p class="impact"><b>编者观察</b>线上与本地结果有差异时，先确认基座版本和量化配置一致，再比较推理参数。</p><div class="citations"><strong>依据</strong><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noopener noreferrer" target="_blank">〔1〕deepseek-ai&nbsp;↗</a><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-%E6%9B%B4%E6%96%B0" rel="noopener noreferrer" target="_blank">〔2〕DeepSeek 更新日志&nbsp;↗</a><a href="https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1214-GGUF" rel="noopener noreferrer" target="_blank">〔3〕huihui-ai&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　3 条</summary><ol><li><time datetime="2026-12-22T18:27:47+08:00">12-22 18:27 <span>模型库新建</span></time><div><small>权重　huihui-ai · 社区模型库 <b>〔3〕</b></small><a href="https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1214-GGUF" rel="noopener noreferrer" target="_blank">huihui-ai/Huihui-DeepSeek-V4.1-Flash-1214-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-14">12-14 <span>官方日期</span></time><div><small>官方　DeepSeek 更新日志 <b>〔2〕</b></small><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-%E6%9B%B4%E6%96%B0" rel="noopener noreferrer" target="_blank">DeepSeek V4.1 Flash 更新至 1214 版，API 价格不变&nbsp;↗</a></div></li><li><time datetime="2026-12-12T23:40:56+08:00">12-12 23:40 <span>建库</span></time><div><small>权重　deepseek-ai · 官方模型库 <b>〔1〕</b></small><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noopener noreferrer" target="_blank">DeepSeek V4.1 Flash 1214 官方权重可查&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-deepseek-v4-1-flash-1214">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-paper-2612-22935" data-views="all research">
+      <span class="rank">06</span>
+      <div>
+        <div class="byline"><strong>开源 · 论文</strong>
+          <span>最近记录　12-22 13:00　arXiv · cs.AI</span></div>
+        <h2>BigRabbit</h2>
+        <p>BigRabbit 讨论怎样在消费级显卡上并行运行多个智能体。论文修订公告和项目代码推送出现在同一天，仓库文献区列出了这篇论文。</p><p class="impact"><b>编者观察</b>显存要在专家缓存和并发请求之间分配。可固定显卡与模型，改变上下文长度，比较吞吐量和单个请求的等待时间。</p><div class="citations"><strong>依据</strong><a href="https://arxiv.org/abs/2612.22935" rel="noopener noreferrer" target="_blank">〔1〕arXiv · cs.AI&nbsp;↗</a><a href="https://github.com/ProjectDMX/BigRabbit" rel="noopener noreferrer" target="_blank">〔2〕GitHub&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-22T13:00:00+08:00">12-22 13:00 <span>修订公告</span></time><div><small>论文　arXiv · cs.AI · 仓库文献关联 <b>〔1〕</b></small><a href="https://arxiv.org/abs/2612.22935" rel="noopener noreferrer" target="_blank">BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching&nbsp;↗</a></div></li><li><time datetime="2026-12-22T08:26:16+08:00">12-22 08:26 <span>推送代码</span></time><div><small>开源　GitHub <b>〔2〕</b></small><a href="https://github.com/ProjectDMX/BigRabbit" rel="noopener noreferrer" target="_blank">BigRabbit：单张消费级显卡并行多智能体推理引擎&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-paper-2612-22935">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-claude-constitution" data-views="all voices">
+      <span class="rank">07</span>
+      <div>
+        <div class="byline"><strong>人物 · 报道</strong>
+          <span>最近记录　12-22 08:18　IT之家</span></div>
+        <h2>Claude 宪法修订</h2>
+        <p>Amanda Askell 在转引帖中说，修订后的 Claude 宪法更短，更关注自主行为。IT之家报道了其中涉及破坏性操作和人工确认的要求。</p><p class="impact"><b>编者观察</b>文字规则和工具实际权限需要分别验证。可以用可回滚的样例，观察智能体在哪一步停下并请求确认。</p><div class="citations"><strong>依据</strong><a href="https://x.com/amandaaskell/status/2135103250059989411" rel="noopener noreferrer" target="_blank">〔1〕Amanda Askell&nbsp;↗</a><a href="https://www.ithome.com/1/045/443.htm" rel="noopener noreferrer" target="_blank">〔2〕IT之家&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-22T08:18:12+08:00">12-22 08:18 <span>发布</span></time><div><small>报道　IT之家 <b>〔2〕</b></small><a href="https://www.ithome.com/1/045/443.htm" rel="noopener noreferrer" target="_blank">Anthropic 修订《Claude 宪法》：未经人类确认不得执行破坏性操作，不得盲从其它 AI 指令&nbsp;↗</a></div></li><li><time datetime="2026-12-22T04:00:57+08:00">12-22 04:00 <span>发帖</span></time><div><small>人物　Amanda Askell · X 转引 <b>〔1〕</b></small><a href="https://x.com/amandaaskell/status/2135103250059989411" rel="noopener noreferrer" target="_blank">Amanda Askell：新版《Claude 宪法》更精简并开放反馈&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-claude-constitution">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-antigravity-mobile" data-views="all voices">
+      <span class="rank">08</span>
+      <div>
+        <div class="byline"><strong>人物 · 报道</strong>
+          <span>最近记录　12-22 07:35　IT之家</span></div>
+        <h2>Antigravity 移动版</h2>
+        <p>Varun Mohan 发帖介绍了 Android 和 iOS 版 Antigravity 的远程管理功能，IT之家也报道了这次移动端发布。</p><p class="impact"><b>编者观察</b>移动端管理与后台定时执行是两个环节。用手机检查任务时，仍需确认运行任务的设备在线，且有新的完成记录。</p><div class="citations"><strong>依据</strong><a href="https://x.com/_mohansolo/status/2135072489416048738" rel="noopener noreferrer" target="_blank">〔1〕Varun Mohan&nbsp;↗</a><a href="https://www.ithome.com/1/045/434.htm" rel="noopener noreferrer" target="_blank">〔2〕IT之家&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-22T07:35:20+08:00">12-22 07:35 <span>发布</span></time><div><small>报道　IT之家 <b>〔2〕</b></small><a href="https://www.ithome.com/1/045/434.htm" rel="noopener noreferrer" target="_blank">谷歌上线手机版 Antigravity，能让你躺床上用手机指挥 AI 写代码&nbsp;↗</a></div></li><li><time datetime="2026-12-22T01:58:43+08:00">12-22 01:58 <span>发帖</span></time><div><small>人物　Varun Mohan · X 转引 <b>〔1〕</b></small><a href="https://x.com/_mohansolo/status/2135072489416048738" rel="noopener noreferrer" target="_blank">Varun Mohan：Antigravity 移动版登陆双端&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-antigravity-mobile">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-gpt-6-2-cyber" data-views="all official">
+      <span class="rank">09</span>
+      <div>
+        <div class="byline"><strong>官方 · 报道</strong>
+          <span>最近记录　12-22 07:17　IT之家</span></div>
+        <h2>GPT-6.2 Cyber</h2>
+        <p>OpenAI 的接口更新说明列出了获批组织的使用方式。IT之家报道，首批开放对象包括通过审核的安全防御团队。</p><p class="impact"><b>编者观察</b>组织评估接入时，需要分别确认账户资格和内部数据使用规则。</p><div class="citations"><strong>依据</strong><a href="https://developers.openai.com/api/docs/changelog#:~:text=Organizations%20approved%20for%20GPT-6.2%20Cyber%20can%20use%20the%20Responses%20API%20to%20investigate%20vulnerabilities%20in%20code%20and%20binaries&amp;text=Dec%2021" rel="noopener noreferrer" target="_blank">〔1〕OpenAI API&nbsp;↗</a><a href="https://www.ithome.com/1/045/429.htm" rel="noopener noreferrer" target="_blank">〔2〕IT之家&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-22T07:17:18+08:00">12-22 07:17 <span>发布</span></time><div><small>报道　IT之家 <b>〔2〕</b></small><a href="https://www.ithome.com/1/045/429.htm" rel="noopener noreferrer" target="_blank">OpenAI 发布 GPT-6.2 Cyber 网络安全专用模型，放宽护栏助力网络防御&nbsp;↗</a></div></li><li><time datetime="2026-12-21">12-21 <span>官方日期</span></time><div><small>官方　OpenAI API <b>〔1〕</b></small><a href="https://developers.openai.com/api/docs/changelog#:~:text=Organizations%20approved%20for%20GPT-6.2%20Cyber%20can%20use%20the%20Responses%20API%20to%20investigate%20vulnerabilities%20in%20code%20and%20binaries&amp;text=Dec%2021" rel="noopener noreferrer" target="_blank">OpenAI 更新 GPT-6.2 Cyber 访问说明&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-gpt-6-2-cyber">专题链接 ↗</a>
+        </div>
+      </div>
+    </article></section>
+  <p class="empty" role="status" hidden>本期暂无符合条件的内容。</p>
+</main>
+<footer><span>AI DAILY　/　2026.12.22</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+
+const tabs = [...document.querySelectorAll('.filters a')];
+const channels = [...document.querySelectorAll('.channels a')];
+const panel = document.getElementById('people-panel');
+const peopleQuery = document.getElementById('people-query');
+const list = document.getElementById('stories');
+const stories = [...list.children];
+const query = document.getElementById('query');
+const empty = document.querySelector('.empty');
+const reader = document.getElementById('focus') ? makeReader(stories, filterStories) : null;
+if (reader) tabs.push(...reader.links);
+function filterStories() {
+  const channel = channels.find(tab => tab.hash === location.hash);
+  const selected = tabs.find(tab => tab.dataset.group === (channel ? 'people' : location.hash.slice(1))) || tabs[0];
+  const key = (channel || selected).dataset.group;
+  for (const tab of [...tabs, ...channels]) {
+    tab.setAttribute('aria-current', tab === selected || tab === channel ? 'page' : 'false');
+  }
+  if (panel) panel.hidden = !channel;
+  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key || (query && key === 'models');
+  const alert = document.querySelector('aside');
+  if (alert) alert.hidden = key !== 'all';
+  const search = channel ? peopleQuery : query;
+  const term = search ? search.value.trim().toLowerCase() : '';
+  const scope = reader ? reader.select(key) : stories.filter(s => s.dataset.views.split(' ').includes(key));
+  const visible = scope.filter(story => {
+    if (!term) return true;
+    if (!channel) return story.textContent.toLowerCase().includes(term);
+    return [...story.querySelectorAll('.person, .handle, h2, .original p')]
+      .some(field => field.textContent.toLowerCase().includes(term));
+  });
+  if (channel) visible.sort((a, b) =>
+    Date.parse(b.querySelector('time').dateTime) - Date.parse(a.querySelector('time').dateTime));
+  if (key === 'streak') visible.sort((a, b) => Number(b.dataset.run) - Number(a.dataset.run));
+  if (key === 'trends') visible.sort((a, b) =>
+    a.dataset.board.localeCompare(b.dataset.board)
+    || Number(a.dataset.change === '') - Number(b.dataset.change === '')
+    || Number(b.dataset.change) - Number(a.dataset.change));
+  if (key === 'speed') visible.sort((a, b) => Number(b.dataset.rate) - Number(a.dataset.rate));
+  if (key === 'hot') visible.sort((a, b) => Number(a.dataset.hot) - Number(b.dataset.hot));
+  if (key === 'rising') visible.sort((a, b) => Number(b.dataset.gain) - Number(a.dataset.gain));
+  visible.forEach((story, index) => {
+    story.querySelector('.rank').textContent = String(key === 'hot' ? story.dataset.hot : index + 1).padStart(2, '0');
+  });
+  list.replaceChildren(...visible);
+  document.getElementById('count').textContent = visible.length;
+  empty.hidden = visible.length !== 0;
+  empty.textContent = term ? '没有匹配项，请换个关键词或清空搜索。' :
+    key === 'streak' ? '尚无连续两天的有效上榜记录。' :
+    key === 'picks' ? '当前方向暂无匹配内容，可以调整关注方向。' :
+    key === 'speed' ? '尚无可比样本，可先查看今日增星。' : '本期暂无符合条件的内容。';
+}
+if (query) query.addEventListener('input', () => {
+  if (document.body.classList.contains('releases') && query.value && (!location.hash || location.hash === '#all')) location.hash = 'timeline';
+  filterStories();
+});
+if (peopleQuery) peopleQuery.addEventListener('input', filterStories);
+window.addEventListener('hashchange', () => {
+  if (peopleQuery && !channels.some(tab => tab.hash === location.hash)) peopleQuery.value = '';
+  filterStories();
+});
+filterStories();
+if (document.body.classList.contains('events')) {
+  function showEvent() {
+    if (!location.hash.startsWith('#event-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.querySelector('details').open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', showEvent);
+  showEvent();
+}
+document.querySelector('footer a').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('top').scrollIntoView();
+});
+</script>
+</body>
+</html>

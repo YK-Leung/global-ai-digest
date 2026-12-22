@@ -76,6 +76,41 @@ aside time { color:var(--muted); font-size:13px }
 .byline span.verified { font-size:12px }
 small { font-size:12px }
 article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
+.event-nav { margin-top:-15px }
+.event-link { display:inline-block; font-size:14px; margin-top:12px; color:var(--accent); font-weight:600 }
+.event-link:hover,.events article a:hover { text-decoration:underline }
+.events .filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.events .byline { flex-wrap:wrap; gap:4px 16px }
+.events .byline b { color:var(--accent) }
+.events .catalog p { max-width:68ch; margin:8px 0 }
+.events .finder input { font-size:16px }
+.events article { padding-block:30px; scroll-margin-top:12px }
+.events article:target { border-top:2px solid var(--accent) }
+.events .citations { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; align-items:center; font-size:14px }
+.events .citations a { color:var(--muted); border-bottom:1px dotted #adab9f }
+.events .citations a:hover { color:var(--accent) }
+.events .event-trail { position:relative; border-top:1px solid var(--rule); margin-top:16px; padding-top:13px }
+.event-trail > a { position:absolute; right:0; top:0 }
+.event-trail summary { color:var(--accent); font-size:15px; font-weight:600; margin-right:80px }
+.event-trail ol { list-style:none; padding:0 0 0 16px; margin:18px 0 0 5px; border-left:1px solid #c4bfae }
+.event-trail li { display:grid; grid-template-columns:145px 1fr; position:relative; gap:0 20px; margin-bottom:18px }
+.event-trail li::before { content:""; position:absolute; top:7px; left:-21px; border-radius:50%; width:9px; height:9px; background:#aaa697 }
+.event-trail li:first-child::before { background:var(--accent) }
+.event-trail time,.event-trail small { display:block; font:13px/1.7 var(--mono); color:var(--muted) }
+.event-trail time span { display:block }
+.event-trail b { color:var(--accent) }
+@media(max-width:760px) {
+  .events .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .events .filters a:nth-child(n) { grid-column:span 1 }
+  .events .filters a small { display:block }
+  .events .finder { gap:0; font-size:0 }
+  .events .finder input { padding-left:0 }
+  .event-trail li { grid-template-columns:1fr; font-size:14px }
+  .event-trail time span { display:inline }
+  .event-trail summary,.event-trail .event-link { font-size:13px }
+  .event-trail ol { margin-left:-23px }
+  .events .byline,.events .citations { font-size:12px }
+}
 [hidden] { display:none }
 .rank { font-size:28px; line-height:1.12; letter-spacing:-.05em; color:var(--muted) }
 article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--accent) }
@@ -236,7 +271,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 </header>
 <main>
   <section class="masthead">
-    <div class="dateline"><strong>官方更新</strong>2026.12.22　周二　22:30 北京时间</div>
+    <div class="dateline"><strong>官方更新</strong>2026.12.22　周二　22:42 北京时间</div>
     <h1>AI 发布追踪</h1>
     <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
       <g stroke="#898b7f" stroke-width=".8">
@@ -310,7 +345,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Kimi 研究博客</span><em>官方公告</em><time datetime="2026-12-22">2026-12-22 官方日期</time></div>
         <h2 dir="auto"><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi 官方博客刊登 Kimi K3.2 Flash<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>Kimi 研究博客于 2026-12-22 刊登该文，当前摘录仅见标题，未提供模型参数、价格或版本差异。</p><details class="original"><summary>原文标题</summary><p dir="auto">Kimi K3.2 Flash</p></details>
+        <p>Kimi 研究博客于 2026-12-22 刊登该文，当前摘录仅见标题，未提供模型参数、价格或版本差异。</p><details class="original"><summary>原文标题</summary><p dir="auto">Kimi K3.2 Flash</p></details><a class="event-link" href="events.html#event-kimi-k3-2-flash">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models all" data-gain="0"
@@ -364,7 +399,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Claude Platform</span><em>厂商日志</em><time datetime="2026-12-21">2026-12-21 官方日期</time></div>
         <h2 dir="auto"><a href="https://platform.claude.com/docs/en/release-notes/overview#december-21-2026:~:text=On%20Claude%20Sonnet%205.6%2C%20thinking%20is%20always%20on%20and%20the%20default%20effort%20is%20medium.%20If%20you%20rely%20on%20Claude%20Sonnet%205.5%E2%80%99s%20high" target="_blank" rel="noopener noreferrer">On Claude Sonnet 5.6, thinking is always on and the default effort is medium.<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <a class="event-link" href="events.html#event-claude-5-6">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models" data-gain="0"
@@ -400,7 +435,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Anthropic Newsroom</span><em>官方公告</em><time datetime="2026-12-21">2026-12-21 官方日期</time><span class="tag">模型发布</span></div>
         <h2 dir="auto"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic 正式发布 Claude Opus 5.6 与 Sonnet 5.6<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>官方日期 2026-12-21，分别定位复杂编程、知识工作及交互式工件，以及日常报告、评审与缺陷修复。</p><p class="impact"><b>编者点评</b>新闻稿仅交代定位，具体定价与接入平台以同日 Claude Platform 说明为准。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</p></details>
+        <p>官方日期 2026-12-21，分别定位复杂编程、知识工作及交互式工件，以及日常报告、评审与缺陷修复。</p><p class="impact"><b>编者点评</b>新闻稿仅交代定位，具体定价与接入平台以同日 Claude Platform 说明为准。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</p></details><a class="event-link" href="events.html#event-claude-5-6">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models" data-gain="0"
@@ -427,7 +462,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>OpenAI API</span><em>厂商日志</em><time datetime="2026-12-21">2026-12-21 官方日期</time><span class="tag">模型发布</span></div>
         <h2 dir="auto"><a href="https://developers.openai.com/api/docs/changelog#:~:text=Organizations%20approved%20for%20GPT-6.2%20Cyber%20can%20use%20the%20Responses%20API%20to%20investigate%20vulnerabilities%20in%20code%20and%20binaries&amp;text=Dec%2021" target="_blank" rel="noopener noreferrer">OpenAI 更新 GPT-6.2 Cyber 访问说明<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>公告面向已获批准的组织。此前可用 GPT-6 Cyber 的组织，切换前仍需确认新模型的访问权限。</p><p class="impact"><b>编者点评</b>团队可以先核对账号的模型权限，再安排迁移。</p><details class="original"><summary>原文标题</summary><p dir="auto">Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches.</p></details>
+        <p>公告面向已获批准的组织。此前可用 GPT-6 Cyber 的组织，切换前仍需确认新模型的访问权限。</p><p class="impact"><b>编者点评</b>团队可以先核对账号的模型权限，再安排迁移。</p><details class="original"><summary>原文标题</summary><p dir="auto">Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches.</p></details><a class="event-link" href="events.html#event-gpt-6-2-cyber">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="工具" data-views="timeline tools" data-gain="0"
@@ -859,7 +894,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>DeepSeek 更新日志</span><em>厂商日志</em><time datetime="2026-12-14">2026-12-14 官方日期</time><span class="tag">价格不变</span><span class="tag">模型发布</span></div>
         <h2 dir="auto"><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-%E6%9B%B4%E6%96%B0" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash 更新至 1214 版，API 价格不变<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>官网、应用和 API 同步切换。官方对比 1017 版，称并行工具调用减少了等待次数。</p><p class="impact"><b>编者点评</b>原有 deepseek-flash 调用方式保留，复测时仍应记录实际模型版本。</p><details class="original"><summary>原文标题</summary><p dir="auto">DeepSeek-V4.1-Flash-1214 更新</p></details><div class="resources"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div>
+        <p>官网、应用和 API 同步切换。官方对比 1017 版，称并行工具调用减少了等待次数。</p><p class="impact"><b>编者点评</b>原有 deepseek-flash 调用方式保留，复测时仍应记录实际模型版本。</p><details class="original"><summary>原文标题</summary><p dir="auto">DeepSeek-V4.1-Flash-1214 更新</p></details><div class="resources"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div><a class="event-link" href="events.html#event-deepseek-v4-1-flash-1214">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models" data-gain="0"
@@ -895,7 +930,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>DeepSeek 官方权重</span><em>官方模型库</em><time datetime="2026-12-12T23:40:56+08:00">12-12 23:40 建库</time><span class="tag">开放权重</span></div>
         <h2 dir="auto"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash 1214 官方权重可查<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>模型库列出图文输入和文本输出，许可证标签为 MIT。</p><p class="impact"><b>编者点评</b>建库时间和厂商公告日期分别记录。</p><details class="original"><summary>原文标题</summary><p dir="auto">DeepSeek-V4.1-Flash-1214 · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div>
+        <p>模型库列出图文输入和文本输出，许可证标签为 MIT。</p><p class="impact"><b>编者点评</b>建库时间和厂商公告日期分别记录。</p><details class="original"><summary>原文标题</summary><p dir="auto">DeepSeek-V4.1-Flash-1214 · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div><a class="event-link" href="events.html#event-deepseek-v4-1-flash-1214">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="工具" data-views="timeline tools" data-gain="0"
@@ -1381,7 +1416,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Qwen 百炼上架</span><em>厂商日志</em><time datetime="2026-12-04">2026-12-04 官方日期</time><span class="tag">上下文</span></div>
         <h2 dir="auto"><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener noreferrer">百炼多地域上架 Qwen4-35B-A3B，支持 100 万 Token 上下文<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>这款稀疏模型共 350 亿参数，每步激活约 30 亿。北京、新加坡、弗吉尼亚等地域均有记录。</p><p class="impact"><b>编者点评</b>可以对照同名官方权重库，区分云服务上架和模型建库时间。</p><details class="original"><summary>原文标题</summary><p dir="auto">百炼上架与更新 · qwen4-35b-a3b</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div>
+        <p>这款稀疏模型共 350 亿参数，每步激活约 30 亿。北京、新加坡、弗吉尼亚等地域均有记录。</p><p class="impact"><b>编者点评</b>可以对照同名官方权重库，区分云服务上架和模型建库时间。</p><details class="original"><summary>原文标题</summary><p dir="auto">百炼上架与更新 · qwen4-35b-a3b</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div><a class="event-link" href="events.html#event-qwen4-35b-a3b">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models" data-gain="0"
@@ -1435,7 +1470,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Qwen 官方权重</span><em>官方模型库</em><time datetime="2026-12-03T10:46:44+08:00">12-03 10:46 建库</time><span class="tag">开放权重</span></div>
         <h2 dir="auto"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B 的 FP8 量化权重可查<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>官方仓库注明了对应的基础模型 Qwen4-35B-A3B，许可证标签为 Apache 2.0。</p><p class="impact"><b>编者点评</b>比较显存占用和推理表现时要区分 FP8 与基础版本。</p><details class="original"><summary>原文标题</summary><p dir="auto">Qwen4-35B-A3B-FP8 · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div>
+        <p>官方仓库注明了对应的基础模型 Qwen4-35B-A3B，许可证标签为 Apache 2.0。</p><p class="impact"><b>编者点评</b>比较显存占用和推理表现时要区分 FP8 与基础版本。</p><details class="original"><summary>原文标题</summary><p dir="auto">Qwen4-35B-A3B-FP8 · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div><a class="event-link" href="events.html#event-qwen4-35b-a3b">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models weights" data-gain="0"
@@ -1444,7 +1479,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div>
         <div class="byline"><strong>模型</strong><span>Qwen 官方权重</span><em>官方模型库</em><time datetime="2026-12-03T10:45:46+08:00">12-03 10:45 建库</time><span class="tag">开放权重</span></div>
         <h2 dir="auto"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B 官方权重可查<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p>仓库将模型标注为图文输入、文本输出，许可证标签为 Apache 2.0。</p><details class="original"><summary>原文标题</summary><p dir="auto">Qwen4-35B-A3B · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div>
+        <p>仓库将模型标注为图文输入、文本输出，许可证标签为 Apache 2.0。</p><details class="original"><summary>原文标题</summary><p dir="auto">Qwen4-35B-A3B · 官方权重库</p></details><div class="resources"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main" target="_blank" rel="noopener noreferrer">权重文件 ↗</a></div><a class="event-link" href="events.html#event-qwen4-35b-a3b">查看事件脉络 ↗</a>
       </div>
     </article>
     <article data-group="模型" data-views="timeline models" data-gain="0"
@@ -1945,6 +1980,17 @@ window.addEventListener('hashchange', () => {
   filterStories();
 });
 filterStories();
+if (document.body.classList.contains('events')) {
+  function showEvent() {
+    if (!location.hash.startsWith('#event-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.querySelector('details').open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', showEvent);
+  showEvent();
+}
 document.querySelector('footer a').addEventListener('click', event => {
   event.preventDefault();
   document.getElementById('top').scrollIntoView();

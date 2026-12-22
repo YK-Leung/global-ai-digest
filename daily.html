@@ -76,6 +76,41 @@ aside time { color:var(--muted); font-size:13px }
 .byline span.verified { font-size:12px }
 small { font-size:12px }
 article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
+.event-nav { margin-top:-15px }
+.event-link { display:inline-block; font-size:14px; margin-top:12px; color:var(--accent); font-weight:600 }
+.event-link:hover,.events article a:hover { text-decoration:underline }
+.events .filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.events .byline { flex-wrap:wrap; gap:4px 16px }
+.events .byline b { color:var(--accent) }
+.events .catalog p { max-width:68ch; margin:8px 0 }
+.events .finder input { font-size:16px }
+.events article { padding-block:30px; scroll-margin-top:12px }
+.events article:target { border-top:2px solid var(--accent) }
+.events .citations { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; align-items:center; font-size:14px }
+.events .citations a { color:var(--muted); border-bottom:1px dotted #adab9f }
+.events .citations a:hover { color:var(--accent) }
+.events .event-trail { position:relative; border-top:1px solid var(--rule); margin-top:16px; padding-top:13px }
+.event-trail > a { position:absolute; right:0; top:0 }
+.event-trail summary { color:var(--accent); font-size:15px; font-weight:600; margin-right:80px }
+.event-trail ol { list-style:none; padding:0 0 0 16px; margin:18px 0 0 5px; border-left:1px solid #c4bfae }
+.event-trail li { display:grid; grid-template-columns:145px 1fr; position:relative; gap:0 20px; margin-bottom:18px }
+.event-trail li::before { content:""; position:absolute; top:7px; left:-21px; border-radius:50%; width:9px; height:9px; background:#aaa697 }
+.event-trail li:first-child::before { background:var(--accent) }
+.event-trail time,.event-trail small { display:block; font:13px/1.7 var(--mono); color:var(--muted) }
+.event-trail time span { display:block }
+.event-trail b { color:var(--accent) }
+@media(max-width:760px) {
+  .events .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .events .filters a:nth-child(n) { grid-column:span 1 }
+  .events .filters a small { display:block }
+  .events .finder { gap:0; font-size:0 }
+  .events .finder input { padding-left:0 }
+  .event-trail li { grid-template-columns:1fr; font-size:14px }
+  .event-trail time span { display:inline }
+  .event-trail summary,.event-trail .event-link { font-size:13px }
+  .event-trail ol { margin-left:-23px }
+  .events .byline,.events .citations { font-size:12px }
+}
 [hidden] { display:none }
 .rank { font-size:28px; line-height:1.12; letter-spacing:-.05em; color:var(--muted) }
 article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--accent) }
@@ -424,6 +459,17 @@ window.addEventListener('hashchange', () => {
   filterStories();
 });
 filterStories();
+if (document.body.classList.contains('events')) {
+  function showEvent() {
+    if (!location.hash.startsWith('#event-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.querySelector('details').open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', showEvent);
+  showEvent();
+}
 document.querySelector('footer a').addEventListener('click', event => {
   event.preventDefault();
   document.getElementById('top').scrollIntoView();
