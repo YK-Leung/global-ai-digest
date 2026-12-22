@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e4461d'/%3E%3Cpath d='M1 16H31M16 1V31' stroke='white'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='15' fill='none' stroke='white'/%3E%3C/svg%3E">
+<title>全球 AI 热榜 · 重要快讯 · 2026.12.22</title>
+<link rel="alternate" type="application/rss+xml" title="全球 AI 热榜" href="feed.xml">
+<style>
+:root { --ink:#1b1c18; --accent:#c63712; --muted:#65655c; --rule:#d4d4cb; --paper:#f8f7f1;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
+* { box-sizing:border-box }
+html { background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:auto; width:min(90%,1050px); overflow-wrap:anywhere }
+a { color:inherit; text-decoration:none }
+a:hover { color:var(--accent) }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+header,nav,footer,.stats,.brand,nav a,.byline { display:flex; align-items:center }
+header,footer { justify-content:space-between; border-bottom:1.5px solid; padding:19px 0 }
+.brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em; gap:9px }
+.brand svg { width:31px; fill:#e4461d }
+nav { gap:24px; font-weight:600; font-size:14px }
+nav a { gap:6px; min-height:32px }
+nav svg,.arrow { fill:none; stroke:currentColor; stroke-width:1.75; width:17px; height:17px }
+.masthead { position:relative; padding:34px 0 23px; isolation:isolate }
+.dateline,.rank,time,small,.stats b,footer { font-family:var(--mono) }
+.dateline,.stats,footer,.issue { font-size:14px; color:var(--muted) }
+.dateline strong { color:var(--accent); letter-spacing:.08em; padding-right:1em; white-space:nowrap }
+.dateline strong::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.5em; background:currentColor; border-radius:50% }
+h1 { margin:14px 0 17px; font-size:clamp(44px,7vw,84px); font-weight:850; line-height:1.14; letter-spacing:-.055em }
+.masthead p { font-size:18px; line-height:1.72; margin:0 0 16px; max-width:64%; text-wrap:pretty }
+.stats { flex-wrap:wrap; gap:6px 20px; max-width:70% }
+.stats b { color:var(--ink); font-size:16px }
+.globe { position:absolute; width:33%; max-height:100%; top:50%; right:0; transform:translateY(-50%); z-index:-1 }
+summary { cursor:pointer; width:fit-content; max-width:100% }
+summary:hover,summary::marker { color:var(--accent) }
+details[open] summary { margin-bottom:6px }
+.catalog,.issue { font-size:14px; color:var(--muted); margin:0 0 16px }
+.catalog b { color:var(--ink) }
+dl { display:grid; grid-template-columns:minmax(100px,1fr) 5fr; margin:14px 0 24px; line-height:1.8 }
+dt,dd { border-top:1px solid var(--rule); padding:12px 0; margin:0 }
+dt { color:var(--ink); font-weight:650 }
+dt small { color:var(--accent) }
+.issue summary { color:var(--accent) }
+aside { border-left:4px solid #e4461d; background:#f9eade; padding:18px 24px; margin-bottom:26px }
+aside > strong { display:block; margin-bottom:6px; font-size:14px; color:var(--accent); margin-right:12px }
+aside time { color:var(--muted); font-size:13px }
+.track,.finder,.resources { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px }
+.track,.finder { margin:0 0 14px; padding:12px 0; border-block:1px solid var(--rule); font-size:14px }
+.track b,.resources a { color:var(--accent) }
+.track span { color:var(--muted) }
+.track:hover b,.resources a:hover { text-decoration:underline }
+.resources { margin-top:10px; font-size:14px }
+.finder { font-weight:600 }
+.finder input { flex:1; min-width:150px; background:transparent; color:var(--ink); font:inherit; border:0; font-weight:400; padding:6px }
+.byline span.tag { font-size:12px; padding:1px 6px; background:#ecece4; font-weight:500 }
+.releases .masthead p { font-size:15px; max-width:60% }
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
+.filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
+.filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
+.guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
+.guide a,.credits a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+#people-panel { padding:6px 0 16px; border-bottom:1px solid var(--rule); font-size:14px; color:var(--muted) }
+#people-panel p { margin:3px 0; text-wrap:pretty }
+#people-panel .finder { color:var(--ink); padding:7px 0; margin-bottom:12px }
+#people-panel input { width:100%; min-width:0; font-size:16px }
+.channels { display:flex; gap:clamp(16px,3vw,36px) }
+.channels a { color:var(--ink); padding:10px 0; font-weight:600; text-align:center }
+.channels a[aria-current=page],.channels a:hover { color:var(--accent) }
+.channels a[aria-current=page] { box-shadow:inset 0 -2px currentColor }
+.credits { margin-top:8px; color:var(--muted); font-size:14px; line-height:1.8 }
+.credits a { white-space:nowrap }
+.byline span.handle,.byline span.verified { color:var(--muted); font-weight:400 }
+.byline span.handle { font-family:var(--mono) }
+.byline span.verified { font-size:12px }
+small { font-size:12px }
+article { display:grid; grid-template-columns:72px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--rule) }
+.event-nav { margin-top:-15px }
+.event-link { display:inline-block; font-size:14px; margin-top:12px; color:var(--accent); font-weight:600 }
+.event-link:hover,.events article a:hover { text-decoration:underline }
+.events .filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.events .byline { flex-wrap:wrap; gap:4px 16px }
+.events .byline b { color:var(--accent) }
+.events .catalog p { max-width:68ch; margin:8px 0 }
+.events .finder input { font-size:16px }
+.events article { padding-block:30px; scroll-margin-top:12px }
+.events article:target { border-top:2px solid var(--accent) }
+.events .citations { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; align-items:center; font-size:14px }
+.events .citations a { color:var(--muted); border-bottom:1px dotted #adab9f }
+.events .citations a:hover { color:var(--accent) }
+.events .event-trail { position:relative; border-top:1px solid var(--rule); margin-top:16px; padding-top:13px }
+.event-trail > a { position:absolute; right:0; top:0 }
+.event-trail summary { color:var(--accent); font-size:15px; font-weight:600; margin-right:80px }
+.event-trail ol { list-style:none; padding:0 0 0 16px; margin:18px 0 0 5px; border-left:1px solid #c4bfae }
+.event-trail li { display:grid; grid-template-columns:145px 1fr; position:relative; gap:0 20px; margin-bottom:18px }
+.event-trail li::before { content:""; position:absolute; top:7px; left:-21px; border-radius:50%; width:9px; height:9px; background:#aaa697 }
+.event-trail li:first-child::before { background:var(--accent) }
+.event-trail time,.event-trail small { display:block; font:13px/1.7 var(--mono); color:var(--muted) }
+.event-trail time span { display:block }
+.event-trail b { color:var(--accent) }
+@media(max-width:760px) {
+  .events .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .events .filters a:nth-child(n) { grid-column:span 1 }
+  .events .filters a small { display:block }
+  .events .finder { gap:0; font-size:0 }
+  .events .finder input { padding-left:0 }
+  .event-trail li { grid-template-columns:1fr; font-size:14px }
+  .event-trail time span { display:inline }
+  .event-trail summary,.event-trail .event-link { font-size:13px }
+  .event-trail ol { margin-left:-23px }
+  .events .byline,.events .citations { font-size:12px }
+}
+[hidden] { display:none }
+.rank { font-size:28px; line-height:1.12; letter-spacing:-.05em; color:var(--muted) }
+article:nth-of-type(-n+3) .rank, .byline strong,h2 a:hover .arrow { color:var(--accent) }
+.byline { gap:4px 16px; font-size:13px; color:var(--muted); flex-wrap:wrap }
+.byline span,.byline b { color:var(--ink); font-weight:600 }
+.byline b { margin-left:auto }
+.byline em { font-style:normal; border-left:1px solid var(--rule); padding-left:10px }
+.impact b { color:var(--accent); font-size:.9em; margin-right:.75em }
+.original { margin-top:10px; font-size:14px; color:var(--muted) }
+.original p { margin-top:0; color:inherit }
+h2 { margin:7px 0 0; font-size:clamp(20px,2.25vw,26px); letter-spacing:-.022em; line-height:1.38; text-wrap:pretty }
+.arrow { color:var(--muted); margin-left:.4em; width:.75em; height:.75em }
+article p,aside p { margin:8px 0 0; color:#4d4e45; line-height:1.72; max-width:56em }
+.empty { margin:52px auto; text-align:center; color:var(--muted) }
+footer { border:none; font-size:13px; padding:28px 0 45px }
+@media(max-width:940px) {
+  .filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .releases .filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .filters a { font-size:14px; padding:11px 0 8px }
+}
+@media(max-width:760px) {
+  header { padding:12px 0 }
+  nav { gap:15px; font-size:13px }
+  .brand { font-size:17px; gap:6px }
+  .brand svg { width:24px }
+  .masthead { padding:23px 0 21px }
+  h1 { font-size:clamp(31px,8.8vw,60px); margin:14px 0 }
+  .globe { top:40px; transform:none; width:min(25%,135px); right:-2% }
+  .dateline,.stats,footer,.issue { font-size:12px }
+  .releases .masthead p { max-width:none; font-size:14px }
+  .masthead p { max-width:none; font-size:16px; margin:0 0 12px }
+  .stats { gap:4px 14px; max-width:none }
+  .stats b { font-size:14px }
+  .byline { font-size:12px; gap:3px 10px }
+  article { grid-template-columns:39px minmax(0,1fr); padding:19px 0 }
+  article p,aside p { font-size:15px }
+  .rank { font-size:21px }
+  .catalog,.guide,.original,.credits,#people-panel { font-size:13px }
+  #people-panel .finder { gap:8px }
+  dl { display:block }
+  dt { padding:8px 0 2px }
+  dd { border-top:none; padding:0 0 9px }
+  summary { padding:4px 0 }
+  small { font-size:11px }
+  aside { padding:15px 16px; margin-bottom:18px }
+}
+@media(max-width:520px) {
+  .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .filters a { grid-column:span 3 }
+  .filters a:nth-child(-n+6) { grid-column:span 4 }
+  .releases .filters a { grid-column:span 1 }
+  .releases .filters a small { display:block }
+  .channels { justify-content:space-between; gap:6px }
+  .channels small { display:block; margin-top:2px }
+  .channels a { padding:8px 2px }
+  #people-panel .finder { font-size:0; gap:0 }
+  #people-panel input { padding-left:0 }
+  .globe { top:39px; width:min(28%,110px) }
+  .masthead p { margin-top:20px }
+  .stats { gap:4px 10px }
+  nav svg { display:none }
+}
+@media(max-width:360px) {
+  nav { gap:9px }
+  .filters a { font-size:13px }
+  .globe { width:23%; top:49px }
+}
+.discover-link { margin-top:-15px; gap:8px 18px }
+.discover-link a:hover { text-decoration:underline }
+.scope,.model-info,.motion { color:var(--muted); font-size:14px }
+.scope { margin-bottom:16px }
+.scope { display:flex; gap:4px 16px; flex-wrap:wrap }
+.motion { display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 0; font-variant-numeric:tabular-nums }
+.motion span:nth-child(3) { color:var(--accent); font-weight:600 }
+.discover .filters { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)) }
+.discover .finder input { font-size:16px }
+.discover .masthead { padding-bottom:8px }
+.discover .rank { font-size:24px }
+@media(max-width:760px) {
+  .discover .filters { grid-template-columns:repeat(12,minmax(0,1fr)); gap:0 }
+  .discover .filters a { grid-column:span 3; font-size:13px }
+  .discover .filters a:nth-child(n+5) { grid-column:span 4 }
+  .discover .finder { font-size:0; gap:0 }
+  .discover .finder input { padding-left:0 }
+  .discover-link { font-size:13px; gap:6px 10px; justify-content:space-between }
+  .scope,.motion { font-size:12px }
+  .discover .rank { font-size:20px }
+}
+/* Technical topics and per-reader controls. */
+.interest-link { margin-top:-15px; justify-content:flex-start }
+#focus { font-size:14px; border-bottom:1px solid var(--rule); padding-bottom:5px }
+#focus button { background:transparent; padding:6px 0; border:0; font:inherit; font-weight:600; cursor:pointer; color:var(--muted) }
+#focus button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#focus button:hover,#focus a:hover,#focus a[aria-current=page],.labels a:hover { color:var(--accent) }
+#focus a[aria-current=page] { box-shadow:inset 0 -2px currentColor }
+#focus .guide { margin:6px 0 10px }
+.focus-nav,.reader-links,.topics,.interests,.labels { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px }
+.focus-nav { justify-content:space-between; border-bottom:1px solid var(--rule); gap:6px }
+.reader-links a,#focus #settings { font-weight:650; padding:12px 0 }
+#focus #settings { color:var(--accent) }
+.topics { color:#5a594e }
+.topics a { padding:8px 0 }
+#focus #more { margin-left:auto; font-weight:500 }
+#interests { padding:14px 16px; background:#f0eee3; margin:10px 0 }
+.interests { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px 12px; padding:10px 0 }
+.interests label { display:flex; align-items:center; gap:6px; min-height:32px; cursor:pointer }
+.interests input { margin:0; width:16px; height:16px; accent-color:var(--accent) }
+#interests button { margin-right:20px }
+#interests button[type=submit] { background:var(--ink); padding:7px 12px; color:white }
+#interests span,#notice { font-size:13px; color:var(--muted) }
+#notice { padding:8px 0; color:var(--accent) }
+.labels { gap:4px 14px; color:var(--muted); margin:6px 0; font-size:13px }
+.labels a::before { content:"#"; color:#989783; margin-right:3px }
+.personal .labels a.match { color:var(--accent); font-weight:600 }
+.personal .labels::before { content:"推荐方向"; font-weight:600 }
+.personal .labels a:not(.match) { display:none }
+.chart { margin:10px 0; font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums }
+.chart b { color:var(--accent); margin-right:14px }
+.chart summary span { display:inline-block; color:var(--muted); margin-left:12px }
+.chart ol { list-style:none; margin:10px 0; padding:8px 0; display:grid; grid-template-columns:repeat(7,1fr);
+  max-width:530px; background:#efede2 }
+.chart li { display:grid; text-align:center; gap:3px; font-size:13px }
+.chart small,.chart div { color:var(--muted); font-size:12px }
+.chart li span { height:40px; display:flex; align-items:end; justify-content:center }
+.chart i { background:#a59d88; width:38% }
+.chart li:last-child i { background:var(--accent) }
+@media(max-width:760px) {
+  .interests { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .interest-link { gap:8px 20px; font-size:13px }
+  #interests span { display:block; margin-top:10px }
+  #focus,.chart { font-size:13px }
+  .reader-links,.topics { gap:0 12px }
+  .reader-links a { padding:10px 0 }
+  .chart { line-height:1.8 }
+  .chart small,.chart li { font-size:11px }
+  .chart ol { margin-left:-37px }
+}
+@media(max-width:420px) {
+  .reader-links,.topics { gap:0 9px }
+  .reader-links a small,.topics a small { font-size:10px }
+  #focus .guide { font-size:13px }
+}
+@media(max-width:370px) {
+  .reader-links small,.topics small { display:none }
+  .interest-link { gap:6px 12px }
+}
+[hidden] { display:none }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="AI 热榜">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="reader.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="alert">
+<header id="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</div>
+  <nav aria-label="阅读与订阅">
+    <a href="index.html">滚动热榜</a>
+    <a href="alert-df07f0946063f670.png"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="1.5" width="14" height="17" rx="1"/><circle cx="8" cy="7" r="1.3"/><path d="m3 15 4-3 2 2 5-5 3 3"/></svg>海报</a>
+    <a href="feed.xml"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="4" cy="16" r="1.4" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 3a15 15 0 0 1 15 15"/></svg>RSS</a>
+  </nav>
+</header>
+<main>
+  <section class="masthead">
+    <div class="dateline"><strong>重要快讯</strong>2026.12.22　周二　04:30 北京时间</div>
+    <h1>全球 AI 热榜</h1>
+    <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
+      <g stroke="#898b7f" stroke-width=".8">
+        <path d="M16 100h308m-154 96V4" stroke-dasharray="2 5"/>
+        <path d="M18 20h10m-5-5v10m289 155h10m-5-5v10M18 180h10m-5-5v10m289-165h10m-5-5v10"/>
+      </g>
+      <g transform="translate(170 100) rotate(-21)" fill="none">
+        <ellipse rx="164" ry="30" stroke="#20201c" stroke-width="1.5"/>
+        <ellipse rx="141" ry="50" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle r="85" fill="#e7471d"/>
+        <g stroke="#fff3df" stroke-width="1.1">
+          <ellipse rx="82" ry="85"/><ellipse rx="74" ry="85"/><ellipse rx="61" ry="85"/>
+          <ellipse rx="44" ry="85"/><ellipse rx="23" ry="85"/><path d="M0-85V85"/>
+          <path d="M-85 0H85m-167-22H82m-164 44H82m-156-64H74m-148 84H74m-134-102H60m-120 120H60m-102-134H42m-84 148H42m-64-156H22m-44 164H22"/>
+        </g>
+        <path d="M-164 0a164 30 0 0 0 328 0" stroke="#20201c" stroke-width="1.5"/>
+        <path d="M-141 0a141 50 0 0 0 282 0" stroke="#20201c" stroke-dasharray="2 4"/>
+        <circle cx="124" cy="19.6" r="6" fill="#20201c"/><circle cx="-116" cy="-28.4" r="4" fill="#e7471d"/>
+      </g>
+    </svg>
+    
+    <div class="stats"><span>本期</span><span>收录 <b>1177</b> 条</span><span>展示 <b id="count" aria-live="polite">1</b> 条</span><span>采集成功 <b>217/220</b></span><span>有近期内容 <b>78</b> 源</span></div>
+  </section>
+  
+  
+  <details class="issue"><summary>本轮有 3 个信源未更新</summary>XGo · @drfeifei、XGo · @aravsrinivas、OpenAI API</details>
+  
+  <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">本条快讯 <small>1</small></a></div>
+  
+  
+    <section id="people-panel" aria-label="人物频道" hidden>
+      <div class="channels" role="navigation" aria-label="按人物来源筛选"><a href="#people" data-group="people" aria-current="false">全部人物 <small>0</small></a><a href="#x" data-group="x" aria-current="false">X <small>0</small></a><a href="#bluesky" data-group="bluesky" aria-current="false">Bluesky <small>0</small></a><a href="#authors" data-group="authors" aria-current="false">个人创作 <small>0</small></a><a href="#press" data-group="press" aria-current="false">媒体提及 <small>0</small></a></div>
+      <label class="finder">查找人物动态
+        <input id="people-query" type="search" placeholder="搜索姓名、@账号或标题" autocomplete="off" aria-controls="stories">
+      </label>
+      <p>按原文发布时间倒序排列。媒体提及仅代表报道内容。</p>
+      <p>X 动态经第三方转引，每小时检查一次，不保证实时。</p>
+      <div class="credits"><a href="https://github.com/ginobefun/BestBlogs/blob/main/BestBlogs_RSS_Twitters.opml" target="_blank" rel="noopener noreferrer">XGo</a> · <a href="https://ai-news.wangruofeng007.com/x-news/" target="_blank" rel="noopener noreferrer">AI 新闻</a> · <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> · <a href="https://github.com/flyryan/ai-news-aggregator" target="_blank" rel="noopener noreferrer">AI News Aggregator</a></div>
+    </section>
+  <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
+  <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
+  <p class="guide" data-section="papers" hidden>论文标题直达 arXiv。HF 榜日与 arXiv 公告日分别标注，论文结论以作者报告为准。</p>
+  <p class="guide" data-section="code" hidden>“摘要列出的代码”取自论文摘要，“HF 关联仓库”来自社区登记。仓库与论文的对应关系、许可和可复现性需自行核对。</p>
+  <p class="guide" data-section="hot" hidden>保留 <a href="https://huggingface.co/models?sort=trending">Hugging Face 趋势榜</a> 原始名次，筛选公开且列有权重的模型。热度反映社区关注度，不能用于比较性能。</p>
+  <p class="guide" data-section="speed" hidden>比较同一来源两次采样的累计星数，按每小时净增排序。间隔 30 至 180 分钟，优先接近一小时的样本。新项目在下次满足条件时入榜。</p>
+  <p class="guide" data-section="open" hidden>项目描述来自公开仓库。今日增星取自 GitHub Trending，小时增速由两次采样计算。使用前请查看项目许可。</p>
+  <p class="guide" data-section="terms" hidden>收录涉及价格或上下文的条目，也包括价格不变的说明。具体适用范围以厂商原文为准。</p>
+  <p class="guide" data-section="weights" hidden>权重库按创建时间记录，可能早于正式公告。下载和使用前请核对模型许可。</p>
+  <section id="stories" aria-label="热榜内容">
+    <article data-group="模型" data-views="all models" data-gain="0"
+      data-hot="0" data-rate="0.0">
+      <span class="rank">01</span>
+      <div>
+        <div class="byline"><strong>模型</strong><span>AWS AI</span><em>官方动态</em><time datetime="2026-12-22T03:58:28+08:00">12-22 03:58 发布</time></div>
+        <h2 dir="auto"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">AWS 上线 Claude Opus 5.6 与 Sonnet 5.6<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>AWS 官方宣布 Claude Opus 5.6 与 Sonnet 5.6 现已上线 Amazon Bedrock 与 Claude Platform on AWS。</p><p class="impact"><b>编者点评</b>AWS 开发者现可通过 Bedrock 接入这两款模型，具体能力差异、定价与区域支持需核对原文。</p><details class="original"><summary>原文标题</summary><p dir="auto">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</p></details>
+      </div>
+    </article></section>
+  <p class="empty" role="status" hidden>本期暂无符合条件的内容。</p>
+</main>
+<footer><span>AI DAILY　/　2026.12.22</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+
+const tabs = [...document.querySelectorAll('.filters a')];
+const channels = [...document.querySelectorAll('.channels a')];
+const panel = document.getElementById('people-panel');
+const peopleQuery = document.getElementById('people-query');
+const list = document.getElementById('stories');
+const stories = [...list.children];
+const query = document.getElementById('query');
+const empty = document.querySelector('.empty');
+const reader = document.getElementById('focus') ? makeReader(stories, filterStories) : null;
+if (reader) tabs.push(...reader.links);
+function filterStories() {
+  const channel = channels.find(tab => tab.hash === location.hash);
+  const selected = tabs.find(tab => tab.dataset.group === (channel ? 'people' : location.hash.slice(1))) || tabs[0];
+  const key = (channel || selected).dataset.group;
+  for (const tab of [...tabs, ...channels]) {
+    tab.setAttribute('aria-current', tab === selected || tab === channel ? 'page' : 'false');
+  }
+  if (panel) panel.hidden = !channel;
+  for (const tip of document.querySelectorAll('.guide')) tip.hidden = tip.dataset.section !== key || (query && key === 'models');
+  const alert = document.querySelector('aside');
+  if (alert) alert.hidden = key !== 'all';
+  const search = channel ? peopleQuery : query;
+  const term = search ? search.value.trim().toLowerCase() : '';
+  const scope = reader ? reader.select(key) : stories.filter(s => s.dataset.views.split(' ').includes(key));
+  const visible = scope.filter(story => {
+    if (!term) return true;
+    if (!channel) return story.textContent.toLowerCase().includes(term);
+    return [...story.querySelectorAll('.person, .handle, h2, .original p')]
+      .some(field => field.textContent.toLowerCase().includes(term));
+  });
+  if (channel) visible.sort((a, b) =>
+    Date.parse(b.querySelector('time').dateTime) - Date.parse(a.querySelector('time').dateTime));
+  if (key === 'streak') visible.sort((a, b) => Number(b.dataset.run) - Number(a.dataset.run));
+  if (key === 'trends') visible.sort((a, b) =>
+    a.dataset.board.localeCompare(b.dataset.board)
+    || Number(a.dataset.change === '') - Number(b.dataset.change === '')
+    || Number(b.dataset.change) - Number(a.dataset.change));
+  if (key === 'speed') visible.sort((a, b) => Number(b.dataset.rate) - Number(a.dataset.rate));
+  if (key === 'hot') visible.sort((a, b) => Number(a.dataset.hot) - Number(b.dataset.hot));
+  if (key === 'rising') visible.sort((a, b) => Number(b.dataset.gain) - Number(a.dataset.gain));
+  visible.forEach((story, index) => {
+    story.querySelector('.rank').textContent = String(key === 'hot' ? story.dataset.hot : index + 1).padStart(2, '0');
+  });
+  list.replaceChildren(...visible);
+  document.getElementById('count').textContent = visible.length;
+  empty.hidden = visible.length !== 0;
+  empty.textContent = term ? '没有匹配项，请换个关键词或清空搜索。' :
+    key === 'streak' ? '尚无连续两天的有效上榜记录。' :
+    key === 'picks' ? '当前方向暂无匹配内容，可以调整关注方向。' :
+    key === 'speed' ? '尚无可比样本，可先查看今日增星。' : '本期暂无符合条件的内容。';
+}
+if (query) query.addEventListener('input', () => {
+  if (document.body.classList.contains('releases') && query.value && (!location.hash || location.hash === '#all')) location.hash = 'timeline';
+  filterStories();
+});
+if (peopleQuery) peopleQuery.addEventListener('input', filterStories);
+window.addEventListener('hashchange', () => {
+  if (peopleQuery && !channels.some(tab => tab.hash === location.hash)) peopleQuery.value = '';
+  filterStories();
+});
+filterStories();
+if (document.body.classList.contains('events')) {
+  function showEvent() {
+    if (!location.hash.startsWith('#event-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.querySelector('details').open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', showEvent);
+  showEvent();
+}
+document.querySelector('footer a').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('top').scrollIntoView();
+});
+</script>
+</body>
+</html>

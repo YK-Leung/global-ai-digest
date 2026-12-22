@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'none'">
+<link rel="icon" href="icon-192.png">
+<title>暂时无法连接 · 全球 AI 热榜</title>
+<style>
+* { box-sizing:border-box }
+body { background:#f8f7f1; color:#1b1c18; width:min(90%,1050px); margin:auto;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; overflow-wrap:anywhere }
+a { color:inherit; text-decoration:none }
+a:hover,summary,small,.rss { color:#b63715 }
+header,.brand,header > nav { display:flex; align-items:center; gap:10px }
+header { padding:14px 0; justify-content:space-between; border-bottom:1.5px solid }
+header > nav { font-weight:600; font-size:14px }
+.brand { font:900 20px/1 Arial,sans-serif; letter-spacing:-.05em }
+.brand svg { width:31px; fill:#e4461d }
+main { margin:clamp(24px,5vw,58px) auto 48px; max-width:700px }
+h1,h2 { letter-spacing:-.035em; line-height:1.3 }
+h1 { font-size:clamp(36px,6vw,56px); margin:6px 0 22px }
+h2 { font-size:21px; margin:22px 0 12px }
+small { display:block; font-size:14px; font-weight:600 }
+small,p { font-variant-numeric:tabular-nums }
+p { margin:6px 0 12px; color:#56574e }
+section,.feature,.archive-item,.periods,details { display:block; border-top:1px solid #cdcdc4; padding:18px 0 }
+section h2,.feature h2 { margin-top:6px }
+.feature { background:#f6e6d9; border-top:3px solid #c53d15; padding:20px }
+.feature h2 { font-size:clamp(23px,4vw,32px); margin:12px 0 }
+.feature b { color:#ab3214; font-size:15px }
+.periods { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid; border-top:none; margin-bottom:26px }
+.periods a,.archive-item { font-size:18px; font-weight:650 }
+.periods a + a { border-left:1px solid #cdcdc4; padding-left:24px }
+.periods small { color:#65655c; font-weight:400 }
+.archive-item small { margin-bottom:6px }
+.archive-item:hover { color:#aa3511 }
+.rss,details p,.hint { font-size:14px }
+li { padding-left:4px; margin-bottom:10px }
+li::marker { color:#b63715; font-weight:700 }
+ol { padding-left:22px; margin-bottom:0 }
+button,summary { cursor:pointer }
+.action { display:block; text-align:center; line-height:1.4; font-family:inherit; font-size:16px;
+  font-weight:600; color:white; background:#b83712; width:100%; border:0; margin:12px 0 0; border-radius:13px; padding:14px }
+.action:disabled { opacity:.6 }
+.secondary { background:#eae9e1; color:#262720 }
+label { display:flex; align-items:center; justify-content:space-between; font-weight:600; min-height:44px }
+input[role=switch] { appearance:none; -webkit-appearance:none; flex-shrink:0; width:48px; height:28px;
+  margin:0; padding:3px; border-radius:16px; cursor:pointer; background:#87877c }
+input[role=switch]::before { content:""; display:block; background:white; width:22px; height:22px; border-radius:50% }
+input[role=switch]:checked { background:#206552 }
+input[role=switch]:checked::before { transform:translateX(20px) }
+#pin { display:block; font:700 32px/1.6 ui-monospace,monospace; letter-spacing:.2em; color:#b63715 }
+#status { font-weight:650; color:#215e52 }
+[hidden] { display:none }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="AI 热榜">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="reader.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="app-page">
+<header><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</a>
+<nav><a href="index.html">滚动热榜</a></nav></header>
+<main>
+<small>离线阅读</small>
+<h1>暂时无法连接</h1>
+<p>这篇内容还未保存。联网后重新载入，或返回最近打开过的页面。</p><a class="action" href="index.html">阅读热榜</a><a class="action secondary" href="reports.html">查看报告</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "全球 AI 热榜",
+  "short_name": "AI 热榜",
+  "description": "追踪全球 AI 动态，阅读重要快讯和每日、每周、每月精选。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7f1",
+  "theme_color": "#f8f7f1",
+  "icons": [
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
