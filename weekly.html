@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<link rel="icon" href="data:,">
+<link rel="alternate" type="application/rss+xml" title="全球 AI 深度周报与月报" href="reports.xml">
+<title>AI 深度周报 · 2026-12-16 至 2026-12-22</title>
+<style>
+:root{--ink:#1b1c18;--red:#b73515;--green:#28655e;--muted:#636459;--rule:#d7d5c9;--paper:#f8f7f1}
+*{box-sizing:border-box}
+body{width:min(92%,1020px);margin:auto;color:var(--ink);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,nav,.brand,.edition,footer,.rail,.meta,.stats,.jump,.refs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.rail,.edition{justify-content:space-between}
+header{padding:20px 0;border-bottom:3px solid}
+nav{gap:22px;font-size:15px}
+.brand{font:900 21px Arial;letter-spacing:-1px}
+.brand svg{fill:#e74c1e;width:32px}
+[aria-current],.number,.flag,.rail a,.jump a:hover{color:var(--red)}
+main{padding:32px 0 12px}
+.edition{font-size:14px;color:var(--muted)}
+.edition b{color:var(--green);letter-spacing:.08em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,7.6vw,84px);line-height:1.2;letter-spacing:-.055em;margin:18px 0 22px}
+.flag{display:inline-block;vertical-align:middle;font-size:16px;letter-spacing:.08em;line-height:1.75;padding:1px 9px;border:1px solid;border-radius:4px;margin-left:16px}
+.lead{font-size:clamp(19px,2.1vw,24px);font-weight:550;line-height:1.7;max-width:37em}
+.stats{flex-wrap:nowrap;gap:0;margin:28px 0 15px;border-block:1px solid var(--rule);padding:20px 0}
+.stats div{flex:1;text-align:center;color:var(--muted);font-size:14px}
+.stats div+div{border-left:1px solid var(--rule)}
+.stats strong{display:block;color:var(--ink);font:700 42px/1.1 Arial;margin-bottom:6px}
+.stats div:first-child strong{color:var(--red)}
+.scope,.schedule,footer,.rail,details{color:var(--muted);font-size:14px}
+.scope{margin-bottom:6px}
+.rail{margin:18px 0}
+.rail a{font-weight:650;margin-right:16px}
+.jump{gap:0;justify-content:space-between;margin-top:32px;background:#eeede4;padding:12px 18px}
+.jump a{font-weight:600}
+.jump span{margin-right:8px;color:var(--red);font:600 14px monospace}
+section{display:grid;grid-template-columns:minmax(178px,24%) minmax(0,1fr);gap:5%;padding:38px 0 36px;border-top:2px solid}
+.number{font:600 24px/1.4 monospace}
+h2{font-size:32px;line-height:1.45;letter-spacing:-.04em;margin:8px 0}
+section small{color:var(--muted)}
+.insight{font-size:19px;line-height:1.65;font-weight:530}
+article{border-top:1px solid var(--rule);padding-top:19px;margin-top:22px}
+.meta,.refs{color:var(--green);font-size:14px}
+.meta{justify-content:space-between}
+.meta time{color:var(--muted)}
+h3{font-size:21px;line-height:1.5;margin:8px 0}
+h3 span{font-size:.8em;color:var(--red)}
+article p{color:#44453c;margin-top:6px}
+.impact{margin-top:11px;color:var(--green);font-size:15px}
+.refs{margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:14px 0 4px}
+td,th{padding:7px 0;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:550;color:var(--muted)}
+summary{cursor:pointer;color:var(--green)}
+details{margin:20px 0 10px}
+.archive{display:flex;flex-wrap:wrap;gap:8px 20px;border-block:1px solid var(--rule);padding:17px 0}
+.archive a{color:var(--green)}
+footer{padding:10px 0 40px}
+@media(max-width:700px){
+ body{width:90%}header{padding:15px 0}nav{font-size:14px;gap:11px}.brand{font-size:17px;gap:5px}.brand svg{width:24px}
+ main{padding-top:20px}.edition,.rail,.scope,.schedule,details{font-size:13px}.edition{gap:4px}
+ .stats strong{font-size:32px}.stats div{font-size:13px}.stats{padding:15px 0;margin-top:19px}
+ .jump{font-size:14px;margin-top:22px;padding:11px 9px}.jump span{display:none}
+ section{display:block;padding:26px 0 30px}
+ h2{display:inline-block;margin:0 10px;font-size:25px}.number{font-size:21px}.insight{margin-top:12px;font-size:17px}
+ .rail{gap:10px}.rail a{margin-right:9px}h3{font-size:19px}
+ .meta{font-size:13px}table{font-size:13px}.flag{font-size:14px;margin-left:12px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 35 26"><path d="M0 24 13 2h8L8 24zm11 0L24 2h8L19 24zm12 0 6-10 6 10z"/></svg>AI DAILY</a>
+<nav aria-label="栏目"><a href="weekly.html" aria-current="page">周报</a><a href="monthly.html">月报</a><a href="industry.html">产业看板</a><a href="index.html">热榜</a></nav>
+</header>
+<main>
+<div class="edition"><b>2026-12-16 至 2026-12-22</b><span>更新 2026-12-22 22:42 · 北京时间</span></div>
+<h1>AI 深度周报<span class="flag">试读</span></h1>
+<p class="lead">AI Agent 同时出现在 13 篇技术论文和 9 个开源项目中。智能体能否省下人力？对照实验除了任务成功率，还应记录人工接管次数、失败重试和每次成功的总成本。</p>
+<div class="stats"><div><strong>50</strong>官方记录</div><div><strong>22</strong>收录论文</div><div><strong>16</strong>开源仓库</div></div>
+<p class="scope">官方记录按原始日期归档。窗口内采集 1/7 天，其中 1 天有论文或项目导读。缺失日不补零，选读按观测日期收录。</p>
+<p class="schedule">首期发布前提供滚动试读。RSS 只收录正式刊。</p>
+<div class="rail"><div><a href="weekly.png">查看长图 ↗</a><a href="reports.xml">订阅周月报 RSS ↗</a></div><span>周一及每月 1 日 08:30 出刊</span></div>
+<div class="jump"><a href="#tech"><span>01</span>技术突破</a><a href="#firms"><span>02</span>竞争格局</a><a href="#open"><span>03</span>开源项目</a><a href="#quant"><span>04</span>量化研究</a></div>
+<section id="tech"><div><span class="number">01</span><h2>技术突破</h2><small>选读 3 条</small></div><div><p class="insight">量化专题之外的 18 篇论文中，6 篇在摘要中列出代码，10 篇由 HF 关联仓库。复核突破性主张时，先比较同一任务下的基线、算力预算和失败样例。</p><article id="tech-1"><div class="meta"><span>HF Papers</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.34628">SMAT 让多智能体自主编排团队与共享上下文，替代中心调度 <span>↗</span></a></h3><p>针对长程任务中心调度瓶颈，论文提出由成员平等决定增减与共管上下文；作者报告在三项基准不增成本优于主控与定长团队。</p><p class="impact"><b>复核建议</b>　建议核对 ProgramBench 称高 8.9 分且降本 43% 时的协调开销与并发冲突处理，并与主控编排做同预算对照。</p></article><article id="tech-2"><div class="meta"><span>arXiv · cs.AI</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.32483">融合时序视觉与语义对比检测孟加拉语视频标题党 <span>↗</span></a></h3><p>作者构建 VTCF 与 SemanticVTCF，分别比对视频三阶段关键帧或转录摘要与标题的差异，捕捉静态图文难识别的矛盾。</p><p class="impact"><b>复核建议</b>　作者报告测试集 F1 达 0.9963（纯文本基线 0.9851），摘要提供代码，跨语种与平台泛化能力仍待核验。</p><div class="refs"><a href="https://github.com/KraKEn-bit/Multi-Modal-Clickbait-Analysis" target="_blank" rel="noopener noreferrer">摘要列出 · KraKEn-bit/Multi-Modal-Clickbait-Analysis ↗</a></div></article><article id="tech-3"><div class="meta"><span>arXiv · cs.AI</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.33929">结合脉冲神经机制与记忆巩固回放的扩散蒸馏 <span>↗</span></a></h3><p>为减少扩散模型去噪步数，作者设计融合离散脉冲与连续激活的双室 DLIF 神经元，并借鉴海马体记忆巩固引入回放驱动蒸馏。</p><p class="impact"><b>复核建议</b>　作者报告脉冲机制与回放策略提升了泛化与鲁棒性并附代码，但摘要未披露具体加速比与图像质量指标。</p><div class="refs"><a href="https://github.com/Caelum2000/sdifftill" target="_blank" rel="noopener noreferrer">摘要列出 · Caelum2000/sdifftill ↗</a></div></article></div></section><section id="firms"><div><span class="number">02</span><h2>竞争格局</h2><small>选读 3 条</small></div><div><p class="insight">Anthropic 在 6 天有更新，收录 32 条。其中 8 条来自编程工具。按型号和日期合并，各家共识别到 5 次明确发布。</p><details open><summary>按有更新的天数排序 · 5 家</summary><table><thead><tr><th>团队</th><th>活跃天</th><th>记录</th><th>工具</th><th>发布</th></tr></thead><tbody><tr><td>Anthropic</td><td>6</td><td>32</td><td>8</td><td>2</td></tr><tr><td>OpenCode</td><td>4</td><td>7</td><td>7</td><td>0</td></tr><tr><td>Google</td><td>3</td><td>7</td><td>2</td><td>3</td></tr><tr><td>OpenAI</td><td>2</td><td>3</td><td>1</td><td>0</td></tr><tr><td>月之暗面</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>记录包含编程工具、权重与官方公告。只有明确发布才计入末列。更新频率不能衡量产品质量或市场份额。</details><article id="firms-1"><div class="meta"><span>Claude Platform</span><time>官方日期 2026-12-21</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://platform.claude.com/docs/en/release-notes/overview#december-21-2026:~:text=We%E2%80%99ve%20launched%20Claude%20Opus%205.6%20%28claude-opus-5-6%29%2C%20built%20for%20long-running%20agentic%20coding%20and%20knowledge%20work.%20It%20costs%20%244">Claude Platform 上线 Opus 5.6（claude-opus-5-6） <span>↗</span></a></h3><p>官方日期 2026-12-21，面向长程智能体编程与知识工作；API 输入 $4/百万 token、输出 $20/百万 token，覆盖官网 API 与 Bedrock、Vertex、Foundry。</p><p class="impact"><b>复核建议</b>　接入前需核对 AWS、Google Cloud 与 Foundry 各托管渠道的可用区域及计费细则。</p></article><article id="firms-2"><div class="meta"><span>Gemini API</span><time>官方日期 2026-12-18</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://aistudio.google.com/docs/changelog#12-18-2026:~:text=Gemini%20Helium%20%28gemini-helium%29%20generally%20available%20%28GA%29%3A%20Released%20Gemini%20Helium%20%28gemini-helium%29%20on%20both%20the%20free%20and">Gemini Helium 正式开放，提供 100 万 Token 上下文 <span>↗</span></a></h3><p>免费及付费层均可用，覆盖 Interactions 和 generateContent 接口。单次请求默认值为 64K Token。</p><p class="impact"><b>复核建议</b>　接入长文档前应确认请求参数，避免把支持上限当成默认值。</p></article><article id="firms-3"><div class="meta"><span>OpenCode</span><time>官方日期 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">OpenCode 2.6.7 扩展持久模式并新增会话导出 <span>↗</span></a></h3><p>12 月 22 日发布，支持在兼容 Responses API 模型开启持久模式且不继承至子智能体，新增会话导出、桌面端内联 HTML 预览与屏幕阅读器开关。</p><p class="impact"><b>复核建议</b>　升级后可按需为支持该能力的 Responses API 模型开启持久模式，多网关用户可试用实验性 LiteLLM 独立网关配置。</p></article></div></section><section id="open"><div><span class="number">03</span><h2>开源项目</h2><small>选读 3 条</small></div><div><p class="insight">收录 16 个独立仓库。项目采样不足两天，暂不判断持续热度。试用前先核对许可和依赖，再用同一个任务比较运行成本。</p><article id="open-1"><div class="meta"><span>GitHub Trending</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA/NOCA">NVIDIA 开源计算机操作智能体 NOCA <span>↗</span></a></h3><p>项目提供面向隔离目标机的计算机操作智能体与命令行工具，支持执行桌面、浏览器及终端自动化工作流。</p><p class="impact"><b>复核建议</b>　使用前建议核对仓库文档中的目标机隔离方案、系统依赖要求及开源许可条款。</p></article><article id="open-2"><div class="meta"><span>GitHub</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/Wyh-4/secretgator">开源工具 secretgator：日志与配置传给大模型前本地脱敏 <span>↗</span></a></h3><p>MIT 开源的本地优先脱敏工具，可在日志和配置发送给大模型前完成预处理，支持离线正则、软隐私处理、稳定占位符及自带密钥流式分析。</p><p class="impact"><b>复核建议</b>　用于生产日志前建议核对默认正则覆盖范围与软隐私规则，确认占位符映射不会反向泄露敏感字段。</p></article><article id="open-3"><div class="meta"><span>GitHub Trending</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/deepseek-ai/3FS">DeepSeek 的 3FS 为训练与推理提供共享存储 <span>↗</span></a></h3><p>3FS 把固态硬盘和 RDMA 网络组合成分布式文件系统，支持并行写入训练检查点及存取推理缓存。</p><p class="impact"><b>复核建议</b>　先核对网络条件，再分别测量保存检查点和读取缓存时的延迟。</p></article></div></section><section id="quant"><div><span class="number">04</span><h2>量化研究</h2><small>选读 3 条</small></div><div><p class="insight">本期 4 篇量化论文中有 2 篇标题涉及因子。评估因子搜索时，应固定尝试次数，把筛选过程与最终测试隔开，再比较扣除交易成本后的样本外结果。</p><article id="quant-1"><div class="meta"><span>arXiv · cs.AI</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.33636">让大模型追踪因子迭代的改进空间 <span>↗</span></a></h3><p>作者按后续变体能否持续改进来选择待修改因子，并让搜索过程比较多种实现，减少对停滞分支的反复尝试。</p><p class="impact"><b>复核建议</b>　在相同评估预算和时间切分下，比较不同选择方法的样本外表现。</p></article><article id="quant-2"><div class="meta"><span>arXiv · cs.AI</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2605.28359">KTD-FIN 如何区分市场记忆和选股能力 <span>↗</span></a></h3><p>历史市场信息可能已进入训练语料，组合收益也会混入市场和风格暴露。研究者为此设计了交易智能体评测。</p><p class="impact"><b>复核建议</b>　比较匿名化前后的结果，并单列市场和风格影响。</p></article><article id="quant-3"><div class="meta"><span>arXiv · cs.AI</span><time>最近观测 2026-12-22</time></div><h3><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2507.20263">用专家因子给公式搜索提供中间反馈 <span>↗</span></a></h3><p>论文用未完成表达式与专家公式的局部相似度提供过程奖励，再调整奖励中心以减小训练波动。</p><p class="impact"><b>复核建议</b>　用未参与构建专家库的数据检验能否发现新信息。</p></article></div></section>
+
+</main>
+<footer><span>全球 AI 热榜　·　研究选读仅供参考，不构成投资建议。</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
