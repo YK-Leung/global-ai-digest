@@ -279,7 +279,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 </header>
 <main>
   <section class="masthead">
-    <div class="dateline"><strong>多源专题</strong>2026.12.24　周四　20:30 北京时间</div>
+    <div class="dateline"><strong>多源专题</strong>2026.12.24　周四　21:30 北京时间</div>
     <h1>事件追踪</h1>
     <svg class="globe" aria-hidden="true" viewBox="0 0 340 200">
       <g stroke="#898b7f" stroke-width=".8">
@@ -301,11 +301,11 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       </g>
     </svg>
     <p>按时间梳理发布、研究与各方回应。展开时间线查看原文。</p>
-    <div class="stats"><span>近 <b>7</b> 天</span><span>收录 <b>12</b> 条</span><span>展示 <b id="count" aria-live="polite">12</b> 条</span><span>采集成功 <b>217/221</b></span></div>
+    <div class="stats"><span>近 <b>7</b> 天</span><span>收录 <b>12</b> 条</span><span>展示 <b id="count" aria-live="polite">12</b> 条</span><span>采集成功 <b>215/221</b></span></div>
   </section>
   <label class="finder">查找事件<input id="query" type="search" placeholder="搜索产品、作者或原文标题" autocomplete="off"></label><details class="catalog"><summary>如何关联原文和判断时间？</summary><p>按明确版本、产品动作或论文与仓库的直接链接匹配。至少两个出处才展示，来源数量不代表独立证实。近七天有进展的事件可附近三十天的官方背景，每组精选至多十六条。只有日期的材料不推测时分。</p><p>人物观点仅代表发言人，X 帖来自转引。视频仅依据标题与简介。权重库建库、论文修订和代码推送分别记录，同名衍生版不代表官方背书。点击「专题链接」可直接打开该事件的完整时间线。</p></details>
   
-  <details class="issue"><summary>本轮有 4 个信源未更新</summary>雷峰网、XGo · @lijigang、XGo · @xiaohu、HF Models</details>
+  <details class="issue"><summary>本轮有 6 个信源未更新</summary>The Decoder、XGo · @mikeyk、XGo · @clementdelangue、XGo · @andrewyng、XGo · @lijigang、XGo · @xiaohu</details>
   
   <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部事件 <small>12</small></a><a href="#official" data-group="official" aria-current="false">官方动态 <small>8</small></a><a href="#research" data-group="research" aria-current="false">论文与代码 <small>1</small></a><a href="#models" data-group="models" aria-current="false">模型生态 <small>3</small></a><a href="#voices" data-group="voices" aria-current="false">人物观点 <small>7</small></a><a href="#video" data-group="video" aria-current="false">视频解读 <small>2</small></a></div>
   
@@ -372,8 +372,34 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         </div>
       </div>
     </article>
-    <article id="event-gpt-ada" data-views="all voices">
+    <article id="event-paper-2612-22935" data-views="all research">
       <span class="rank">05</span>
+      <div>
+        <div class="byline"><strong>开源 · 论文</strong>
+          <span>最近记录　12-24 20:58　GitHub</span></div>
+        <h2>BigRabbit</h2>
+        <p>最新记录来自GitHub，可对照下方时间线查看各方原文。</p>
+        <div class="event-trail">
+          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-24T20:58:05+08:00">12-24 20:58 <span>推送代码</span></time><div><small>开源　GitHub </small><a href="https://github.com/ProjectDMX/BigRabbit" rel="noopener noreferrer" target="_blank">BigRabbit：单张消费级显卡并行多智能体推理引擎&nbsp;↗</a></div></li><li><time datetime="2026-12-22T13:00:00+08:00">12-22 13:00 <span>修订公告</span></time><div><small>论文　arXiv · cs.AI · 仓库文献关联 </small><a href="https://arxiv.org/abs/2612.22935" rel="noopener noreferrer" target="_blank">BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-paper-2612-22935">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-qwen4-35b-a3b" data-views="all official models">
+      <span class="rank">06</span>
+      <div>
+        <div class="byline"><strong>官方 · 权重</strong>
+          <span>最近记录　12-24 19:52　saladday1</span><b>解读后有更新</b></div>
+        <h2>Qwen4-35B-A3B</h2>
+        <p>Qwen4-35B-A3B 官方权重库 12 月 3 日建库，百炼日志记录 12 月 4 日上架，称其为 350 亿总参、约 30 亿激活 MoE，支持百万上下文；12 月 23 日社区集中新建 MLX 4-bit 与 GGUF 量化库。</p><p class="impact"><b>编者观察</b>百炼与官方库为月初既有背景，今日新增主要为社区 4-bit MLX 与 GGUF 量化建库而非新版本发布，端侧显存占用与长上下文量化精度尚待对照实测。</p><div class="citations"><strong>依据</strong><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">〔1〕Qwen 百炼上架&nbsp;↗</a><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">〔2〕Qwen&nbsp;↗</a><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit" rel="noopener noreferrer" target="_blank">〔3〕mlx-community&nbsp;↗</a><a href="https://huggingface.co/jjmm/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer" target="_blank">〔4〕jjmm&nbsp;↗</a></div>
+        <div class="event-trail">
+          <details><summary>时间线与原文　14 条</summary><ol><li><time datetime="2026-12-24T19:52:20+08:00">12-24 19:52 <span>模型库新建</span></time><div><small>权重　saladday1 · 社区模型库 </small><a href="https://huggingface.co/saladday1/Qwen4-35B-A3B-MFlashKV" rel="noopener noreferrer" target="_blank">saladday1/Qwen4-35B-A3B-MFlashKV&nbsp;↗</a></div></li><li><time datetime="2026-12-23T19:25:03+08:00">12-23 19:25 <span>模型库新建</span></time><div><small>权重　mlx-community · 社区模型库 <b>〔3〕</b></small><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit" rel="noopener noreferrer" target="_blank">mlx-community/Qwen4-35B-A3B-OptiQ-4bit&nbsp;↗</a></div></li><li><time datetime="2026-12-23T08:02:59+08:00">12-23 08:02 <span>模型库新建</span></time><div><small>权重　Ash-Eriga · 社区模型库 </small><a href="https://huggingface.co/Ash-Eriga/Qwen4-35B-A3B-Thinkingless-GGUF" rel="noopener noreferrer" target="_blank">Ash-Eriga/Qwen4-35B-A3B-Thinkingless-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-23T05:12:27+08:00">12-23 05:12 <span>模型库新建</span></time><div><small>权重　L3Digital · 社区模型库 </small><a href="https://huggingface.co/L3Digital/Qwen4-35B-A3B-Unbound-v2-Q6_K-Strata" rel="noopener noreferrer" target="_blank">L3Digital/Qwen4-35B-A3B-Unbound-v2-Q6_K-Strata&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:56:34+08:00">12-23 04:56 <span>模型库新建</span></time><div><small>权重　BobClawblaw · 社区模型库 </small><a href="https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-FITQ2-3bpw-iOS" rel="noopener noreferrer" target="_blank">BobClawblaw/Qwen4-35B-A3B-FITQ2-3bpw-iOS&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:22:26+08:00">12-23 04:22 <span>模型库新建</span></time><div><small>权重　jjmm · 社区模型库 <b>〔4〕</b></small><a href="https://huggingface.co/jjmm/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer" target="_blank">jjmm/Qwen4-35B-A3B-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:17:35+08:00">12-23 04:17 <span>模型库新建</span></time><div><small>权重　muslimanim · 社区模型库 </small><a href="https://huggingface.co/muslimanim/Qwen4-35B-A3B-Fable5-Fast-Tiiny-256K" rel="noopener noreferrer" target="_blank">muslimanim/Qwen4-35B-A3B-Fable5-Fast-Tiiny-256K&nbsp;↗</a></div></li><li><time datetime="2026-12-23T03:02:49+08:00">12-23 03:02 <span>模型库新建</span></time><div><small>权重　BobClawblaw · 社区模型库 </small><a href="https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-FITQ2-4bpw" rel="noopener noreferrer" target="_blank">BobClawblaw/Qwen4-35B-A3B-FITQ2-4bpw&nbsp;↗</a></div></li><li><time datetime="2026-12-22T21:33:26+08:00">12-22 21:33 <span>模型库新建</span></time><div><small>权重　netprojects · 社区模型库 </small><a href="https://huggingface.co/netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF" rel="noopener noreferrer" target="_blank">netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-22T19:51:01+08:00">12-22 19:51 <span>模型库新建</span></time><div><small>权重　jan1k · 社区模型库 </small><a href="https://huggingface.co/jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16" rel="noopener noreferrer" target="_blank">jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16&nbsp;↗</a></div></li><li><time datetime="2026-12-21T23:49:37+08:00">12-21 23:49 <span>模型库新建</span></time><div><small>权重　maternion · 社区模型库 </small><a href="https://huggingface.co/maternion/Qwen4-35B-A3B-DFlash2-GGUF" rel="noopener noreferrer" target="_blank">maternion/Qwen4-35B-A3B-DFlash2-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-04">12-04 <span>官方日期</span></time><div><small>官方　Qwen 百炼上架 <b>〔1〕</b></small><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">百炼多地域上架 Qwen4-35B-A3B，支持 100 万 Token 上下文&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:46:44+08:00">12-03 10:46 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 </small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 的 FP8 量化权重可查&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:45:46+08:00">12-03 10:45 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 <b>〔2〕</b></small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 官方权重可查&nbsp;↗</a></div></li></ol></details>
+          <a class="event-link" href="events.html#event-qwen4-35b-a3b">专题链接 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article id="event-gpt-ada" data-views="all voices">
+      <span class="rank">07</span>
       <div>
         <div class="byline"><strong>人物 · 报道</strong>
           <span>最近记录　12-24 14:52　归藏</span></div>
@@ -385,21 +411,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         </div>
       </div>
     </article>
-    <article id="event-paper-2612-22935" data-views="all research">
-      <span class="rank">06</span>
-      <div>
-        <div class="byline"><strong>开源 · 论文</strong>
-          <span>最近记录　12-24 06:40　GitHub</span></div>
-        <h2>BigRabbit</h2>
-        <p>BigRabbit 发布 arXiv v2 修订并关联 GitHub 仓库推送代码，探讨在单张消费级 GPU 上为并发智能体运行本地 MoE 模型：由于显存需在专家缓存与请求状态间分配，其通过动态适配批大小优化解码吞吐，仓库简介另提及内置白盒安全监控。</p><p class="impact"><b>编者观察</b>当前摘要后半段截断且仅有仓库文献关联，尚未见独立复现基准；后续可检验其动态批大小策略在长上下文多智能体并发下的实际吞吐增益，以及白盒监控对延迟的额外开销。</p><div class="citations"><strong>依据</strong><a href="https://arxiv.org/abs/2612.22935" rel="noopener noreferrer" target="_blank">〔1〕arXiv · cs.AI&nbsp;↗</a><a href="https://github.com/ProjectDMX/BigRabbit" rel="noopener noreferrer" target="_blank">〔2〕GitHub&nbsp;↗</a></div>
-        <div class="event-trail">
-          <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-24T06:40:37+08:00">12-24 06:40 <span>推送代码</span></time><div><small>开源　GitHub <b>〔2〕</b></small><a href="https://github.com/ProjectDMX/BigRabbit" rel="noopener noreferrer" target="_blank">BigRabbit：单张消费级显卡并行多智能体推理引擎&nbsp;↗</a></div></li><li><time datetime="2026-12-22T13:00:00+08:00">12-22 13:00 <span>修订公告</span></time><div><small>论文　arXiv · cs.AI · 仓库文献关联 <b>〔1〕</b></small><a href="https://arxiv.org/abs/2612.22935" rel="noopener noreferrer" target="_blank">BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching&nbsp;↗</a></div></li></ol></details>
-          <a class="event-link" href="events.html#event-paper-2612-22935">专题链接 ↗</a>
-        </div>
-      </div>
-    </article>
     <article id="event-claude-4-8" data-views="all official voices">
-      <span class="rank">07</span>
+      <span class="rank">08</span>
       <div>
         <div class="byline"><strong>人物 · 官方</strong>
           <span>最近记录　12-24 05:21　Boris Cherny</span></div>
@@ -408,19 +421,6 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         <div class="event-trail">
           <details><summary>时间线与原文　2 条</summary><ol><li><time datetime="2026-12-24T05:21:43+08:00">12-24 05:21 <span>发帖</span></time><div><small>人物　Boris Cherny · X 转引 <b>〔2〕</b></small><a href="https://x.com/bcherny/status/2135848351082107071" rel="noopener noreferrer" target="_blank">That sounds like an old model behavior. I remember Opus 4.8 doing that a lot. If you’re using the latest&nbsp;↗</a></div></li><li><time datetime="2026-11-30">11-30 <span>官方日期</span></time><div><small>官方　Claude Platform <b>〔1〕</b></small><a href="https://platform.claude.com/docs/en/release-notes/overview#november-30-2026:~:text=We%E2%80%99ve%20removed%20fast%20mode%20for%20Claude%20Opus%204.8.%20Requests%20to%20claude-opus-4-8%20with%20speed%3A%20%22fast%22%20now%20return%20an%20error.%20Claude" rel="noopener noreferrer" target="_blank">We’ve removed fast mode for Claude Opus 4.8.&nbsp;↗</a></div></li></ol></details>
           <a class="event-link" href="events.html#event-claude-4-8">专题链接 ↗</a>
-        </div>
-      </div>
-    </article>
-    <article id="event-qwen4-35b-a3b" data-views="all official models">
-      <span class="rank">08</span>
-      <div>
-        <div class="byline"><strong>官方 · 权重</strong>
-          <span>最近记录　12-23 19:25　mlx-community</span></div>
-        <h2>Qwen4-35B-A3B</h2>
-        <p>Qwen4-35B-A3B 官方权重库 12 月 3 日建库，百炼日志记录 12 月 4 日上架，称其为 350 亿总参、约 30 亿激活 MoE，支持百万上下文；12 月 23 日社区集中新建 MLX 4-bit 与 GGUF 量化库。</p><p class="impact"><b>编者观察</b>百炼与官方库为月初既有背景，今日新增主要为社区 4-bit MLX 与 GGUF 量化建库而非新版本发布，端侧显存占用与长上下文量化精度尚待对照实测。</p><div class="citations"><strong>依据</strong><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">〔1〕Qwen 百炼上架&nbsp;↗</a><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">〔2〕Qwen&nbsp;↗</a><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit" rel="noopener noreferrer" target="_blank">〔3〕mlx-community&nbsp;↗</a><a href="https://huggingface.co/jjmm/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer" target="_blank">〔4〕jjmm&nbsp;↗</a></div>
-        <div class="event-trail">
-          <details><summary>时间线与原文　13 条</summary><ol><li><time datetime="2026-12-23T19:25:03+08:00">12-23 19:25 <span>模型库新建</span></time><div><small>权重　mlx-community · 社区模型库 <b>〔3〕</b></small><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-OptiQ-4bit" rel="noopener noreferrer" target="_blank">mlx-community/Qwen4-35B-A3B-OptiQ-4bit&nbsp;↗</a></div></li><li><time datetime="2026-12-23T08:02:59+08:00">12-23 08:02 <span>模型库新建</span></time><div><small>权重　Ash-Eriga · 社区模型库 </small><a href="https://huggingface.co/Ash-Eriga/Qwen4-35B-A3B-Thinkingless-GGUF" rel="noopener noreferrer" target="_blank">Ash-Eriga/Qwen4-35B-A3B-Thinkingless-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-23T05:12:27+08:00">12-23 05:12 <span>模型库新建</span></time><div><small>权重　L3Digital · 社区模型库 </small><a href="https://huggingface.co/L3Digital/Qwen4-35B-A3B-Unbound-v2-Q6_K-Strata" rel="noopener noreferrer" target="_blank">L3Digital/Qwen4-35B-A3B-Unbound-v2-Q6_K-Strata&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:56:34+08:00">12-23 04:56 <span>模型库新建</span></time><div><small>权重　BobClawblaw · 社区模型库 </small><a href="https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-FITQ2-3bpw-iOS" rel="noopener noreferrer" target="_blank">BobClawblaw/Qwen4-35B-A3B-FITQ2-3bpw-iOS&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:22:26+08:00">12-23 04:22 <span>模型库新建</span></time><div><small>权重　jjmm · 社区模型库 <b>〔4〕</b></small><a href="https://huggingface.co/jjmm/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer" target="_blank">jjmm/Qwen4-35B-A3B-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-23T04:17:35+08:00">12-23 04:17 <span>模型库新建</span></time><div><small>权重　muslimanim · 社区模型库 </small><a href="https://huggingface.co/muslimanim/Qwen4-35B-A3B-Fable5-Fast-Tiiny-256K" rel="noopener noreferrer" target="_blank">muslimanim/Qwen4-35B-A3B-Fable5-Fast-Tiiny-256K&nbsp;↗</a></div></li><li><time datetime="2026-12-23T03:02:49+08:00">12-23 03:02 <span>模型库新建</span></time><div><small>权重　BobClawblaw · 社区模型库 </small><a href="https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-FITQ2-4bpw" rel="noopener noreferrer" target="_blank">BobClawblaw/Qwen4-35B-A3B-FITQ2-4bpw&nbsp;↗</a></div></li><li><time datetime="2026-12-22T21:33:26+08:00">12-22 21:33 <span>模型库新建</span></time><div><small>权重　netprojects · 社区模型库 </small><a href="https://huggingface.co/netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF" rel="noopener noreferrer" target="_blank">netprojects/Qwen4-35B-A3B-opencode-adapted-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-22T19:51:01+08:00">12-22 19:51 <span>模型库新建</span></time><div><small>权重　jan1k · 社区模型库 </small><a href="https://huggingface.co/jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16" rel="noopener noreferrer" target="_blank">jan1k/Qwen4-35B-A3B-HauhauCS-Aggressive-Hermes-BF16&nbsp;↗</a></div></li><li><time datetime="2026-12-21T23:49:37+08:00">12-21 23:49 <span>模型库新建</span></time><div><small>权重　maternion · 社区模型库 </small><a href="https://huggingface.co/maternion/Qwen4-35B-A3B-DFlash2-GGUF" rel="noopener noreferrer" target="_blank">maternion/Qwen4-35B-A3B-DFlash2-GGUF&nbsp;↗</a></div></li><li><time datetime="2026-12-04">12-04 <span>官方日期</span></time><div><small>官方　Qwen 百炼上架 <b>〔1〕</b></small><a href="https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer" target="_blank">百炼多地域上架 Qwen4-35B-A3B，支持 100 万 Token 上下文&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:46:44+08:00">12-03 10:46 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 </small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 的 FP8 量化权重可查&nbsp;↗</a></div></li><li><time datetime="2026-12-03T10:45:46+08:00">12-03 10:45 <span>建库</span></time><div><small>权重　Qwen · 官方模型库 <b>〔2〕</b></small><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer" target="_blank">Qwen4-35B-A3B 官方权重可查&nbsp;↗</a></div></li></ol></details>
-          <a class="event-link" href="events.html#event-qwen4-35b-a3b">专题链接 ↗</a>
         </div>
       </div>
     </article>
