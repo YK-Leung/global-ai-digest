@@ -72,19 +72,73 @@ function destination(url) {
   return 'index.html';
 }
 
+// Separate from the offline cache. These keys are local lookups, never fetch targets.
+const historyName = 'ai-daily-notification-history:' + scope;
+const historyPrefix = scope + '__notification__/';
+let historyWrites = Promise.resolve();
+
+function record(token, change) {
+  if (typeof token !== 'string' || !/^\d{13}-[a-f0-9-]{36}$/.test(token)) return Promise.resolve();
+  // A click may arrive before showNotification settles. Serialize only storage,
+  // so neither the display request nor navigation waits for previous writes.
+  historyWrites = historyWrites.then(async () => {
+    const cache = await caches.open(historyName);
+    const key = historyPrefix + token;
+    let row = change;
+    if (!change.kind) {
+      const prior = await cache.match(key);
+      if (!prior) return; // The reader cleared the history or this entry aged out.
+      row = {...await prior.json(), ...change};
+    }
+    await cache.put(key, new Response(JSON.stringify(row), {headers: {'Content-Type': 'application/json'}}));
+    if (change.kind) {
+      const keys = (await cache.keys()).filter(request => request.url.startsWith(historyPrefix));
+      // Updating a clicked notification can move it to the end of the cache.
+      keys.sort((a, b) => a.url.localeCompare(b.url));
+      await Promise.all(keys.slice(0, -20).map(request => cache.delete(request)));
+    }
+    for (const client of await self.clients.matchAll({type: 'window'})) {
+      if (client.url.startsWith(scope) && client.frameType !== 'nested') {
+        client.postMessage({type: 'ai-daily-history'});
+      }
+    }
+  }).catch(() => { /* Optional local diagnostics must not change push or click outcomes. */ });
+  return historyWrites;
+}
+
+async function display(title, options, receivedAt) {
+  const {url, token} = options.data;
+  const kind = issue.test(url) ? url.split('-')[0] : url.startsWith('events.html#') ? 'event'
+    : url === 'notify.html' ? 'test' : 'other';
+  // Invoke the platform first. A synchronous failure is recorded just like a rejection.
+  const showing = new Promise(resolve => resolve(self.registration.showNotification(title, options)));
+  record(token, {kind, receivedAt});
+  try {
+    await showing;
+  } catch (error) {
+    await record(token, {failedAt: Date.now()});
+    throw error;
+  }
+  await record(token, {shownAt: Date.now()});
+}
+
 self.addEventListener('push', event => {
-  let item;
+  const receivedAt = Date.now();
+  let item, token;
   try {
     item = event.data?.json();
   } catch { /* Even malformed pushes must show a visible notification. */ }
+  try {
+    token = receivedAt + '-' + crypto.randomUUID();
+  } catch { /* Without a local key, skip diagnostics only. */ }
   const url = destination(item?.url);
   const valid = url !== 'index.html' && typeof item.title === 'string' && item.title.trim();
-  event.waitUntil(self.registration.showNotification(valid ? item.title : '全球 AI 热榜', {
+  event.waitUntil(display(valid ? item.title : '全球 AI 热榜', {
     body: valid && typeof item.body === 'string' ? item.body : '轻点查看最新内容',
     icon: scope + 'icon-192.png',
     tag: 'global-ai-digest:' + (valid && typeof item.id === 'string' ? item.id : url),
-    data: {url: valid ? url : 'index.html'},
-  }));
+    data: {url: valid ? url : 'index.html', token},
+  }, receivedAt));
 });
 
 async function openDigest(url) {
@@ -104,4 +158,5 @@ async function openDigest(url) {
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil(openDigest(event.notification.data?.url));
+  event.waitUntil(record(event.notification.data?.token, {clickedAt: Date.now()}));
 });

@@ -54,6 +54,13 @@ input[role=switch]:checked { background:#206552 }
 input[role=switch]:checked::before { transform:translateX(20px) }
 #pin { display:block; font:700 32px/1.6 ui-monospace,monospace; letter-spacing:.2em; color:#b63715 }
 #status { font-weight:650; color:#215e52 }
+.history-heading, #history-list div { display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap }
+#clear-history { background:none; color:#b63715; font-family:inherit; font-size:15px; font-weight:600; min-height:44px; border:0; padding:0 }
+#history-list { max-height:min(340px,40vh); overflow-y:auto; margin:0; padding:0; list-style:none; font-size:14px }
+#history-list li { margin:0; padding:12px 0; border-top:1px solid #deded6 }
+#history-list strong { font-size:16px }
+#history-list time { color:#56574e; font-variant-numeric:tabular-nums }
+#history-list .failed { color:#b63715; font-weight:600 }
 [hidden] { display:none }
 </style>
 <link rel="manifest" href="manifest.webmanifest">

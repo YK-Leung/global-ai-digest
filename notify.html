@@ -54,6 +54,13 @@ input[role=switch]:checked { background:#206552 }
 input[role=switch]:checked::before { transform:translateX(20px) }
 #pin { display:block; font:700 32px/1.6 ui-monospace,monospace; letter-spacing:.2em; color:#b63715 }
 #status { font-weight:650; color:#215e52 }
+.history-heading, #history-list div { display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap }
+#clear-history { background:none; color:#b63715; font-family:inherit; font-size:15px; font-weight:600; min-height:44px; border:0; padding:0 }
+#history-list { max-height:min(340px,40vh); overflow-y:auto; margin:0; padding:0; list-style:none; font-size:14px }
+#history-list li { margin:0; padding:12px 0; border-top:1px solid #deded6 }
+#history-list strong { font-size:16px }
+#history-list time { color:#56574e; font-variant-numeric:tabular-nums }
+#history-list .failed { color:#b63715; font-weight:600 }
 [hidden] { display:none }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -100,6 +107,15 @@ input[role=switch]:checked::before { transform:translateX(20px) }
     <button class="action" id="copy">复制加密配对包</button>
     <button class="action secondary" id="share" hidden>用隔空投送传给自己的 Mac</button>
     <p role="status" class="hint" id="transfer-status"></p>
+  </section>
+  <section id="notification-history" aria-labelledby="history-title" hidden>
+    <div class="history-heading">
+      <h2 id="history-title">本机通知记录</h2>
+      <button type="button" id="clear-history" hidden>清除记录</button>
+    </div>
+    <p class="hint">仅在本机保留更新后收到的最近 20 条，按手机时间显示，断网可查。展示请求完成后，专注模式等设置仍可能隐藏横幅。</p>
+    <p class="hint" id="history-status" role="status"></p>
+    <ol id="history-list" aria-labelledby="history-title" tabindex="0" hidden></ol>
   </section>
   <details><summary>谁可以接收提醒？</summary>
     <p>网页对所有读者开放。通知仅供站主的一台 iPhone 使用，开启权限后还需在站主的 Mac 上确认。新配对会替换原设备。</p>

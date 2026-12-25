@@ -6,6 +6,7 @@
   const site = new URL('./', location.href).href;
   const status = message => { if (panel) get('status').textContent = message; };
   if (!installed) status('先安装到主屏幕，再开启通知。');
+  else if (panel) get('install').hidden = true;
   if (!isSecureContext || !('serviceWorker' in navigator)) {
     if (installed) status('当前环境不支持通知，请使用 HTTPS 并更新 iOS。');
     return;
@@ -15,6 +16,78 @@
   const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const text = value => new TextEncoder().encode(value);
   const isOffline = () => !navigator.onLine || document.documentElement.dataset.offline === 'true';
+
+  // The registration scope is always site. Read local records even if registration fails offline.
+  function watchHistory() {
+    const section = get('notification-history');
+    if (!section || !installed) return;
+    const list = get('history-list');
+    const notice = get('history-status');
+    const erase = get('clear-history');
+    const labels = {daily: '每日精选', alert: '重要快讯', weekly: '深度周报', monthly: '深度月报',
+      event: '事件解读', test: '测试通知', other: '其他通知'};
+    const validTime = value => Number.isSafeInteger(value) && value > 0 && value <= 8.64e15;
+    const stamp = new Intl.DateTimeFormat('zh-CN', {dateStyle: 'short', timeStyle: 'medium', hour12: false});
+    let revision = 0;
+    section.hidden = false;
+
+    function row(entry) {
+      const item = document.createElement('li');
+      const title = document.createElement('strong');
+      title.textContent = Object.hasOwn(labels, entry.kind) ? labels[entry.kind] : labels.other;
+      item.append(title);
+      for (const [field, label] of [['receivedAt', '收到推送'], ['shownAt', '系统展示请求完成'],
+        ['failedAt', '展示失败'], ['clickedAt', '已点击通知']]) {
+        if (!validTime(entry[field])) continue;
+        const line = document.createElement('div');
+        const time = document.createElement('time');
+        if (field === 'failedAt') line.className = 'failed';
+        time.dateTime = new Date(entry[field]).toISOString();
+        time.textContent = stamp.format(entry[field]);
+        line.append(label, time);
+        item.append(line);
+      }
+      return item;
+    }
+
+    async function refresh(remove = false) {
+      const current = ++revision;
+      try {
+        const cache = await caches.open('ai-daily-notification-history:' + site);
+        const keys = (await cache.keys()).filter(key => key.url.startsWith(site + '__notification__/'));
+        if (remove === true) {
+          await Promise.all(keys.map(key => cache.delete(key)));
+          return refresh();
+        }
+        const records = await Promise.all(keys.map(async key => {
+          const response = await cache.match(key);
+          return response?.json().catch(() => null);
+        }));
+        if (revision !== current) return;
+        const latest = records.filter(record => validTime(record?.receivedAt))
+          .sort((a, b) => b.receivedAt - a.receivedAt).slice(0, 20);
+        list.replaceChildren(...latest.map(row));
+        list.hidden = !latest.length;
+        erase.hidden = !keys.length;
+        notice.textContent = latest.length ? '' : '暂无本机通知记录。';
+      } catch {
+        if (revision !== current) return;
+        notice.textContent = remove ? '清除失败，请重试。' : '暂时无法读取本机记录。';
+      }
+    }
+    erase.onclick = async () => {
+      if (!window.confirm('清除本机通知记录？配对和订阅将保留。')) return;
+      erase.disabled = true;
+      await refresh(true);
+      erase.disabled = false;
+    };
+    navigator.serviceWorker.addEventListener('message', event => {
+      if (event.data?.type === 'ai-daily-history') refresh();
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    window.addEventListener('pageshow', () => refresh());
+    refresh();
+  }
 
   function clear() {
     clearTimeout(timer);
@@ -69,7 +142,6 @@
 
   async function configure(registration) {
     if (!panel || !installed) return;
-    get('install').hidden = true;
     if (!('Notification' in window) || !registration.pushManager || !crypto.subtle) {
       status('此环境不支持推送，请在 iOS 16.4 或更高版本从主屏幕打开。');
       return;
@@ -144,4 +216,5 @@
       return configure(registration);
     })
     .catch(() => { if (installed) status('通知服务暂不可用，请联网后重新载入。'); });
+  if (panel) watchHistory();
 })();
