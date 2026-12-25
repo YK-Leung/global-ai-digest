@@ -325,7 +325,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>20</small></a><a href="#quant" data-group="quant">量化金融 <small>1</small></a><a href="#local" data-group="local">本地部署 <small>6</small></a>
         <button type="button" id="more" aria-controls="directions" aria-expanded="false">更多方向 ＋</button>
       </div>
-      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>14</small></a><a href="#training" data-group="training">训练与推理 <small>11</small></a><a href="#coding" data-group="coding">开发工具 <small>10</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>1</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
+      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>15</small></a><a href="#training" data-group="training">训练与推理 <small>11</small></a><a href="#coding" data-group="coding">开发工具 <small>10</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>1</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
       <p class="guide" data-section="picks" hidden><b id="why"></b>　按方向轮流推荐，优先展示多方向匹配、有代码或连续上榜的条目。</p>
       <p class="guide" data-section="trends" hidden>按北京时间比较本站每天最后一次有效采样。GitHub 比较“今日增星”读数，HF 比较模型名次。各榜分别排序，读数差不代表两次采样间的净增。点开每条的趋势可查看近 7 天数据。</p>
       <p class="guide" data-section="streak" hidden>只看连续至少两天出现在本站同一榜单的项目和模型。近 30 天内，断榜或缺测均中断计数。</p>
@@ -341,13 +341,13 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   <p class="guide" data-section="terms" hidden>收录涉及价格或上下文的条目，也包括价格不变的说明。具体适用范围以厂商原文为准。</p>
   <p class="guide" data-section="weights" hidden>权重库按创建时间记录，可能早于正式公告。下载和使用前请核对模型许可。</p>
   <section id="stories" aria-label="热榜内容">
-    <article data-group="论文" data-views="all papers code" data-gain="0"
+    <article data-group="论文" data-views="all vision papers code" data-gain="0"
       data-hot="0" data-rate="0.0">
       <span class="rank">01</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-23T08:00:00+08:00">2026-12-23 原发</time><b>19 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39578" target="_blank" rel="noopener noreferrer">WorldVerse: Any Views To Compose, One World To Traverse<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39578">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39578">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/YuxueYang1204/WorldVerse">HF 关联仓库 · YuxueYang1204/WorldVerse ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39578" target="_blank" rel="noopener noreferrer">WorldVerse：多视角组合与连续漫游的视频扩散世界模型<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#vision" data-topic="vision">视觉与多模态</a></div><p>以帧级联合注意力、RankRoPE编码及3DGS引导统一生成，并适配4步自回归变体以兼顾轨迹平滑。</p><p class="impact"><b>编者点评</b>可对照纯视频轨迹模型检验长程重访一致性，HF社区已关联代码，实际复现与耗时待验证。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39578">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39578">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/YuxueYang1204/WorldVerse">HF 关联仓库 · YuxueYang1204/WorldVerse ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">WorldVerse: Any Views To Compose, One World To Traverse</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="1" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
@@ -391,8 +391,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">06</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-19T08:00:00+08:00">2026-12-19 原发</time><b>15 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.32186" target="_blank" rel="noopener noreferrer">ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#training" data-topic="training">训练与推理</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.32186">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.32186">HF 讨论 ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.32186" target="_blank" rel="noopener noreferrer">ReSink：免训练修复混合架构模型KV驱逐后的复读崩溃<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#training" data-topic="training">训练与推理</a></div><p>发现保留线性循环状态会抹除注意力汇聚，仅以零状态评估边界词元即可修复，作者报告延迟增幅低于0.7%。</p><p class="impact"><b>编者点评</b>适合线性注意力与传统注意力混合模型长上下文部署，建议在自身驱逐策略下实测复读率。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.32186">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.32186">HF 讨论 ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="-1" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
@@ -436,8 +436,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">11</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-24T08:00:00+08:00">2026-12-24 原发</time><b>6 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31967" target="_blank" rel="noopener noreferrer">Organizational AGI: From Autonomous Agents to Self-Evolving Organizations<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.31967">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.31967">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/NoetixAI/awesome-org-agi">HF 关联仓库 · NoetixAI/awesome-org-agi ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.31967" target="_blank" rel="noopener noreferrer">Organizational AGI：面向自演化智能体组织的架构框架<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a></div><p>针对静态多智能体长程协作失稳问题，提出五级组织水平、双轴成熟度模型及四模块参考架构。</p><p class="impact"><b>编者点评</b>属概念与框架提案，摘要未见量化基准对比，可对照HF关联仓库考察跨会话记忆与权限控制。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.31967">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.31967">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/NoetixAI/awesome-org-agi">HF 关联仓库 · NoetixAI/awesome-org-agi ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Organizational AGI: From Autonomous Agents to Self-Evolving Organizations</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="0" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
@@ -481,8 +481,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">16</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-23T08:00:00+08:00">2026-12-23 原发</time><b>6 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39800" target="_blank" rel="noopener noreferrer">From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#vision" data-topic="vision">视觉与多模态</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39800">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39800">HF 讨论 ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39800" target="_blank" rel="noopener noreferrer">自底向上自回归生成可仿真关节3D资产，统一几何与动力学<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#vision" data-topic="vision">视觉与多模态</a></div><p>分层建模细粒度几何部件与刚性连杆并联合训练，统一生成形状、关节及物理动力学属性。</p><p class="impact"><b>编者点评</b>作者报告几何与关节精度提升，但摘要未披露数据规模与物理引擎闭环实测，仍需核对全文。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39800">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39800">HF 讨论 ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="1" data-group="模型" data-views="all agents training coding trends streak models hot" data-gain="0"
@@ -526,8 +526,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">21</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-23T08:00:00+08:00">2026-12-23 原发</time><b>4 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.38897" target="_blank" rel="noopener noreferrer">LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#robotics" data-topic="robotics">机器人</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.38897">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.38897">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">HF 关联仓库 · EvolvingLMMs-Lab/LLaVA-OneVision-2.5 ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.38897" target="_blank" rel="noopener noreferrer">LLaVA-OneVision-2.5：基于视频码流的全帧率流式模型<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#robotics" data-topic="robotics">机器人</a></div><p>含4B/9B模型，借码流选块与双工推理支持30帧，作者报告9B版在22/23项基准胜过Qwen3.5-9B。</p><p class="impact"><b>编者点评</b>对比条件已明确为均匀抽帧，可重点核查30帧流式显存开销及HF关联仓库的实时推理延迟。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.38897">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.38897">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">HF 关联仓库 · EvolvingLMMs-Lab/LLaVA-OneVision-2.5 ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="-1" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
@@ -562,8 +562,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">25</span>
       <div>
         <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-24T14:11:45+08:00">12-24 14:11 推送代码</time><time datetime="2026-12-17T00:24:27+08:00">2026-12-17 创建</time><b>★ 63 · Apache-2.0</b></div>
-        <h2 dir="auto"><a href="https://github.com/mikamikasuki/StreamingRUA" target="_blank" rel="noopener noreferrer">mikamikasuki/StreamingRUA<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#robotics" data-topic="robotics">机器人</a></div><p dir="auto">StreamingRUA: real-time robot control while an LLM is still thinking, listening or speaking. Theory and controller for streaming robot-use agents, tested on 7 simulated robot arms.</p><div class="motion"><span>累计 63 星</span><span>60 分钟净增 +3</span><span>折合 +3.00 星/小时</span><span>12-25 11:30 采样</span></div>
+        <h2 dir="auto"><a href="https://github.com/mikamikasuki/StreamingRUA" target="_blank" rel="noopener noreferrer">StreamingRUA：大模型思考时仍可实时控臂的流式控制器<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#robotics" data-topic="robotics">机器人</a></div><p>开源流式机器人智能体控制器代码，支持机械臂在大模型思考或对话期间持续响应，并在7种仿真臂验证。</p><p class="impact"><b>编者点评</b>目前仅在仿真机械臂测试，真机控制延迟与安全急停机制仍需对照关联论文与源码评估。</p><div class="motion"><span>累计 63 星</span><span>60 分钟净增 +3</span><span>折合 +3.00 星/小时</span><span>12-25 11:30 采样</span></div><details class="original"><summary>原文标题</summary><p dir="auto">mikamikasuki/StreamingRUA</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all training papers code" data-gain="0"
@@ -571,8 +571,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">26</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-23T08:00:00+08:00">2026-12-23 原发</time><b>4 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39741" target="_blank" rel="noopener noreferrer">DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#training" data-topic="training">训练与推理</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39741">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39741">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/bjzhb666/DESA">HF 关联仓库 · bjzhb666/DESA ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39741" target="_blank" rel="noopener noreferrer">DESA：面向可验证奖励强化学习专家的谱能量重分配合并<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#training" data-topic="training">训练与推理</a></div><p>指出RLVR专家更新稀疏且能量异构易使合并失衡，提出保持共享谱并设置保底配额的DESA。</p><p class="impact"><b>编者点评</b>适合多推理模型免重训合并场景，建议与SFT谱合并方法在相同低精度下对照各轴能力保留率。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39741">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39741">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/bjzhb666/DESA">HF 关联仓库 · bjzhb666/DESA ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts</p></details>
       </div>
     </article>
     <article data-run="2" data-board="models" data-change="1" data-group="模型" data-views="all trends streak models hot" data-gain="0"
@@ -598,8 +598,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">29</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.CL</span><time datetime="2026-12-24T13:00:00+08:00">12-24 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39625" target="_blank" rel="noopener noreferrer">Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#training" data-topic="training">训练与推理</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39625">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39625">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/inclusionAI/Agent-Venus">HF 关联仓库 · inclusionAI/Agent-Venus ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39625" target="_blank" rel="noopener noreferrer">Agent-Venus：兼顾效率与权限安全边界的MoE智能体族<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#training" data-topic="training">训练与推理</a></div><p>含125BA6B与35BA3B两款MoE智能体，以三引擎自改进与反事实权限控制降低安全税，支持256K上下文。</p><p class="impact"><b>编者点评</b>关注紧凑MoE在权限边界与正常任务完成率间的权衡，可核查HF关联仓库的评估集与误拒率。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39625">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39625">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/inclusionAI/Agent-Venus">HF 关联仓库 · inclusionAI/Agent-Venus ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</p></details>
       </div>
     </article>
     <article data-group="开源" data-views="all vision training open speed" data-gain="0"
@@ -616,8 +616,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">31</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-23T08:00:00+08:00">2026-12-23 原发</time><b>2 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39846" target="_blank" rel="noopener noreferrer">Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#eval" data-topic="eval">评测</a><a href="#robotics" data-topic="robotics">机器人</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39846">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39846">HF 讨论 ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.39846" target="_blank" rel="noopener noreferrer">Spatial Coding First Exam：度量空间三维程序重建基准<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#eval" data-topic="eval">评测</a><a href="#robotics" data-topic="robotics">机器人</a></div><p>评测VLM单目重建可执行3D程序的能力，作者报告GPT-6.3 Astra在6个数据集深度误差优于专用模型。</p><p class="impact"><b>编者点评</b>含仿真到真机迁移验证，建议核对基准中5个专用深度模型的具体版本及未标定外参设定。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39846">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.39846">HF 讨论 ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="1" data-group="模型" data-views="all local vision training trends streak models hot" data-gain="0"
@@ -643,8 +643,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">34</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-25">2026-12-25 上榜</time><time datetime="2026-12-21T08:00:00+08:00">2026-12-21 原发</time><b>2 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.35524" target="_blank" rel="noopener noreferrer">Omni-Agent: Harnessing Agents for Any Modality<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#coding" data-topic="coding">开发工具</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.35524">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.35524">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Omni-Verses/Omni-Agent">HF 关联仓库 · Omni-Verses/Omni-Agent ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.35524" target="_blank" rel="noopener noreferrer">Omni-Agent：免训练适配多类非主流模态的开源智能体框架<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#coding" data-topic="coding">开发工具</a></div><p>将多模态归纳为11类数据形式，用字节解码校验与多轨迹重测，作者报告跨10个基座平均准确率升8.8分。</p><p class="impact"><b>编者点评</b>基线为纯工具调用智能体，建议结合HF关联代码验证其在医疗或地震等冷门二进制文件的耗时与容错。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.35524">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.35524">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Omni-Verses/Omni-Agent">HF 关联仓库 · Omni-Verses/Omni-Agent ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Omni-Agent: Harnessing Agents for Any Modality</p></details>
       </div>
     </article>
     <article data-run="4" data-board="models" data-change="1" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
