@@ -325,7 +325,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>16</small></a><a href="#quant" data-group="quant">量化金融 <small>1</small></a><a href="#local" data-group="local">本地部署 <small>6</small></a>
         <button type="button" id="more" aria-controls="directions" aria-expanded="false">更多方向 ＋</button>
       </div>
-      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>14</small></a><a href="#training" data-group="training">训练与推理 <small>6</small></a><a href="#coding" data-group="coding">开发工具 <small>13</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>4</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
+      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>14</small></a><a href="#training" data-group="training">训练与推理 <small>7</small></a><a href="#coding" data-group="coding">开发工具 <small>13</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>4</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
       <p class="guide" data-section="picks" hidden><b id="why"></b>　按方向轮流推荐，优先展示多方向匹配、有代码或连续上榜的条目。</p>
       <p class="guide" data-section="trends" hidden>按北京时间比较本站每天最后一次有效采样。GitHub 比较“今日增星”读数，HF 比较模型名次。各榜分别排序，读数差不代表两次采样间的净增。点开每条的趋势可查看近 7 天数据。</p>
       <p class="guide" data-section="streak" hidden>只看连续至少两天出现在本站同一榜单的项目和模型。近 30 天内，断榜或缺测均中断计数。</p>
@@ -427,8 +427,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">10</span>
       <div>
         <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-25T20:15:21+08:00">12-25 20:15 推送代码</time><b>★ 28 · MIT</b></div>
-        <h2 dir="auto"><a href="https://github.com/Heman10x-NGU/blood.cpp" target="_blank" rel="noopener noreferrer">Heman10x-NGU/blood.cpp<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#training" data-topic="training">训练与推理</a></div><p dir="auto">Native LLM inference engine in Blood + Apple Metal for up to 16 concurrent local agents sharing one prompt (491 KB, zero C++, zero network access)</p><div class="motion"><span>累计 28 星</span><span>60 分钟净增 +6</span><span>折合 +6.00 星/小时</span><span>12-26 02:30 采样</span></div>
+        <h2 dir="auto"><a href="https://github.com/Heman10x-NGU/blood.cpp" target="_blank" rel="noopener noreferrer">blood.cpp：Blood 与 Apple Metal 本地多智能体推理引擎<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#training" data-topic="training">训练与推理</a></div><p>简介称用 Blood 与 Apple Metal 实现零 C++ 零联网推理，491 KB 支持 16 智能体共享提示词并发。</p><p class="impact"><b>编者点评</b>可在 Apple Silicon 上与 llama.cpp 实测多路并发吞吐、内存占用及 Blood 编译链成熟度。</p><div class="motion"><span>累计 28 星</span><span>60 分钟净增 +6</span><span>折合 +6.00 星/小时</span><span>12-26 02:30 采样</span></div><details class="original"><summary>原文标题</summary><p dir="auto">Heman10x-NGU/blood.cpp</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all training papers" data-gain="0"
@@ -602,13 +602,13 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         <div class="labels"><a href="#eval" data-topic="eval">评测</a><a href="#robotics" data-topic="robotics">机器人</a></div><p>作者报告 7 款模型在 33 项任务共 4305 次真机测试中，最高成功率 45.2%，十轮全过仅 5 项。</p><p class="impact"><b>编者点评</b>该未评审研究称工具作用于物体仍易停滞，标定比深度感知影响更大；代码属 HF 社区关联，尚待独立复现。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.40532">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.40532">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/worldEngineDev/WEDex-Harness">HF 关联仓库 · worldEngineDev/WEDex-Harness ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?</p></details>
       </div>
     </article>
-    <article data-group="开源" data-views="all local coding open speed" data-gain="0"
+    <article data-group="开源" data-views="all local training coding open speed" data-gain="0"
       data-hot="0" data-rate="1.0">
       <span class="rank">30</span>
       <div>
         <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-26T00:16:40+08:00">12-26 00:16 推送代码</time><time datetime="2026-12-16T08:10:05+08:00">2026-12-16 创建</time><b>★ 33 · AGPL-3.0</b></div>
-        <h2 dir="auto"><a href="https://github.com/layer8labs8/beebit" target="_blank" rel="noopener noreferrer">layer8labs8/beebit<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#coding" data-topic="coding">开发工具</a></div><p dir="auto">~2.7MB single-file pure-Rust GGUF LLM engine (0 external crates) — Desktop App, TUI, OpenAI/Ollama API, MCP server, C DLL &amp; BitNet 1.58-bit</p><div class="motion"><span>累计 33 星</span><span>60 分钟净增 +1</span><span>折合 +1.00 星/小时</span><span>12-26 02:30 采样</span></div>
+        <h2 dir="auto"><a href="https://github.com/layer8labs8/beebit" target="_blank" rel="noopener noreferrer">beebit：零外部依赖的纯 Rust 单文件 GGUF 推理引擎<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#training" data-topic="training">训练与推理</a><a href="#coding" data-topic="coding">开发工具</a></div><p>简介称约 2.7 MB 零外部依赖，提供桌面端、API/MCP 服务、C DLL 与 BitNet 1.58-bit。</p><p class="impact"><b>编者点评</b>可对照 llama.cpp 验证 1.58-bit 推理精度与速度，集成前需评估 AGPL-3.0 开源协议约束。</p><div class="motion"><span>累计 33 星</span><span>60 分钟净增 +1</span><span>折合 +1.00 星/小时</span><span>12-26 02:30 采样</span></div><details class="original"><summary>原文标题</summary><p dir="auto">layer8labs8/beebit</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents training coding papers" data-gain="0"
