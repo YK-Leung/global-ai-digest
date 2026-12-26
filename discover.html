@@ -322,10 +322,10 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         <span>偏好只保存在当前浏览器</span>
       </form>
       <div id="notice" role="status" hidden></div>
-      <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>17</small></a><a href="#quant" data-group="quant">量化金融 <small>1</small></a><a href="#local" data-group="local">本地部署 <small>6</small></a>
+      <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>17</small></a><a href="#quant" data-group="quant">量化金融 <small>1</small></a><a href="#local" data-group="local">本地部署 <small>7</small></a>
         <button type="button" id="more" aria-controls="directions" aria-expanded="false">更多方向 ＋</button>
       </div>
-      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>15</small></a><a href="#training" data-group="training">训练与推理 <small>7</small></a><a href="#coding" data-group="coding">开发工具 <small>12</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>4</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
+      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>15</small></a><a href="#training" data-group="training">训练与推理 <small>8</small></a><a href="#coding" data-group="coding">开发工具 <small>12</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>0</small></a><a href="#eval" data-group="eval">评测 <small>4</small></a><a href="#robotics" data-group="robotics">机器人 <small>5</small></a></div>
       <p class="guide" data-section="picks" hidden><b id="why"></b>　按方向轮流推荐，优先展示多方向匹配、有代码或连续上榜的条目。</p>
       <p class="guide" data-section="trends" hidden>按北京时间比较本站每天最后一次有效采样。GitHub 比较“今日增星”读数，HF 比较模型名次。各榜分别排序，读数差不代表两次采样间的净增。点开每条的趋势可查看近 7 天数据。</p>
       <p class="guide" data-section="streak" hidden>只看连续至少两天出现在本站同一榜单的项目和模型。近 30 天内，断榜或缺测均中断计数。</p>
@@ -512,13 +512,13 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
         <p>作者在 RTX 4090 测试 25 个算子，报告 Kimi K3 与 GPT-5.6 Sol 用 CuTe 显式控制获益最大。</p><p class="impact"><b>编者点评</b>实验仅覆盖 Level 1 基础算子与单卡 4090，跨架构迁移及融合算子场景的编译期权衡仍待检验。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.39995">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/taratt/kernelscape">摘要列出的代码 · taratt/kernelscape ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">The Price of Control: An Empirical Study of Programming Representations and Profiling for LLM-Driven GPU Kernel Optimization</p></details>
       </div>
     </article>
-    <article data-group="开源" data-views="all open speed" data-gain="0"
+    <article data-group="开源" data-views="all local training open speed" data-gain="0"
       data-hot="0" data-rate="2.0">
       <span class="rank">20</span>
       <div>
         <div class="byline"><strong>开源</strong><span>GitHub</span><time datetime="2026-12-26T08:01:52+08:00">12-26 08:01 推送代码</time><time datetime="2026-12-23T07:17:36+08:00">2026-12-23 创建</time><b>★ 799 · MIT</b></div>
-        <h2 dir="auto"><a href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener noreferrer">erfanzar/inferrax<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <p dir="auto">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM</p><div class="motion"><span>累计 799 星</span><span>60 分钟净增 +2</span><span>折合 +2.00 星/小时</span><span>12-26 09:30 采样</span></div>
+        <h2 dir="auto"><a href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener noreferrer">开源项目 inferrax：面向苹果芯片的 Rust 本地推理引擎<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#training" data-topic="training">训练与推理</a></div><p>Rust 与 Metal 4.1 编写的苹果芯片独立推理服务引擎，项目称约 23 GiB 内存可跑 95B MoE 模型。</p><p class="impact"><b>编者点评</b>可核对其支持的量化精度、权重加载格式及实测吞吐，并与 MLX 等本地框架对比。</p><div class="motion"><span>累计 799 星</span><span>60 分钟净增 +2</span><span>折合 +2.00 星/小时</span><span>12-26 09:30 采样</span></div><details class="original"><summary>原文标题</summary><p dir="auto">erfanzar/inferrax</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents vision papers code" data-gain="0"
