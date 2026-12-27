@@ -59,6 +59,14 @@ aside time { color:var(--muted); font-size:13px }
 .filters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 6px; border-top:2px solid; border-bottom:1px solid var(--rule) }
 .filters a { color:var(--muted); font-size:15px; font-weight:600; padding:14px 0 11px; text-align:center; border-bottom:3px solid transparent }
 .filters a[aria-current=page],.filters a:hover { color:var(--accent); border-color:currentColor }
+.sectors { display:flex; flex-wrap:wrap; align-items:center; gap:0 22px; padding:3px 0; border-bottom:1px solid var(--rule); font-size:14px }
+.sectors b { color:var(--muted); font-size:12px; font-weight:500; letter-spacing:.08em }
+.sectors a { font-weight:600; padding:10px 0; white-space:nowrap }
+.sectors a:hover,.sectors a[aria-current=page] { color:var(--accent); box-shadow:inset 0 -2px currentColor }
+@media(max-width:680px) {
+  .sectors { display:grid; grid-template-columns:1fr 1.12fr 1.25fr; font-size:13px; gap:0 3px; text-align:center }
+  .sectors a { padding:12px 0 }
+}
 .guide { margin:16px 0 0; color:var(--muted); font-size:14px; text-wrap:pretty }
 .guide a,.credits a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
 #people-panel { padding:6px 0 16px; border-bottom:1px solid var(--rule); font-size:14px; color:var(--muted) }
@@ -310,14 +318,15 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   <div class="filters" role="navigation" aria-label="按分类筛选"><a href="#all" data-group="all" aria-current="page">全部 <small>6</small></a><a href="#people" data-group="people" aria-current="false">人物动态 <small>1</small></a><a href="#models" data-group="models" aria-current="false">模型动态 <small>2</small></a><a href="#rising" data-group="rising" aria-current="false">开源飙升 <small>3</small></a><a href="#papers" data-group="papers" aria-current="false">必读论文 <small>0</small></a><a href="#videos" data-group="videos" aria-current="false">视频精华 <small>0</small></a><a href="#news" data-group="news" aria-current="false">新闻 <small>0</small></a><a href="#open" data-group="open" aria-current="false">开源 <small>3</small></a><a href="#blogs" data-group="blogs" aria-current="false">博客 <small>0</small></a><a href="#community" data-group="community" aria-current="false">社区 <small>0</small></a></div>
   
   
+  
     <section id="people-panel" aria-label="人物频道" hidden>
       <div class="channels" role="navigation" aria-label="按人物来源筛选"><a href="#people" data-group="people" aria-current="false">全部人物 <small>1</small></a><a href="#x" data-group="x" aria-current="false">X <small>0</small></a><a href="#bluesky" data-group="bluesky" aria-current="false">Bluesky <small>1</small></a><a href="#authors" data-group="authors" aria-current="false">个人创作 <small>0</small></a><a href="#press" data-group="press" aria-current="false">媒体提及 <small>0</small></a></div>
       <label class="finder">查找人物动态
         <input id="people-query" type="search" placeholder="搜索姓名、@账号或标题" autocomplete="off" aria-controls="stories">
       </label>
       <p>按原文发布时间倒序排列。媒体提及仅代表报道内容。</p>
-      <p>X 动态经第三方转引，每小时检查一次，不保证实时。</p>
-      <div class="credits"><a href="https://github.com/ginobefun/BestBlogs/blob/main/BestBlogs_RSS_Twitters.opml" target="_blank" rel="noopener noreferrer">XGo</a> · <a href="https://ai-news.wangruofeng007.com/x-news/" target="_blank" rel="noopener noreferrer">AI 新闻</a> · <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> · <a href="https://github.com/flyryan/ai-news-aggregator" target="_blank" rel="noopener noreferrer">AI News Aggregator</a></div>
+      <p>X 动态从公开订阅和报道链接发现。每小时检查，部分账号仅有转引，可能延迟或漏帖。</p>
+      <div class="credits"><a href="https://github.com/ginobefun/BestBlogs/blob/main/BestBlogs_RSS_Twitters.opml" target="_blank" rel="noopener noreferrer">XGo</a> · <a href="https://ai-news.wangruofeng007.com/x-news/" target="_blank" rel="noopener noreferrer">AI 新闻</a> · <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener noreferrer">Follow Builders</a> · <a href="https://github.com/flyryan/ai-news-aggregator" target="_blank" rel="noopener noreferrer">AI News Aggregator</a> · <a href="https://elonmuskbrief.com/" target="_blank" rel="noopener noreferrer">Elon Musk Brief</a> · <a href="https://www.basenor.com/blogs/news" target="_blank" rel="noopener noreferrer">BASENOR</a></div>
     </section>
   <p class="guide" data-section="models" hidden>“模型库新建”指 Hugging Face 仓库的创建时间，模型可能更早发布。</p>
   <p class="guide" data-section="rising" hidden>按 GitHub Trending 榜单采样时的当日新增星标数排序。使用代码前请查看项目许可证。</p>
@@ -388,7 +397,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
 <footer><span>AI DAILY　/　2026.12.27</span><a href="#top">回到顶部 ↑</a></footer>
 <script>
 
-const tabs = [...document.querySelectorAll('.filters a')];
+const tabs = [...document.querySelectorAll('.filters a, .sectors a')];
 const channels = [...document.querySelectorAll('.channels a')];
 const panel = document.getElementById('people-panel');
 const peopleQuery = document.getElementById('people-query');
@@ -420,6 +429,10 @@ function filterStories() {
   });
   if (channel) visible.sort((a, b) =>
     Date.parse(b.querySelector('time').dateTime) - Date.parse(a.querySelector('time').dateTime));
+  if (selected.closest('.sectors')) {
+    const article = story => ['新闻','博客','论文'].includes(story.dataset.group);
+    visible.sort((a, b) => Number(article(b)) - Number(article(a)));
+  }
   if (key === 'streak') visible.sort((a, b) => Number(b.dataset.run) - Number(a.dataset.run));
   if (key === 'trends') visible.sort((a, b) =>
     a.dataset.board.localeCompare(b.dataset.board)
