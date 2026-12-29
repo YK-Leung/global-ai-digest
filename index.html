@@ -380,8 +380,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">05</span>
       <div>
         <div class="byline"><strong>博客</strong><span>PyTorch</span><time datetime="2026-12-30T01:55:00+08:00">12-30 01:55 发布</time></div>
-        <h2 dir="auto"><a href="https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/" target="_blank" rel="noopener noreferrer">From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#compute" data-topic="compute">算力软硬件</a></div>
+        <h2 dir="auto"><a href="https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/" target="_blank" rel="noopener noreferrer">PyTorch 重做 AMD GPU 索引反向传播路径<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#compute" data-topic="compute">算力软硬件</a></div><p>PyTorch 博客称，Meta 与 AMD 贡献者针对重复索引造成的原子加法竞争，重设计了 index_select 在 MI300X、MI350X 上的反向传播路径。</p><p class="impact"><b>编者点评</b>标题所称百倍加速对应特定重复索引负载，评估时应同时核对基线、输入分布和 GPU 型号。</p><details class="original"><summary>原文标题</summary><p dir="auto">From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs</p></details>
       </div>
     </article>
     <article data-group="模型" data-views="all models" data-gain="0"
@@ -641,8 +641,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">34</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-29">2026-12-29 上榜</time><time datetime="2026-12-28T08:00:00+08:00">2026-12-28 原发</time><b>30 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.45387" target="_blank" rel="noopener noreferrer">Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.45387">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.45387">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally">HF 关联仓库 · y-y-sheng/Look-Ahead-Together-Act-Locally ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.45387" target="_blank" rel="noopener noreferrer">多机器人协作将共享预测与单机控制分开<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a></div><p>论文提出共享预测模块 Brain 与各机器人 Action Experts，先预测团队协作未来，再由独立控制策略执行，并在 RoboFactory 与 RoboTwin 2.0 报告成功率。</p><p class="impact"><b>编者点评</b>作者报告优于集中式和分布式基线，后续可重点比较不同机器人数量及任务迁移时的协作收益。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.45387">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.45387">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally">HF 关联仓库 · y-y-sheng/Look-Ahead-Together-Act-Locally ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation</p></details>
       </div>
     </article>
     <article data-group="开源" data-views="all open speed rising" data-gain="2514"
@@ -659,8 +659,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">36</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-29">2026-12-29 上榜</time><time datetime="2026-12-26T08:00:00+08:00">2026-12-26 原发</time><b>17 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.42665" target="_blank" rel="noopener noreferrer">FileMem: Remembering Personal Files at the Right Level of Detail<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.42665">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.42665">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/synvo-ai/FileMem">HF 关联仓库 · synvo-ai/FileMem ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.42665" target="_blank" rel="noopener noreferrer">FileMem 按问题需要保存不同细节层级<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>论文提出多保真文件记忆，对每项回答主张检查观察内容是否适用且有证据，不足时在成本预算内回看相关源片段。</p><p class="impact"><b>编者点评</b>该机制把检索复用与细节核验结合，评估时可关注回看成本及多模态资料上的事实准确率。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.42665">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.42665">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/synvo-ai/FileMem">HF 关联仓库 · synvo-ai/FileMem ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">FileMem: Remembering Personal Files at the Right Level of Detail</p></details>
       </div>
     </article>
     <article data-group="人物" data-views="all apps people x" data-gain="0"
@@ -731,8 +731,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">44</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-29">2026-12-29 上榜</time><time datetime="2026-12-28T08:00:00+08:00">2026-12-28 原发</time><b>13 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44391" target="_blank" rel="noopener noreferrer">Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#bio" data-topic="bio">生物 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44391">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.44391">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/SpeedAI-Lab/Codar-DNA-Bench">HF 关联仓库 · SpeedAI-Lab/Codar-DNA-Bench ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44391" target="_blank" rel="noopener noreferrer">DNA 基准显示同源与重复序列仍难区分<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#bio" data-topic="bio">生物 AI</a></div><p>Codar-DNA-Bench 用 555 个受控项目评估 DNA 语言模型；论文报告模型总体得分低于任务专用算法，精确定位基因拷贝边界仍具挑战。</p><p class="impact"><b>编者点评</b>这是特定基准上的研究结果，应用前还需验证不同序列任务、解码设置及数据分布。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44391">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.44391">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/SpeedAI-Lab/Codar-DNA-Bench">HF 关联仓库 · SpeedAI-Lab/Codar-DNA-Bench ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all compute papers code" data-gain="0"
@@ -740,8 +740,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">45</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-29">2026-12-29 上榜</time><time datetime="2026-12-28T08:00:00+08:00">2026-12-28 原发</time><b>13 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44332" target="_blank" rel="noopener noreferrer">C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#compute" data-topic="compute">算力软硬件</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44332">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.44332">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/TinyTigerPan/C2A-Kernel-Bench">HF 关联仓库 · TinyTigerPan/C2A-Kernel-Bench ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44332" target="_blank" rel="noopener noreferrer">C2A-Kernel-Bench 测试智能体迁移 CUDA 到昇腾<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#compute" data-topic="compute">算力软硬件</a></div><p>论文提出 115 项任务的基准，考察智能体将 CUDA 或 Triton 内核迁移到昇腾 910B3 时的正确性、耗时和性能。</p><p class="impact"><b>编者点评</b>该任务需要针对硬件反馈持续优化，评估应区分可运行、结果正确与目标平台性能达标。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44332">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.44332">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/TinyTigerPan/C2A-Kernel-Bench">HF 关联仓库 · TinyTigerPan/C2A-Kernel-Bench ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration</p></details>
       </div>
     </article>
     <article data-group="新闻" data-views="all physical news" data-gain="0"
@@ -767,8 +767,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">48</span>
       <div>
         <div class="byline"><strong>新闻</strong><span>IT之家</span><time datetime="2026-12-29T22:47:58+08:00">12-29 22:47 发布</time></div>
-        <h2 dir="auto"><a href="https://www.ithome.com/1/049/428.htm" target="_blank" rel="noopener noreferrer">蔚来 Banyan 榕 4.0.0 开启推送：更新超 40 项功能，世界模型 NWM 3.0 正式上车<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a><a href="#apps" data-topic="apps">AI 应用</a></div>
+        <h2 dir="auto"><a href="https://www.ithome.com/1/049/428.htm" target="_blank" rel="noopener noreferrer">蔚来 Banyan 4.0 推送，采用 NWM 3.0<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a><a href="#apps" data-topic="apps">AI 应用</a></div><p>据 IT之家转述，蔚来开始向部分车型分批推送 Banyan 榕 4.0.0，辅助驾驶架构切换至世界模型 NWM 3.0。</p><p class="impact"><b>编者点评</b>文中时延、资源和接管频次改善均为报道所述厂商指标，尚不能据此推断不同车型或道路条件下的实测表现。</p><details class="original"><summary>原文标题</summary><p dir="auto">蔚来 Banyan 榕 4.0.0 开启推送：更新超 40 项功能，世界模型 NWM 3.0 正式上车</p></details>
       </div>
     </article>
     <article data-group="开源" data-views="all open speed rising" data-gain="1073"
@@ -884,8 +884,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">61</span>
       <div>
         <div class="byline"><strong>新闻</strong><span>BleepingComputer</span><time datetime="2026-12-30T03:17:32+08:00">12-30 03:17 发布</time></div>
-        <h2 dir="auto"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener noreferrer">Hackers exploit critical RCE flaw in ByteDance AI agent<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#security" data-topic="security">网络安全 AI</a></div>
+        <h2 dir="auto"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener noreferrer">媒体称 UI-TARS 未授权远程执行漏洞正遭利用<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#security" data-topic="security">网络安全 AI</a></div><p>BleepingComputer 报道，ByteDance 开源智能体项目 UI-TARS 的 CVE-2026-81735 可在未认证情况下执行命令，且已出现利用活动。</p><p class="impact"><b>编者点评</b>部署方应关注项目方公告与修复状态，并检查暴露的服务入口。</p><details class="original"><summary>原文标题</summary><p dir="auto">Hackers exploit critical RCE flaw in ByteDance AI agent</p></details>
       </div>
     </article>
     <article data-group="新闻" data-views="all news" data-gain="0"
@@ -938,8 +938,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">67</span>
       <div>
         <div class="byline"><strong>视频</strong><span>Stanford Online 视频</span><time datetime="2026-12-30T02:00:03+08:00">12-30 02:00 发布</time></div>
-        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=t_v_KPj00EY" target="_blank" rel="noopener noreferrer">Stanford EE292R AI and Data for Science | Autumn 2026 | Decoding Regulatory DNA with DL Models<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        
+        <h2 dir="auto"><a href="https://www.youtube.com/watch?v=t_v_KPj00EY" target="_blank" rel="noopener noreferrer">斯坦福课程讲解深度学习解码调控 DNA<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <p>斯坦福课程简介介绍轻量深度学习模型如何从多种分子谱数据中学习调控 DNA 的序列模式及细胞类型相关性。</p><p class="impact"><b>编者点评</b>这是课程内容简介，适合了解研究问题，不能单独作为模型性能或临床应用证据。</p><details class="original"><summary>原文标题</summary><p dir="auto">Stanford EE292R AI and Data for Science | Autumn 2026 | Decoding Regulatory DNA with DL Models</p></details>
       </div>
     </article>
     <article data-group="开源" data-views="all compute open" data-gain="0"
