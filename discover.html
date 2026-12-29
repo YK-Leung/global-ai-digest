@@ -335,7 +335,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>28</small></a><a href="#quant" data-group="quant">量化金融 <small>4</small></a><a href="#local" data-group="local">本地部署 <small>5</small></a>
         <button type="button" id="more" aria-controls="directions" aria-expanded="false">更多方向 ＋</button>
       </div>
-      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>13</small></a><a href="#training" data-group="training">训练与推理 <small>8</small></a><a href="#coding" data-group="coding">开发工具 <small>6</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>4</small></a><a href="#eval" data-group="eval">评测 <small>6</small></a><a href="#robotics" data-group="robotics">机器人 <small>2</small></a><a href="#bio" data-group="bio">生物 AI <small>2</small></a><a href="#physical" data-group="physical">物理 AI <small>2</small></a><a href="#security" data-group="security">网络安全 AI <small>2</small></a><a href="#compute" data-group="compute">算力软硬件 <small>3</small></a><a href="#apps" data-group="apps">AI 应用 <small>4</small></a></div>
+      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>13</small></a><a href="#training" data-group="training">训练与推理 <small>9</small></a><a href="#coding" data-group="coding">开发工具 <small>6</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>4</small></a><a href="#eval" data-group="eval">评测 <small>6</small></a><a href="#robotics" data-group="robotics">机器人 <small>3</small></a><a href="#bio" data-group="bio">生物 AI <small>2</small></a><a href="#physical" data-group="physical">物理 AI <small>2</small></a><a href="#security" data-group="security">网络安全 AI <small>2</small></a><a href="#compute" data-group="compute">算力软硬件 <small>3</small></a><a href="#apps" data-group="apps">AI 应用 <small>4</small></a></div>
       <p class="guide" data-section="picks" hidden><b id="why"></b>　按方向轮流推荐，优先展示多方向匹配、有代码或连续上榜的条目。</p>
       <p class="guide" data-section="trends" hidden>按北京时间比较本站每天最后一次有效采样。GitHub 比较“今日增星”读数，HF 比较模型名次。各榜分别排序，读数差不代表两次采样间的净增。点开每条的趋势可查看近 7 天数据。</p>
       <p class="guide" data-section="streak" hidden>只看连续至少两天出现在本站同一榜单的项目和模型。近 30 天内，断榜或缺测均中断计数。</p>
@@ -743,8 +743,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">44</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2026-12-29">2026-12-29 上榜</time><time datetime="2026-12-22T08:00:00+08:00">2026-12-22 原发</time><b>9 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.37771" target="_blank" rel="noopener noreferrer">Decision Assistants<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.37771">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.37771">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/shash42/decision-assistants">HF 关联仓库 · shash42/decision-assistants ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.37771" target="_blank" rel="noopener noreferrer">Decision Assistants 用结果预测训练决策模型<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a></div><p>论文让模型以自然语言预测行动后果，再由读者模型回答可核验的预测问题，以结果奖励训练决策助手。</p><p class="impact"><b>编者点评</b>长文本预测的评估依赖读者模型与问题集，需检查其能否覆盖真实决策中的关键后果。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.37771">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.37771">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/shash42/decision-assistants">HF 关联仓库 · shash42/decision-assistants ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Decision Assistants</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents quant eval papers" data-gain="0"
@@ -752,8 +752,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">45</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44333" target="_blank" rel="noopener noreferrer">QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#quant" data-topic="quant">量化金融</a><a href="#eval" data-topic="eval">评测</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44333">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.44333" target="_blank" rel="noopener noreferrer">QF-Bench 用领域断言评测量化金融任务<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#quant" data-topic="quant">量化金融</a><a href="#eval" data-topic="eval">评测</a></div><p>论文整理 86 项从定价到回测的实务任务，并以逾 3300 条领域断言检查可执行结果，评估 38 个基线系统。</p><p class="impact"><b>编者点评</b>无套利边界等检查能补充通用代码测试，比较时仍应核对任务覆盖和数据许可条件。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.44333">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents quant papers" data-gain="0"
@@ -797,26 +797,26 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">50</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41603" target="_blank" rel="noopener noreferrer">CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner&#x27;s Guide to On-Device Inference Without a GPU<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#training" data-topic="training">训练与推理</a><a href="#compute" data-topic="compute">算力软硬件</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41603">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41603" target="_blank" rel="noopener noreferrer">CPUTalks 总结无 GPU 语音管线的端侧取舍<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#vision" data-topic="vision">视觉与多模态</a><a href="#training" data-topic="training">训练与推理</a><a href="#compute" data-topic="compute">算力软硬件</a></div><p>实践指南讨论级联检测、按需降噪、量化与线程调优，并以实时因子和内存衡量 CPU 语音管线。</p><p class="impact"><b>编者点评</b>多数测量来自中端安卓设备，部分说话人验证数据来自服务器，部署前需在目标芯片复测。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41603">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner&#x27;s Guide to On-Device Inference Without a GPU</p></details>
       </div>
     </article>
-    <article data-group="论文" data-views="all agents local papers" data-gain="0"
+    <article data-group="论文" data-views="all agents local robotics papers" data-gain="0"
       data-hot="0" data-rate="0.0">
       <span class="rank">51</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41881" target="_blank" rel="noopener noreferrer">Scaling Physical Intelligence through Verifiable Experience<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#local" data-topic="local">本地部署</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41881">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41881" target="_blank" rel="noopener noreferrer">仿真经验训练可在设备运行的机器人策略<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#local" data-topic="local">本地部署</a><a href="#robotics" data-topic="robotics">机器人</a></div><p>论文提出先在物理校准仿真中扩展经验，再以真实传感器约束策略训练，目标是在部署时减少云端推理。</p><p class="impact"><b>编者点评</b>关键检验是仿真到实机的迁移稳定性，以及真实回合反馈是否能持续改善策略。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41881">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Scaling Physical Intelligence through Verifiable Experience</p></details>
       </div>
     </article>
-    <article data-group="论文" data-views="all local robotics physical papers" data-gain="0"
+    <article data-group="论文" data-views="all local training robotics physical papers" data-gain="0"
       data-hot="0" data-rate="0.0">
       <span class="rank">52</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.42716" target="_blank" rel="noopener noreferrer">BIRD: On-Policy Reasoning Distillation for Efficient Embodied AI<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#robotics" data-topic="robotics">机器人</a><a href="#physical" data-topic="physical">物理 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.42716">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.42716" target="_blank" rel="noopener noreferrer">BIRD 将教师推理蒸馏到轻量具身模型<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#local" data-topic="local">本地部署</a><a href="#training" data-topic="training">训练与推理</a><a href="#robotics" data-topic="robotics">机器人</a><a href="#physical" data-topic="physical">物理 AI</a></div><p>方法用双头结构分别学习动作与推理，并以 DAgger 式监督训练，测试时由单步动作头执行。</p><p class="impact"><b>编者点评</b>结果来自两个仿真环境，仍需验证任务变化和真实机器人上的泛化。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.42716">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">BIRD: On-Policy Reasoning Distillation for Efficient Embodied AI</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents eval bio papers" data-gain="0"
@@ -824,8 +824,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">53</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.43443" target="_blank" rel="noopener noreferrer">MolDiscoveryBench: Can AI Agents Make Drug Discovery Decisions from Real Experimental Data?<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#eval" data-topic="eval">评测</a><a href="#bio" data-topic="bio">生物 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.43443">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.43443" target="_blank" rel="noopener noreferrer">MolDiscoveryBench 检查药物决策是否经得起实验数据<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#eval" data-topic="eval">评测</a><a href="#bio" data-topic="bio">生物 AI</a></div><p>该基准以 100 项已发表研发决策重建任务，用保留的实验测量检验分子选择、性质预测和排序是否同时达标。</p><p class="impact"><b>编者点评</b>共同协议下表现最好的系统通过 31 项任务，说明排序较好仍不保证预测值落入容差。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.43443">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">MolDiscoveryBench: Can AI Agents Make Drug Discovery Decisions from Real Experimental Data?</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents security papers" data-gain="0"
@@ -833,8 +833,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">54</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41462" target="_blank" rel="noopener noreferrer">Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#security" data-topic="security">网络安全 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41462">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41462" target="_blank" rel="noopener noreferrer">双模型提示注入防护研究信息预算取舍<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#security" data-topic="security">网络安全 AI</a></div><p>论文测试限制外部内容传入规划模型的字符预算，发现效用与安全之间的权衡会随模型、任务和攻击强度变化。</p><p class="impact"><b>编者点评</b>预算策略需要按任务实测，不能将单一设置视为普遍有效的防护阈值。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41462">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all agents security papers" data-gain="0"
@@ -842,8 +842,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">55</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-29T13:00:00+08:00">12-29 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41517" target="_blank" rel="noopener noreferrer">AgentTreadmill: Scalable and Sustained Network Deception Against AI Agents<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#security" data-topic="security">网络安全 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41517">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.41517" target="_blank" rel="noopener noreferrer">AgentTreadmill 用动态诱饵拖慢自动化攻击代理<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#security" data-topic="security">网络安全 AI</a></div><p>论文提出持续组合和轮换可交互主机的网络欺骗框架，试图延长自主攻击代理停留在诱饵环境的时间。</p><p class="impact"><b>编者点评</b>评估应关注持续交战能力、资源边界和攻击代理识别诱饵后的再进入效果。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.41517">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">AgentTreadmill: Scalable and Sustained Network Deception Against AI Agents</p></details>
       </div>
     </article></section>
   <p class="empty" role="status" hidden>本期暂无符合条件的内容。</p>
