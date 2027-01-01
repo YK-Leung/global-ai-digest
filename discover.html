@@ -335,7 +335,7 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <div class="topics"><a href="#agents" data-group="agents">AI Agent <small>16</small></a><a href="#quant" data-group="quant">量化金融 <small>2</small></a><a href="#local" data-group="local">本地部署 <small>5</small></a>
         <button type="button" id="more" aria-controls="directions" aria-expanded="false">更多方向 ＋</button>
       </div>
-      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>11</small></a><a href="#training" data-group="training">训练与推理 <small>5</small></a><a href="#coding" data-group="coding">开发工具 <small>1</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>3</small></a><a href="#eval" data-group="eval">评测 <small>1</small></a><a href="#robotics" data-group="robotics">机器人 <small>1</small></a><a href="#bio" data-group="bio">生物 AI <small>2</small></a><a href="#physical" data-group="physical">物理 AI <small>2</small></a><a href="#security" data-group="security">网络安全 AI <small>2</small></a><a href="#compute" data-group="compute">算力软硬件 <small>5</small></a><a href="#apps" data-group="apps">AI 应用 <small>2</small></a></div>
+      <div class="topics" id="directions" hidden><a href="#vision" data-group="vision">视觉与多模态 <small>11</small></a><a href="#training" data-group="training">训练与推理 <small>6</small></a><a href="#coding" data-group="coding">开发工具 <small>1</small></a><a href="#retrieval" data-group="retrieval">数据与检索 <small>3</small></a><a href="#eval" data-group="eval">评测 <small>1</small></a><a href="#robotics" data-group="robotics">机器人 <small>1</small></a><a href="#bio" data-group="bio">生物 AI <small>2</small></a><a href="#physical" data-group="physical">物理 AI <small>2</small></a><a href="#security" data-group="security">网络安全 AI <small>2</small></a><a href="#compute" data-group="compute">算力软硬件 <small>5</small></a><a href="#apps" data-group="apps">AI 应用 <small>2</small></a></div>
       <p class="guide" data-section="picks" hidden><b id="why"></b>　按方向轮流推荐，优先展示多方向匹配、有代码或连续上榜的条目。</p>
       <p class="guide" data-section="trends" hidden>按北京时间比较本站每天最后一次有效采样。GitHub 比较“今日增星”读数，HF 比较模型名次。各榜分别排序，读数差不代表两次采样间的净增。点开每条的趋势可查看近 7 天数据。</p>
       <p class="guide" data-section="streak" hidden>只看连续至少两天出现在本站同一榜单的项目和模型。近 30 天内，断榜或缺测均中断计数。</p>
@@ -351,13 +351,13 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
   <p class="guide" data-section="terms" hidden>收录涉及价格或上下文的条目，也包括价格不变的说明。具体适用范围以厂商原文为准。</p>
   <p class="guide" data-section="weights" hidden>权重库按创建时间记录，可能早于正式公告。下载和使用前请核对模型许可。</p>
   <section id="stories" aria-label="热榜内容">
-    <article data-group="论文" data-views="all retrieval compute papers code" data-gain="0"
+    <article data-group="论文" data-views="all training retrieval compute papers code" data-gain="0"
       data-hot="0" data-rate="0.0">
       <span class="rank">01</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2027-01-01">2027-01-01 上榜</time><time datetime="2026-12-24T08:00:00+08:00">2026-12-24 原发</time><b>1 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.43762" target="_blank" rel="noopener noreferrer">In Search of Lost Consistency in Dataset Distillation<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#retrieval" data-topic="retrieval">数据与检索</a><a href="#compute" data-topic="compute">算力软硬件</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.43762">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.43762">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Namelessness5/datadistillbed">HF 关联仓库 · Namelessness5/datadistillbed ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.43762" target="_blank" rel="noopener noreferrer">数据集蒸馏更适合筛选超参数，架构排序仍有差距<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#training" data-topic="training">训练与推理</a><a href="#retrieval" data-topic="retrieval">数据与检索</a><a href="#compute" data-topic="compute">算力软硬件</a></div><p>作者报告，每类使用 50 张图时，蒸馏数据与全量数据的排名相关系数中位数在超参数搜索中为 0.83，在架构搜索中为 0.52。</p><p class="impact"><b>编者点评</b>用蒸馏数据初筛架构后，可在相同训练预算下用全量数据复测，检查候选排名是否反转。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.43762">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.43762">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Namelessness5/datadistillbed">HF 关联仓库 · Namelessness5/datadistillbed ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">In Search of Lost Consistency in Dataset Distillation</p></details>
       </div>
     </article>
     <article data-run="5" data-board="models" data-change="0" data-group="模型" data-views="all vision trends streak models hot" data-gain="0"
@@ -401,8 +401,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">06</span>
       <div>
         <div class="byline"><strong>论文</strong><span>HF Papers</span><time datetime="2027-01-01">2027-01-01 上榜</time><time datetime="2026-12-30T08:00:00+08:00">2026-12-30 原发</time><b>1 票</b></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.48314" target="_blank" rel="noopener noreferrer">Compiling Omni-Modality via Unified Programmatic Representation<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.48314">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.48314">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Omni-Galaxies/UniPR">HF 关联仓库 · Omni-Galaxies/UniPR ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.48314" target="_blank" rel="noopener noreferrer">UniPR 用同一份可执行程序串联多模态理解与生成<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#agents" data-topic="agents">AI Agent</a><a href="#vision" data-topic="vision">视觉与多模态</a></div><p>系统把输入中的实体、关系和事件时间写入程序，再据此生成不同模态的内容，多轮修改共用这份程序，无需额外训练。</p><p class="impact"><b>编者点评</b>可在第二轮只修改一个事件的发生时间，检查不同模态的输出能否同步更新并保留其余细节。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.48314">论文 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/papers/2612.48314">HF 讨论 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Omni-Galaxies/UniPR">HF 关联仓库 · Omni-Galaxies/UniPR ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Compiling Omni-Modality via Unified Programmatic Representation</p></details>
       </div>
     </article>
     <article data-run="3" data-board="models" data-change="0" data-group="模型" data-views="all trends streak models hot" data-gain="0"
@@ -689,8 +689,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">38</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-31T13:00:00+08:00">12-31 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.47620" target="_blank" rel="noopener noreferrer">Learning the dynamics of clinical trajectories during hospitalization<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#bio" data-topic="bio">生物 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.47620">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.47620" target="_blank" rel="noopener noreferrer">LYNIC 从住院记录学习临床事件的时间与变化规律<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#bio" data-topic="bio">生物 AI</a></div><p>预印本作者使用 209 万次住院记录预训练模型，结合病历文本和诊疗数据，预测下一次临床事件的时间与特征。</p><p class="impact"><b>编者点评</b>仍需在不同医院和时间段检验泛化能力，现有摘要不足以确认临床获益。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.47620">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">Learning the dynamics of clinical trajectories during hospitalization</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all bio papers" data-gain="0"
@@ -707,8 +707,8 @@ footer { border:none; font-size:13px; padding:28px 0 45px }
       <span class="rank">40</span>
       <div>
         <div class="byline"><strong>论文</strong><span>arXiv · cs.AI</span><time datetime="2026-12-31T13:00:00+08:00">12-31 13:00 公告</time></div>
-        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.48739" target="_blank" rel="noopener noreferrer">COMB:A Factorized Object-Centric World Model, and What Its Structure Buys a Policy<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
-        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a></div><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.48739">论文 PDF ↗</a></div>
+        <h2 dir="auto"><a href="https://arxiv.org/abs/2612.48739" target="_blank" rel="noopener noreferrer">COMB 将物体属性拆开表示，测试操作策略的泛化能力<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17L16 4M4 4h12v12"/></svg></a></h2>
+        <div class="labels"><a href="#physical" data-topic="physical">物理 AI</a></div><p>研究无需属性标注即可分别表示物体的位置和外观。作者报告，在训练未见的属性组合上，COMB 的策略回报领先对照方法。</p><p class="impact"><b>编者点评</b>研究用可逆变换混合属性并保留原有信息，有助于检验属性的组织方式本身是否影响策略学习。</p><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2612.48739">论文 PDF ↗</a></div><details class="original"><summary>原文标题</summary><p dir="auto">COMB:A Factorized Object-Centric World Model, and What Its Structure Buys a Policy</p></details>
       </div>
     </article>
     <article data-group="论文" data-views="all vision robotics physical papers" data-gain="0"
